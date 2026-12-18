@@ -60,11 +60,11 @@ export default function WorkSection({
     // the shared one — 64+32=96px total, ~24px clearance under the pill,
     // not an empty gap.
     <section id={id} className="scroll-mt-16 px-3 pt-8 pb-16">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-page-wide">
         <Heading className="text-[length:var(--text-h1)] font-semibold tracking-tight">Work</Heading>
       </div>
 
-      {/* mx-auto max-w-6xl matches the heading above — without it the grid
+      {/* mx-auto max-w-page-wide matches the heading above — without it the grid
           only has the section's own px-3 (12px) edge padding and stretches
           full-bleed on wide screens instead of sitting in the same centered
           column as everything else. Same gap values the old per-category
@@ -74,7 +74,7 @@ export default function WorkSection({
           edges aligned without stretching either to match the other's total
           height. */}
       <motion.div
-        className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-y-10 sm:grid-cols-2 sm:items-start sm:gap-x-14"
+        className="mx-auto mt-8 grid max-w-page-wide grid-cols-1 gap-y-10 sm:grid-cols-2 sm:items-start sm:gap-x-14"
         initial="hidden"
         whileInView="show"
         viewport={staggerViewport}

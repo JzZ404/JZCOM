@@ -1,29 +1,27 @@
 import type { Metadata } from "next";
 import { archiveProjects } from "@/data/archive";
 import ArchiveWaterfallGrid from "@/components/ArchiveWaterfallGrid";
+// Cats-on-glass scene (components/archive/) — parked for now. To bring it
+// back, render <ArchiveCatsScene> around the grid instead of this section's
+// own header (it supplies the title, subtitle, and "Make your cat" panel).
+// import ArchiveCatsScene from "@/components/archive/ArchiveCatsScene";
 
 export const metadata: Metadata = {
   title: "Archive — Joyce Zhou",
 };
 
+// max-w-page-wide matches the Work page's grid width.
 export default function ArchivePage() {
   return (
     <section className="px-3 pt-8 pb-16">
-      {/* mx-auto max-w-6xl on this inner div (not the section) matches the
-          Work page's pattern — px-4 stays a mobile-safety fallback on the
-          outer section instead of stacking with the max-width, which was
-          pushing Archive's content 16px further in than Work's. pt-8
-          (instead of the pb-16 value repeated top and bottom) matches
-          WorkSection's own top padding — both pages' headers now sit at
-          the same height below the nav. */}
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-page-wide text-center">
         <h1 className="text-[length:var(--text-h1)] font-semibold tracking-tight">Archive</h1>
+        <p className="mt-3 text-[length:var(--text-body)] text-[var(--color-muted)]">
+          Something fun, something odd, something random.
+        </p>
       </div>
 
-      {/* Same max-w-6xl as the intro above and as Work's card grid — no
-          separate wider breakout. mt-6 matches WorkSection's own
-          heading-to-grid gap (was mt-10 here, a bigger gap than Work's). */}
-      <div className="mx-auto mt-6 max-w-6xl">
+      <div className="mx-auto mt-10 max-w-page-wide">
         <ArchiveWaterfallGrid projects={archiveProjects} />
       </div>
     </section>

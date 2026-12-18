@@ -13,7 +13,9 @@ export type ArchiveProject = {
   // "featured": first image full-width on top, the rest in a row below
   // sized proportionally to their own aspect ratios (wide photos get more
   // width, tall ones less) — used when a set mixes landscape and portrait.
-  layout: "stack" | "featured";
+  // "row": all images side by side at one shared height, each as wide as
+  // its own aspect ratio needs — used for pairs of portrait photos.
+  layout: "stack" | "featured" | "row";
   images: ArchiveProjectImage[];
   // Optional demo/process video — plays on hover over the card in place of
   // the static images, pauses and hides back to the images on mouse-leave
@@ -37,13 +39,21 @@ export type ArchiveProject = {
 
 export const archiveProjects: ArchiveProject[] = [
   {
+    id: "top-shelf",
+    title: "Top Shelf",
+    caption: "A gamified, fridge-mounted companion that helps roommates keep track of shared groceries.",
+    layout: "stack",
+    images: [{ src: "/images/archive/web/fridge-device.webp", aspectRatio: 960 / 540 }],
+    column: 0,
+  },
+  {
     id: "ouroboros",
     title: "Ouroboros",
-    caption: "",
+    caption: "An interactive Arduino installation.",
     layout: "stack",
     images: [
-      { src: "/images/archive/ouroborous1.jpg", aspectRatio: 6000 / 4000 },
-      { src: "/images/archive/ouroborous2.jpg", aspectRatio: 5360 / 3644 },
+      { src: "/images/archive/web/ouroborous1.webp", aspectRatio: 6000 / 4000 },
+      { src: "/images/archive/web/ouroborous2.webp", aspectRatio: 5360 / 3644 },
     ],
     video: "/images/archive/ourobous.mov",
     videoScale: 1.3,
@@ -52,31 +62,31 @@ export const archiveProjects: ArchiveProject[] = [
   {
     id: "momento",
     title: "Momento",
-    caption: "",
+    caption: "An AR walk down memory lane that keeps fleeting moments around for good.",
     layout: "featured",
     images: [
-      { src: "/images/archive/momento.jpg", aspectRatio: 6000 / 4000 },
-      { src: "/images/archive/momento2.jpg", aspectRatio: 6000 / 4000 },
-      { src: "/images/archive/momento3.jpg", aspectRatio: 4000 / 6000 },
+      { src: "/images/archive/web/momento.webp", aspectRatio: 6000 / 4000 },
+      { src: "/images/archive/web/momento2.webp", aspectRatio: 6000 / 4000 },
+      { src: "/images/archive/web/momento3.webp", aspectRatio: 4000 / 6000 },
     ],
     column: 1,
   },
   {
     id: "safetrack",
     title: "SafeTrack",
-    caption: "",
+    caption: "A real-time disaster tracking platform with emergency updates and on-demand services.",
     layout: "stack",
-    images: [{ src: "/images/archive/safetrack-poster.png", aspectRatio: 1728 / 2592 }],
+    images: [{ src: "/images/archive/web/safetrack-poster.webp", aspectRatio: 1728 / 2592 }],
     column: 2,
   },
   {
     id: "claw",
     title: "Claw",
-    caption: "",
-    layout: "stack",
+    caption: "An interactive claw machine built on an ESP32.",
+    layout: "row",
     images: [
-      { src: "/images/archive/claw1.png", aspectRatio: 1108 / 1446 },
-      { src: "/images/archive/claw2.png", aspectRatio: 1060 / 1474 },
+      { src: "/images/archive/web/claw1.webp", aspectRatio: 1108 / 1446 },
+      { src: "/images/archive/web/claw2.webp", aspectRatio: 1060 / 1474 },
     ],
     interactive: "claw",
     column: 1,
@@ -84,48 +94,48 @@ export const archiveProjects: ArchiveProject[] = [
   {
     id: "godzilla",
     title: "G-Spikes",
-    caption: "",
+    caption: "A wearable kinetic sculpture of Godzilla's spine spikes.",
     layout: "stack",
     images: [
-      { src: "/images/archive/godzilla.JPG", aspectRatio: 2811 / 3828 },
-      { src: "/images/archive/godzilla2.JPG", aspectRatio: 4032 / 3024 },
+      { src: "/images/archive/web/godzilla.webp", aspectRatio: 2811 / 3828 },
+      { src: "/images/archive/web/godzilla2.webp", aspectRatio: 4032 / 3024 },
     ],
     video: "/images/archive/godzilla-video.mov",
     column: 2,
   },
   {
     id: "branding",
-    title: "Branding",
-    caption: "",
+    title: "Packaging Branding",
+    caption: "A laser-cut packaging concept for Caesars Palace, with plaster-cast mooncakes inside.",
     layout: "stack",
     images: [
-      { src: "/images/archive/branding.jpg", aspectRatio: 4032 / 3024 },
-      { src: "/images/archive/branding2.jpg", aspectRatio: 5712 / 4284 },
+      { src: "/images/archive/web/branding.webp", aspectRatio: 4032 / 3024 },
+      { src: "/images/archive/web/branding2.webp", aspectRatio: 5712 / 4284 },
     ],
     column: 0,
   },
   {
     id: "sticker-ucsd",
-    title: "Branding",
-    caption: "",
+    title: "Sticker Branding",
+    caption: "A sticker set designed for UCSD.",
     layout: "stack",
-    images: [{ src: "/images/archive/stickerucsd.png", aspectRatio: 1402 / 1122 }],
+    images: [{ src: "/images/archive/web/stickerucsd.webp", aspectRatio: 1402 / 1122 }],
     column: 1,
   },
   {
     id: "octodesk",
     title: "Octopus Desk",
-    caption: "",
+    caption: "A clamp-on, multi-layer desk that slides and rotates between project surfaces, so you never have to reset your setup.",
     layout: "stack",
-    images: [{ src: "/images/archive/octodesk.png", aspectRatio: 2380 / 3570 }],
+    images: [{ src: "/images/archive/web/octodesk.webp", aspectRatio: 2380 / 3570 }],
     column: 2,
   },
   {
     id: "grubhub",
     title: "Grubhub Merchant Redesign",
-    caption: "",
+    caption: "A redesign of the Grubhub for Restaurants tablet app that helps staff confirm and track orders.",
     layout: "stack",
-    images: [{ src: "/images/archive/grubhub.png", aspectRatio: 1924 / 1080 }],
+    images: [{ src: "/images/archive/web/grubhub.webp", aspectRatio: 1924 / 1080 }],
     column: 0,
   },
 ];

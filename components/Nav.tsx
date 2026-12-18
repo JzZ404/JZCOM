@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { pageContainerClass } from "./pageWidth";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -64,7 +65,7 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3">
       <nav
         aria-label="Primary"
-        className={`mx-auto flex max-w-6xl items-center justify-between border ${
+        className={`mx-auto flex ${pageContainerClass(pathname)} items-center justify-between border ${
           suppressTransition ? "" : "transition-all duration-300"
         } ${
           scrolled

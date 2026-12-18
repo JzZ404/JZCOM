@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { pageContainerClass } from "./pageWidth";
 
 // Just the social/contact links now — Work/Archive/About/Contact all
 // dropped per Joyce, so this is purely "how to reach me," not a second
@@ -25,7 +26,7 @@ export default function Footer() {
           links share one line at every width instead of stacking on
           mobile, with gap/text size trimmed down so 3 links + arrows
           still fit a 375px-wide phone without wrapping. */}
-      <div className="mx-auto flex max-w-6xl flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div className={`mx-auto flex ${pageContainerClass(pathname)} flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2`}>
         <div className="flex shrink-0 items-end gap-2">
           <Link href="/" className="flex items-center gap-2">
             <img

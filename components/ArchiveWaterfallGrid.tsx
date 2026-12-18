@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import type { ArchiveProject } from "@/data/archive";
 import ArchiveProjectCard from "./ArchiveProjectCard";
+import LiquidGlassFilter from "./LiquidGlassFilter";
 
 const COLUMN_COUNT = 3;
 
@@ -17,6 +18,10 @@ function estimateHeight(project: ArchiveProject): number {
   if (project.layout === "featured") {
     const [first] = project.images;
     return 1 / first.aspectRatio + 0.6 + CAPTION;
+  }
+  if (project.layout === "row") {
+    // Side-by-side images share one height: width 1 = sum of aspect ratios.
+    return 1 / project.images.reduce((sum, img) => sum + img.aspectRatio, 0) + CAPTION;
   }
   return project.images.reduce((sum, img) => sum + 1 / img.aspectRatio, 0) + CAPTION;
 }
@@ -80,6 +85,7 @@ export default function ArchiveWaterfallGrid({ projects }: { projects: ArchivePr
 
   return (
     <>
+      <LiquidGlassFilter />
       {/* Mobile: flat single column in original order — the column split
           below is desktop-only, since on one column it'd just group all of
           column A's cards before any of column B's instead of reading top

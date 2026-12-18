@@ -119,16 +119,41 @@ export default function ArchiveProjectCard({
       // machine's button — a small, real nod to the theme instead of a
       // generic hover state.
       whileTap={isClaw ? { scale: 0.96 } : undefined}
-      className={`overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] shadow-[0px_1px_1px_0px_rgba(0,0,0,0.12),0px_1px_2px_0px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0px_1px_3px_0px_rgba(0,0,0,0.30),0px_4px_8px_3px_rgba(0,0,0,0.15)] ${isClaw ? "cursor-grab active:cursor-grabbing" : ""} ${className}`}
+      className={`group overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] shadow-[0px_1px_1px_0px_rgba(0,0,0,0.12),0px_1px_2px_0px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0px_1px_3px_0px_rgba(0,0,0,0.30),0px_4px_8px_3px_rgba(0,0,0,0.15)] ${isClaw ? "cursor-grab active:cursor-grabbing" : ""} ${className}`}
+      // Feeds the glass panel's moving highlight (.liquid-glass::before in
+      // globals.css) — written straight to CSS vars, no React re-render.
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--glass-x", `${((e.clientX - r.left) / r.width) * 100}%`);
+        e.currentTarget.style.setProperty("--glass-y", `${((e.clientY - r.top) / r.height) * 100}%`);
+      }}
       // onMouseEnter={handleEnter}
       // onMouseLeave={handleLeave}
       // onClick={handleClick}
     >
       <div className="relative">
-        {project.layout === "stack" ? (
-          <div className="flex flex-col gap-0.5">
+        {project.layout === "row" ? (
+          // flex-grow = each photo's aspect ratio, so every photo ends up the
+          // same height with its natural width — no cropping.
+          <div className="flex gap-0.5 transition-[scale] duration-500 ease-soft group-hover:scale-[1.03] group-hover:duration-700 motion-reduce:transition-none">
             {project.images.map((img, i) => (
               <img
+                loading="lazy"
+                decoding="async"
+                key={img.src}
+                src={img.src}
+                alt={`${project.title} — photo ${i + 1}`}
+                style={{ aspectRatio: img.aspectRatio, flex: `${img.aspectRatio} 1 0%` }}
+                className="min-w-0 object-cover"
+              />
+            ))}
+          </div>
+        ) : project.layout === "stack" ? (
+          <div className="flex flex-col gap-0.5 transition-[scale] duration-500 ease-soft group-hover:scale-[1.03] group-hover:duration-700 motion-reduce:transition-none">
+            {project.images.map((img, i) => (
+              <img
+                loading="lazy"
+                decoding="async"
                 key={img.src}
                 src={img.src}
                 alt={`${project.title} — photo ${i + 1}`}
@@ -138,8 +163,10 @@ export default function ArchiveProjectCard({
             ))}
           </div>
         ) : (
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-0.5 transition-[scale] duration-500 ease-soft group-hover:scale-[1.03] group-hover:duration-700 motion-reduce:transition-none">
             <img
+              loading="lazy"
+              decoding="async"
               src={first.src}
               alt={`${project.title} — photo 1`}
               style={{ aspectRatio: first.aspectRatio }}
@@ -152,6 +179,8 @@ export default function ArchiveProjectCard({
               {rest.map((img, i) => (
                 <div key={img.src} className="flex-1 overflow-hidden">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={img.src}
                     alt={`${project.title} — photo ${i + 2}`}
                     className="h-full w-full object-cover"
@@ -186,12 +215,32 @@ export default function ArchiveProjectCard({
           </div>
         )}
         */}
-      </div>
-      <div className="p-5">
-        <h2 className="font-serif text-[19px] font-bold text-[var(--color-fg)]">{project.title}</h2>
-        {project.caption && (
-          <p className="mt-1 text-[14px] text-[var(--color-muted)]">{project.caption}</p>
-        )}
+
+        {/* Liquid-glass sheet over the whole photo area: on hover it fades
+            in, so the photos defocus behind glass (blurred, slightly bent,
+            colors kept and boosted — see .liquid-glass in globals.css). The
+            title + caption then pop in on top with a small springy
+            overshoot, a beat after the glass. Touch screens can't hover
+            (Tailwind's group-hover only fires on hover-capable devices), so
+            there the glass stays off and the title sits on a small glass
+            label in the bottom-left corner instead. */}
+        <div className="liquid-glass pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-hover:duration-500 group-hover:ease-soft motion-reduce:transition-none [@media(hover:none)]:hidden" />
+        <div className="liquid-glass-refract pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-hover:duration-700 group-hover:ease-soft motion-reduce:transition-none [@media(hover:none)]:hidden" />
+        <div className="liquid-glass-rim pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-hover:duration-500 group-hover:ease-soft motion-reduce:transition-none [@media(hover:none)]:hidden" />
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 [@media(hover:none)]:items-end [@media(hover:none)]:justify-start [@media(hover:none)]:p-3">
+          <div className="translate-y-2 scale-[0.94] text-center opacity-0 transition-[opacity,scale,translate] duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-75 group-hover:duration-[650ms] group-hover:ease-spring motion-reduce:transition-none [@media(hover:none)]:liquid-glass-label [@media(hover:none)]:translate-y-0 [@media(hover:none)]:scale-100 [@media(hover:none)]:text-left [@media(hover:none)]:opacity-100">
+            {project.title && (
+              <h2 className="font-serif text-[length:var(--text-greeting)] leading-tight font-bold text-balance text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.25),0_2px_18px_rgb(0_0_0/0.35)]">
+                {project.title}
+              </h2>
+            )}
+            {project.caption && (
+              <p className="mx-auto mt-2 max-w-[32ch] text-[length:var(--text-caption)] leading-snug text-pretty text-white/95 [text-shadow:0_1px_2px_rgb(0_0_0/0.3),0_1px_12px_rgb(0_0_0/0.45)] [@media(hover:none)]:hidden">
+                {project.caption}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </motion.div>
   );
