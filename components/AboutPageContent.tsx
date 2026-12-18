@@ -3,22 +3,25 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  BadgeCheck,
-  BriefcaseBusiness,
-  GraduationCap,
-  Handshake,
-  Trophy,
-  UsersRound,
-  type LucideIcon,
-} from "lucide-react";
+  BookCatIcon,
+  BriefcaseFaceIcon,
+  CertificateIcon,
+  ChatFaceIcon,
+  GroupIcon,
+  TrophyFaceIcon,
+} from "@/components/AboutSectionIcons";
 import type { AboutData } from "@/data/about";
 import GradientCarousel from "@/components/GradientCarousel";
 
-function Section({ title, icon: Icon, children }: { title: string; icon?: LucideIcon; children: React.ReactNode }) {
+// Section heading icons: Joyce's own drawn icons (AboutSectionIcons).
+type SectionIcon = React.ComponentType<{ className?: string }>;
+
+function Section({ title, icon: Icon, children }: { title: string; icon?: SectionIcon; children: React.ReactNode }) {
   return (
     <div>
       <h2 className="mb-4 flex items-center gap-3 font-serif text-[length:var(--text-h2)] font-bold text-[var(--color-fg)]">
-        {Icon && <Icon aria-hidden className="h-[0.9em] w-[0.9em] shrink-0 text-[var(--color-primary)]" strokeWidth={2} />}
+        {/* 1.3em: the drawn icons have faces and fills that need the room. */}
+        {Icon && <Icon className="h-[1.3em] w-[1.3em] shrink-0 text-[var(--color-primary)]" />}
         {title}
       </h2>
       {children}
@@ -372,7 +375,7 @@ export default function AboutPageContent({ about }: { about: AboutData }) {
 
       <div className="mb-14 grid grid-cols-1 gap-x-12 gap-y-14 sm:grid-cols-2">
         <BoldReveal>
-          <Section title="Education" icon={GraduationCap}>
+          <Section title="Education" icon={BookCatIcon}>
             <div>
               {about.education.map((item, i) => {
                 const prev = about.education[i - 1];
@@ -397,7 +400,7 @@ export default function AboutPageContent({ about }: { about: AboutData }) {
         </BoldReveal>
 
         <BoldReveal delay={0.1}>
-          <Section title="Professional Experience" icon={BriefcaseBusiness}>
+          <Section title="Professional Experience" icon={BriefcaseFaceIcon}>
             <EntryList>
               {about.experience.map((item, i) => (
                 <Entry
@@ -413,7 +416,7 @@ export default function AboutPageContent({ about }: { about: AboutData }) {
 
       <div className="mb-14 grid grid-cols-1 gap-x-12 gap-y-14 sm:grid-cols-2">
         <BoldReveal>
-          <Section title="Hackathons" icon={Trophy}>
+          <Section title="Hackathons" icon={TrophyFaceIcon}>
             <EntryList>
               {about.competitions.map((item, i) => (
                 <Entry
@@ -440,7 +443,7 @@ export default function AboutPageContent({ about }: { about: AboutData }) {
             measured overshoot so Certifications' own bottom edge lines
             up with Competitions' bottom edge in the column beside it. */}
         <BoldReveal delay={0.1} className="flex flex-col gap-[25.5px]">
-          <Section title="Leadership" icon={UsersRound}>
+          <Section title="Leadership" icon={GroupIcon}>
             <EntryList>
               {about.leadership.map((item, i) => (
                 <Entry key={i} title={`${item.role} — ${item.org}`} subtitle={item.timeframe} />
@@ -448,7 +451,7 @@ export default function AboutPageContent({ about }: { about: AboutData }) {
             </EntryList>
           </Section>
 
-          <Section title="Certifications" icon={BadgeCheck}>
+          <Section title="Certifications" icon={CertificateIcon}>
             <EntryList>
               {about.certifications.map((cert, i) => (
                 <div key={i} className="py-3 first:pt-0 last:pb-0">
@@ -461,7 +464,7 @@ export default function AboutPageContent({ about }: { about: AboutData }) {
       </div>
 
       <BoldReveal>
-        <Section title="Connect" icon={Handshake}>
+        <Section title="Connect" icon={ChatFaceIcon}>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {about.socials.map((social, i) => (
               <li key={i}>
