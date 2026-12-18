@@ -63,17 +63,17 @@ export default function PelicanCaseStudyPage({
                     <IconGlyph name={stage.icon} className="h-7 w-7 shrink-0 text-[var(--color-primary)]" />
                   )}
                   <div>
-                    <div className="mb-0.5 font-mono text-[11px] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
+                    <div className="mb-0.5 font-mono text-[length:calc(0.6875*var(--tr))] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
                       {stage.title}
                     </div>
-                    <h3 className="font-serif text-[16px] font-bold text-[var(--color-fg)] italic">
+                    <h3 className="font-serif text-[length:calc(1*var(--tr))] font-bold text-[var(--color-fg)] italic">
                       {stage.body}
                     </h3>
                   </div>
                 </div>
                 <ul className="flex flex-col gap-1">
                   {stage.items.map((item) => (
-                    <li key={item} className="text-[13px] leading-snug text-[var(--color-muted)]">
+                    <li key={item} className="text-[length:calc(0.8125*var(--tr))] leading-snug text-[var(--color-muted)]">
                       • {item}
                     </li>
                   ))}
@@ -82,7 +82,7 @@ export default function PelicanCaseStudyPage({
               {i < caseStudy.systemArchitecture.stages.length - 1 && (
                 <div
                   aria-hidden
-                  className="hidden items-center justify-center text-[20px] text-[var(--color-border)] sm:flex"
+                  className="hidden items-center justify-center text-[length:calc(1.25*var(--tr))] text-[var(--color-border)] sm:flex"
                 >
                   →
                 </div>
@@ -100,7 +100,7 @@ export default function PelicanCaseStudyPage({
             {caseStudy.systemArchitecture.hardware.map((part) => {
               const Icon = part.icon ? ICONS[part.icon] : null;
               return (
-                <li key={part.name} className="flex items-start gap-2.5 text-[15px] leading-snug text-[var(--color-fg)]">
+                <li key={part.name} className="flex items-start gap-2.5 text-[length:calc(0.9375*var(--tr))] leading-snug text-[var(--color-fg)]">
                   {Icon && <Icon aria-hidden className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[var(--color-primary)]" strokeWidth={2} />}
                   {part.name}
                 </li>
@@ -116,7 +116,7 @@ export default function PelicanCaseStudyPage({
           // photos stacked in a column on the right
           <div className="mb-11 grid grid-cols-[1.25fr_1fr] items-center gap-10">
             <div>
-              <h3 className="mb-4 font-serif text-[20px] font-bold text-[var(--color-fg)]">
+              <h3 className="mb-4 font-serif text-[length:calc(1.25*var(--tr))] font-bold text-[var(--color-fg)]">
                 {caseStudy.designProcess.parts.title}
               </h3>
               <ExplodedView canvas={caseStudy.designProcess.parts.canvas} items={caseStudy.designProcess.parts.items} />
@@ -140,7 +140,7 @@ export default function PelicanCaseStudyPage({
             </Reveal>
             {caseStudy.designProcess.parts && (
               <div className="mb-11">
-                <h3 className="mb-4 font-serif text-[20px] font-bold text-[var(--color-fg)]">
+                <h3 className="mb-4 font-serif text-[length:calc(1.25*var(--tr))] font-bold text-[var(--color-fg)]">
                   {caseStudy.designProcess.parts.title}
                 </h3>
                 <Reveal variant="soft">
@@ -165,15 +165,15 @@ export default function PelicanCaseStudyPage({
                 {state.icon ? (
                   <IconBadge name={state.icon} />
                 ) : (
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-primary)] font-serif text-[15px] font-bold text-[var(--color-on-primary)]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-primary)] font-serif text-[length:calc(0.9375*var(--tr))] font-bold text-[var(--color-on-primary)]">
                     {i + 1}
                   </div>
                 )}
               </div>
-              <h3 className="mb-1 font-serif text-[16px] font-bold text-[var(--color-fg)]">
+              <h3 className="mb-1 font-serif text-[length:calc(1*var(--tr))] font-bold text-[var(--color-fg)]">
                 {state.title}
               </h3>
-              <p className="text-[13px] leading-snug text-[var(--color-muted)]">{state.body}</p>
+              <p className="text-[length:calc(0.8125*var(--tr))] leading-snug text-[var(--color-muted)]">{state.body}</p>
             </Reveal>
           ))}
         </div>
@@ -182,7 +182,7 @@ export default function PelicanCaseStudyPage({
           <div className="mb-2 font-mono text-xs font-semibold tracking-wider text-[var(--color-primary)] uppercase">
             {caseStudy.pipeline.interrupt.title}
           </div>
-          <p className="text-[15px] leading-relaxed text-[var(--color-fg)]">
+          <p className="text-[length:calc(0.9375*var(--tr))] leading-relaxed text-[var(--color-fg)]">
             {caseStudy.pipeline.interrupt.body}
           </p>
         </Reveal>
@@ -195,7 +195,7 @@ export default function PelicanCaseStudyPage({
           <div className="mb-11 flex flex-col gap-10">
             {caseStudy.demo.map((group) => (
               <div key={group.title}>
-                <h3 className="mb-4 font-serif text-[20px] font-bold text-[var(--color-fg)]">{group.title}</h3>
+                <h3 className="mb-4 font-serif text-[length:calc(1.25*var(--tr))] font-bold text-[var(--color-fg)]">{group.title}</h3>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {group.srcs.map((src, i) => (
                     <Reveal key={src} delay={i * 0.08} variant={i % 2 === 0 ? "left" : "right"}>
@@ -235,8 +235,8 @@ export default function PelicanCaseStudyPage({
                 <ChallengeSketch name={item.sketch} />
               </div>
               <div className="max-w-[62ch]">
-                <h3 className="mb-1.5 font-serif text-[18px] font-bold text-[var(--color-fg)]">{item.title}</h3>
-                <p className="text-[15.5px] leading-relaxed text-[var(--color-muted)]">{item.body}</p>
+                <h3 className="mb-1.5 font-serif text-[length:calc(1.125*var(--tr))] font-bold text-[var(--color-fg)]">{item.title}</h3>
+                <p className="text-[length:calc(0.96875*var(--tr))] leading-relaxed text-[var(--color-muted)]">{item.body}</p>
               </div>
             </Reveal>
           ))}
@@ -250,13 +250,13 @@ export default function PelicanCaseStudyPage({
             <Reveal key={group.group} delay={i * 0.08}>
               <div className="mb-4 flex items-center gap-2.5 border-b border-[var(--color-border)] pb-3">
                 <IconGlyph name={group.icon} className="h-5 w-5 shrink-0 text-[var(--color-primary)]" />
-                <h3 className="font-serif text-[18px] font-bold text-[var(--color-fg)]">{group.group}</h3>
+                <h3 className="font-serif text-[length:calc(1.125*var(--tr))] font-bold text-[var(--color-fg)]">{group.group}</h3>
               </div>
               <ul className="flex flex-col gap-4">
                 {group.items.map((item) => (
                   <li key={item.title}>
-                    <div className="text-[15.5px] font-semibold text-[var(--color-fg)]">{item.title}</div>
-                    <p className="text-[14.5px] leading-relaxed text-[var(--color-muted)]">{item.body}</p>
+                    <div className="text-[length:calc(0.96875*var(--tr))] font-semibold text-[var(--color-fg)]">{item.title}</div>
+                    <p className="text-[length:calc(0.90625*var(--tr))] leading-relaxed text-[var(--color-muted)]">{item.body}</p>
                   </li>
                 ))}
               </ul>

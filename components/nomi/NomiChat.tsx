@@ -6,6 +6,7 @@ import { nomiChat } from "@/data/nomiChat";
 import { getNomiReply } from "./nomiReply";
 import RevealText from "./RevealText";
 import TypingDots from "./TypingDots";
+import { useRemScale } from "@/components/useRemScale";
 
 // A Nomi message goes: thinking (dots) -> streaming (words reveal as they
 // arrive) -> revealing (stream done, words still catching up) -> done.
@@ -15,7 +16,7 @@ type Message = { id: number; from: "you" | "nomi"; text: string; chip?: string; 
 const AVATAR = "/images/cat-widget/nomi-avatar.png";
 const SPRING = { type: "spring" as const, stiffness: 420, damping: 32 };
 // Shared shape so a tapped suggestion chip morphs smoothly into your message.
-const YOUR_RADIUS = "16px 16px 6px 16px";
+const YOUR_RADIUS = "1rem 1rem 0.375rem 1rem";
 
 // Nomi answers in plain text: drop any stray markdown bold markers (they'd
 // show as literal asterisks), and turn his "- " list lines into "•" bullets.
@@ -34,6 +35,8 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
   const listRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);
   const reduceMotion = !!useReducedMotion();
+  // Chip radii stay numeric px (scaled) so Framer can mix them in layoutId morphs.
+  const remScale = useRemScale();
 
   const busy = messages.some((m) => m.status && m.status !== "done");
 
@@ -81,7 +84,7 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
             role="dialog"
             aria-labelledby="nomi-chat-title"
             // Grows out of the corner where Nomi / his bubble are.
-            className="fixed inset-x-3 bottom-3 z-[95] flex h-[75vh] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg)] shadow-[0_18px_50px_rgba(43,58,26,0.22)] sm:inset-x-auto sm:right-4 sm:bottom-[124px] sm:h-[min(520px,calc(100vh-164px))] sm:w-[360px]"
+            className="fixed inset-x-3 bottom-3 z-[95] flex h-[75vh] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg)] shadow-[0_18px_50px_rgba(43,58,26,0.22)] sm:inset-x-auto sm:right-4 sm:bottom-[7.75rem] sm:h-[min(32.5rem,calc(100vh-10.25rem))] sm:w-[22.5rem]"
             initial={{ opacity: 0, scale: 0.6, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.7, y: 30, transition: { duration: 0.18, ease: "easeIn" } }}
@@ -94,7 +97,7 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
                 <img src={AVATAR} alt="" className="h-full w-full" />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 id="nomi-chat-title" className="truncate text-[16px] leading-tight font-semibold text-[var(--color-primary-dark)]">
+                <h2 id="nomi-chat-title" className="truncate text-[length:calc(1*var(--tr))] leading-tight font-semibold text-[var(--color-primary-dark)]">
                   {nomiChat.title}
                 </h2>
                 {/* "typing…" under his name only while he answers */}
@@ -106,7 +109,7 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.15 }}
-                      className="text-[12px] text-[var(--color-primary-dark)]/75"
+                      className="text-[length:calc(0.75*var(--tr))] text-[var(--color-primary-dark)]/75"
                     >
                       typing…
                     </motion.p>
@@ -119,7 +122,7 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
                 aria-label="Close chat"
                 className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-primary-dark)] transition-colors hover:bg-[var(--color-bg)]"
               >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round">
+                <svg viewBox="0 0 24 24" style={{ width: "1rem", height: "1rem" }} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
               </button>
@@ -140,7 +143,7 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
                       exit={{ opacity: 0, transition: { duration: 0.15 } }}
                       className="mt-auto"
                     >
-                      <p className="mb-2 text-[12px] font-semibold tracking-wide text-[var(--color-primary-dark)] uppercase">Try asking</p>
+                      <p className="mb-2 text-[length:calc(0.75*var(--tr))] font-semibold tracking-wide text-[var(--color-primary-dark)] uppercase">Try asking</p>
                       <div className="flex flex-col items-start gap-2">
                         {nomiChat.examplePrompts.map(({ question: prompt }, i) => (
                           <motion.button
@@ -152,8 +155,8 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
                             animate={{ opacity: 1, x: 0, transition: { delay: 0.2 + i * 0.06 } }}
                             whileHover={{ x: 3 }}
                             whileTap={{ scale: 0.96 }}
-                            style={{ borderRadius: 16 }}
-                            className="border border-[var(--color-primary)] bg-[var(--color-bg)] px-3.5 py-1.5 text-left text-[13px] text-[var(--color-primary-dark)] transition-colors hover:bg-[var(--color-primary-light)]"
+                            style={{ borderRadius: 16 * remScale }}
+                            className="border border-[var(--color-primary)] bg-[var(--color-bg)] px-3.5 py-1.5 text-left text-[length:calc(0.8125*var(--tr))] text-[var(--color-primary-dark)] transition-colors hover:bg-[var(--color-primary-light)]"
                           >
                             {prompt}
                           </motion.button>
@@ -215,7 +218,7 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
                 placeholder={nomiChat.inputPlaceholder}
                 maxLength={600}
                 aria-label="Your question"
-                className="min-w-0 flex-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2 text-[14px] text-[var(--color-fg)] transition-colors outline-none placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)]"
+                className="min-w-0 flex-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2 text-[length:calc(0.875*var(--tr))] text-[var(--color-fg)] transition-colors outline-none placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)]"
               />
               <motion.button
                 type="submit"
@@ -227,7 +230,7 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
                 transition={{ type: "spring", stiffness: 500, damping: 25 }}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] transition-opacity disabled:opacity-35"
               >
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 24 24" style={{ width: "1.0625rem", height: "1.0625rem" }} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </motion.button>
@@ -246,6 +249,7 @@ export default function NomiChat({ open, onClose }: { open: boolean; onClose: ()
 function SuggestionPills({ asked, disabled, onPick }: { asked: string[]; disabled: boolean; onPick: (prompt: string) => void }) {
   const remaining = [...nomiChat.examplePrompts, ...nomiChat.followUpPrompts].filter((p) => !asked.includes(p.question));
   const rowRef = useRef<HTMLDivElement>(null);
+  const remScale = useRemScale();
   // After a pill is used up, slide back to the start — otherwise the row can
   // be left scrolled past its (now shorter) end, showing one clipped pill.
   useEffect(() => {
@@ -266,8 +270,8 @@ function SuggestionPills({ asked, disabled, onPick }: { asked: string[]; disable
         ref={rowRef}
         className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 pt-1 pb-2"
         style={{
-          maskImage: "linear-gradient(to right, transparent 0, black 12px, black calc(100% - 24px), transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to right, transparent 0, black 12px, black calc(100% - 24px), transparent 100%)",
+          maskImage: "linear-gradient(to right, transparent 0, black 0.75rem, black calc(100% - 1.5rem), transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to right, transparent 0, black 0.75rem, black calc(100% - 1.5rem), transparent 100%)",
         }}
       >
         <AnimatePresence initial={false}>
@@ -285,8 +289,8 @@ function SuggestionPills({ asked, disabled, onPick }: { asked: string[]; disable
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.94 }}
               transition={SPRING}
-              style={{ borderRadius: 16 }}
-              className="shrink-0 border border-[var(--color-primary)] bg-[var(--color-bg)] px-2.5 py-1 text-[12px] whitespace-nowrap text-[var(--color-primary-dark)] transition-colors hover:bg-[var(--color-primary-light)]"
+              style={{ borderRadius: 16 * remScale }}
+              className="shrink-0 border border-[var(--color-primary)] bg-[var(--color-bg)] px-2.5 py-1 text-[length:calc(0.75*var(--tr))] whitespace-nowrap text-[var(--color-primary-dark)] transition-colors hover:bg-[var(--color-primary-light)]"
             >
               {short}
             </motion.button>
@@ -311,7 +315,7 @@ function YourRow({ chip, children }: { chip?: string; children: React.ReactNode 
         layoutId={chip ? `chip-${chip}` : undefined}
         transition={SPRING}
         style={{ borderRadius: YOUR_RADIUS }}
-        className="max-w-[85%] bg-[var(--color-primary)] px-3.5 py-2 text-[14px] leading-snug text-[var(--color-on-primary)]"
+        className="max-w-[85%] bg-[var(--color-primary)] px-3.5 py-2 text-[length:calc(0.875*var(--tr))] leading-snug text-[var(--color-on-primary)]"
       >
         {children}
       </motion.div>
@@ -333,8 +337,8 @@ function NomiRow({ wide = true, children }: { wide?: boolean; children: React.Re
     >
       <img src={AVATAR} alt="" className="h-6 w-6 shrink-0 rounded-full border border-[var(--color-primary)] bg-[var(--color-bg)]" />
       <div
-        style={{ borderRadius: "16px 16px 16px 6px" }}
-        className={`${wide ? "max-w-[85%]" : ""} bg-[var(--color-primary-light)] px-3.5 py-2 text-[14px] leading-snug text-[var(--color-fg)]`}
+        style={{ borderRadius: "1rem 1rem 1rem 0.375rem" }}
+        className={`${wide ? "max-w-[85%]" : ""} bg-[var(--color-primary-light)] px-3.5 py-2 text-[length:calc(0.875*var(--tr))] leading-snug text-[var(--color-fg)]`}
       >
         {children}
       </div>

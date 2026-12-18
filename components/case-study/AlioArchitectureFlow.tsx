@@ -92,7 +92,7 @@ export default function AlioArchitectureFlow({
     <div className="overflow-x-auto pb-1">
       <motion.div
         ref={containerRef}
-        className="relative grid min-w-[460px] grid-cols-[1fr_2rem_1fr]"
+        className="relative grid min-w-[28.75rem] grid-cols-[1fr_2rem_1fr]"
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
@@ -186,7 +186,7 @@ function LaneColumn({
       aria-label={lane.title}
     >
       <h3
-        className="mb-3.5 flex items-center justify-center gap-1.5 border-b pb-2.5 font-serif text-[16px] font-bold"
+        className="mb-3.5 flex items-center justify-center gap-1.5 border-b pb-2.5 font-serif text-[length:calc(1*var(--tr))] font-bold"
         style={{ color: tone.title, borderColor: tone.border }}
       >
         <IconGlyph name={lane.icon} className="h-4 w-4" style={{ color: tone.accent }} />
@@ -268,7 +268,7 @@ function FlowBox({ node, register, fill }: { node: AlioFlowNode; register: Regis
     return (
       <div
         ref={ref}
-        className="w-full max-w-[13rem] rounded-xl border-[1.5px] px-2.5 py-1.5 text-center text-[11.5px] leading-snug shadow-[0_4px_14px_rgba(124,58,237,0.15)]"
+        className="w-full max-w-[13rem] rounded-xl border-[1.5px] px-2.5 py-1.5 text-center text-[length:calc(0.71875*var(--tr))] leading-snug shadow-[0_4px_14px_rgba(124,58,237,0.15)]"
         style={{ background: AI.bg, borderColor: AI.border, color: AI.text }}
       >
         {/* Icon inline with the text, so in a narrow box it wraps along
@@ -293,7 +293,7 @@ function FlowBox({ node, register, fill }: { node: AlioFlowNode; register: Regis
   return (
     <div
       ref={ref}
-      className={`border-[1.5px] bg-white py-1 text-center text-[11.5px] leading-snug ${fill ? "w-full" : "max-w-[12rem]"} ${shape} ${
+      className={`border-[1.5px] bg-white py-1 text-center text-[length:calc(0.71875*var(--tr))] leading-snug ${fill ? "w-full" : "max-w-[12rem]"} ${shape} ${
         touchPoint ? "shadow-[0_0_0_3px_rgba(91,91,214,0.12)]" : ""
       }`}
       style={{ borderColor: touchPoint ? CROSS : LINE, color: NODE_TEXT }}
@@ -310,13 +310,13 @@ function Arrow({ label }: { label?: string }) {
       <span className="h-2" style={{ width: 1.5, background: LINE }} />
       {label && (
         <>
-          <span className="py-0.5 text-[10.5px] font-medium" style={{ color: "#5E6470" }}>
+          <span className="py-0.5 text-[length:calc(0.65625*var(--tr))] font-medium" style={{ color: "#5E6470" }}>
             {label}
           </span>
           <span className="h-1.5" style={{ width: 1.5, background: LINE }} />
         </>
       )}
-      <svg viewBox="0 0 10 7" className="h-[7px] w-2.5" fill="none" stroke={LINE} strokeWidth={1.5}>
+      <svg viewBox="0 0 10 7" className="h-[0.4375rem] w-2.5" fill="none" stroke={LINE} strokeWidth={1.5}>
         <path d="M1 1l4 4.5L9 1" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>

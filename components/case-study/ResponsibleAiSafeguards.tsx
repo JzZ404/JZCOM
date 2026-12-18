@@ -27,7 +27,7 @@ export default function ResponsibleAiSafeguards({ rows }: { rows: ResponsibleAiR
     <div className="mb-11">
       {/* Column names, once, for wide screens (on phones each card's own
           icon and color carry the distinction) */}
-      <div className="mb-3 hidden grid-cols-[1fr_2.5rem_1.1fr] gap-4 text-[14px] font-semibold text-[var(--color-muted)] sm:grid">
+      <div className="mb-3 hidden grid-cols-[1fr_2.5rem_1.1fr] gap-4 text-[length:calc(0.875*var(--tr))] font-semibold text-[var(--color-muted)] sm:grid">
         <span>The risk</span>
         <span />
         <span>How Alio prevents it</span>
@@ -37,7 +37,7 @@ export default function ResponsibleAiSafeguards({ rows }: { rows: ResponsibleAiR
         {rows.map((row) => (
           <li key={row.risk} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_2.5rem_1.1fr] sm:gap-4">
             <Reveal variant="left" className="rounded-xl bg-[var(--color-card)] p-5">
-              <h3 className="mb-1.5 flex items-start gap-2.5 font-serif text-[17px] leading-snug font-bold text-[var(--color-fg)]">
+              <h3 className="mb-1.5 flex items-start gap-2.5 font-serif text-[length:calc(1.0625*var(--tr))] leading-snug font-bold text-[var(--color-fg)]">
                 <TriangleAlert
                   aria-hidden
                   className="mt-0.5 h-5 w-5 shrink-0"
@@ -46,7 +46,7 @@ export default function ResponsibleAiSafeguards({ rows }: { rows: ResponsibleAiR
                 />
                 {row.risk}
               </h3>
-              <p className="pl-7.5 text-[15px] leading-relaxed text-[var(--color-muted)]">{row.impact}</p>
+              <p className="pl-7.5 text-[length:calc(0.9375*var(--tr))] leading-relaxed text-[var(--color-muted)]">{row.impact}</p>
             </Reveal>
 
             <Reveal variant="soft" delay={0.1} className="flex items-center justify-center text-[var(--color-muted)]">
@@ -56,13 +56,13 @@ export default function ResponsibleAiSafeguards({ rows }: { rows: ResponsibleAiR
 
             <Reveal variant="right" delay={0.15} className="rounded-xl p-5" style={{ background: SAFE_BG }}>
               <h3
-                className="mb-1.5 flex items-start gap-2.5 font-serif text-[17px] leading-snug font-bold"
+                className="mb-1.5 flex items-start gap-2.5 font-serif text-[length:calc(1.0625*var(--tr))] leading-snug font-bold"
                 style={{ color: SAFE_TEXT }}
               >
                 <IconGlyph name={row.safeguard.icon} className="mt-0.5 h-5 w-5 shrink-0" style={{ color: SAFE_ACCENT }} />
                 {row.safeguard.title}
               </h3>
-              <p className="pl-7.5 text-[15px] leading-relaxed" style={{ color: SAFE_TEXT, opacity: 0.8 }}>
+              <p className="pl-7.5 text-[length:calc(0.9375*var(--tr))] leading-relaxed" style={{ color: SAFE_TEXT, opacity: 0.8 }}>
                 {row.safeguard.body}
               </p>
             </Reveal>

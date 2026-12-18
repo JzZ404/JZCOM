@@ -25,13 +25,13 @@ function Cell({ block, delay, className = "" }: { block: BusinessModelBlock; del
       className={`rounded-lg p-4 ${className}`}
       style={{ background: isValue ? VALUE_BG : CELL_BG, boxShadow: isValue ? "inset 0 0 0 1.5px #A5ABF5" : undefined }}
     >
-      <h3 className="mb-2.5 flex items-start gap-2 text-[15px] leading-tight font-bold" style={{ color: NAVY }}>
+      <h3 className="mb-2.5 flex items-start gap-2 text-[length:calc(0.9375*var(--tr))] leading-tight font-bold" style={{ color: NAVY }}>
         {block.icon && <IconGlyph name={block.icon} className="mt-px h-4 w-4 shrink-0" />}
         {block.title}
       </h3>
       <ul className="flex flex-col gap-2">
         {block.items.map((item, i) => (
-          <li key={i} className="text-[13.5px] leading-snug" style={{ color: TEXT }}>
+          <li key={i} className="text-[length:calc(0.84375*var(--tr))] leading-snug" style={{ color: TEXT }}>
             {item}
           </li>
         ))}

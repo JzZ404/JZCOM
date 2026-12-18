@@ -37,7 +37,7 @@ export default function ProjectFallbackDetail({ project }: { project: Project })
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-[15px] font-semibold text-white no-underline transition-opacity hover:opacity-90"
+              className="rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-[length:calc(0.9375*var(--tr))] font-semibold text-white no-underline transition-opacity hover:opacity-90"
             >
               {link.label} ↗
             </a>

@@ -286,12 +286,12 @@ export default function FarmPlayground({ animals }: { animals: FarmAnimal[] }) {
       const a = (k / 6) * Math.PI * 2;
       Object.assign(p.style, {
         position: "absolute", left: `${(x / ART.w) * 100}%`, top: `${(y / ART.h) * 100}%`,
-        width: "6px", height: "6px", borderRadius: "1px", background: "#f6f8e4", opacity: "0.9",
+        width: "0.375rem", height: "0.375rem", borderRadius: "1px", background: "#f6f8e4", opacity: "0.9",
         transition: "transform 0.5s ease-out, opacity 0.5s ease-out",
       });
       layer.appendChild(p);
       requestAnimationFrame(() => {
-        p.style.transform = `translate(${Math.cos(a) * 14}px, ${Math.sin(a) * 6 - 4}px) scale(0.4)`;
+        p.style.transform = `translate(${(Math.cos(a) * 14) / 16}rem, ${(Math.sin(a) * 6 - 4) / 16}rem) scale(0.4)`;
         p.style.opacity = "0";
       });
       setTimeout(() => p.remove(), 550);
@@ -306,12 +306,12 @@ export default function FarmPlayground({ animals }: { animals: FarmAnimal[] }) {
     p.textContent = "♥";
     Object.assign(p.style, {
       position: "absolute", left: `${(a.x / ART.w) * 100}%`, top: `${((a.y - SHEET.cellH * SIZE[a.kind] * 0.9) / ART.h) * 100}%`,
-      transform: "translate(-50%, 0)", color: "#e88575", fontSize: "18px", fontWeight: "700",
+      transform: "translate(-50%, 0)", color: "#e88575", fontSize: "calc(1.125 * var(--tr))", fontWeight: "700",
       transition: "transform 0.9s ease-out, opacity 0.9s ease-in", pointerEvents: "none",
     });
     layer.appendChild(p);
     requestAnimationFrame(() => {
-      p.style.transform = "translate(-50%, -28px)";
+      p.style.transform = "translate(-50%, -1.75rem)";
       p.style.opacity = "0";
     });
     setTimeout(() => p.remove(), 950);
@@ -374,7 +374,7 @@ export default function FarmPlayground({ animals }: { animals: FarmAnimal[] }) {
 
   return (
     // On narrow screens the island keeps a size you can play with (at
-    // least 560px wide) and scrolls sideways, starting centered
+    // least 35rem wide) and scrolls sideways, starting centered
     <div
       ref={(el) => {
         if (el && el.scrollLeft === 0) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
@@ -383,7 +383,7 @@ export default function FarmPlayground({ animals }: { animals: FarmAnimal[] }) {
     >
     <div
       ref={boxRef}
-      className="relative w-full min-w-[560px] select-none"
+      className="relative w-full min-w-[35rem] select-none"
       style={{ aspectRatio: `${ART.w} / ${ART.h}` }}
     >
       <canvas

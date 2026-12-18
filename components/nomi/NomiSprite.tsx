@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { framesOn, LAYERS, WALK_FRAME_MS, WALK_FRAMES, WALK_H, WALK_W, bottomFor, type Layer, type Step } from "./clips";
+import { framesOn, LAYERS, WALK_FRAME_MS, WALK_FRAMES, WALK_H, WALK_W, bottomFor, rem, type Layer, type Step } from "./clips";
 
 const SHADOW = "drop-shadow-[0px_6px_14px_rgba(0,0,0,0.18)]";
 const LAYER_FRAMES = Object.fromEntries((Object.keys(LAYERS) as Layer[]).map((l) => [l, framesOn(l)])) as Record<Layer, string[]>;
@@ -14,7 +14,7 @@ function FrameStack({ layer, active, breathe }: { layer: Layer; active: string |
   return (
     <motion.div
       className="absolute origin-bottom"
-      style={{ right, bottom, width, height, opacity: active ? 1 : 0 }}
+      style={{ right: rem(right), bottom: rem(bottom), width: rem(width), height: rem(height), opacity: active ? 1 : 0 }}
       // Sleeping: a slow ~2% rise and fall so she doesn't look frozen.
       animate={breathe ? { scaleY: [1, 1.025, 1], scaleX: [1, 1.01, 1] } : { scaleY: 1, scaleX: 1 }}
       transition={breathe ? { duration: 3.6, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
@@ -35,7 +35,8 @@ export type WalkProps = { from: number; to: number; seconds: number; facingLeft?
 
 // Walking: frames cycle on a timer while a CSS transform animation moves her
 // (compositor-driven, so it keeps pace even when the page is busy). `from` /
-// `to` are the walk frame's left edge in px. Facing left mirrors the image
+// `to` are the walk frame's left edge in base px (rendered as rem). Facing
+// left mirrors the image
 // only — the moving box isn't flipped, so the direction of travel isn't either.
 function Walker({ from, to, seconds, facingLeft, onDone }: WalkProps) {
   const [frame, setFrame] = useState(0);
@@ -52,11 +53,11 @@ function Walker({ from, to, seconds, facingLeft, onDone }: WalkProps) {
       onAnimationEnd={onDone}
       style={
         {
-          width: WALK_W,
-          height: WALK_H,
-          bottom: bottomFor(WALK_H, 0.94),
-          "--walk-from": `${from}px`,
-          "--walk-to": `${to}px`,
+          width: rem(WALK_W),
+          height: rem(WALK_H),
+          bottom: rem(bottomFor(WALK_H, 0.94)),
+          "--walk-from": rem(from),
+          "--walk-to": rem(to),
           animation: `cat-walk-in ${seconds}s linear forwards`,
         } as React.CSSProperties
       }

@@ -47,7 +47,7 @@ export default function AlioPositioningMap({ xAxis, yAxis, opportunity, points, 
     <motion.div
       // From laptop width up it takes the height of the table beside it
       // (lg:h-full); narrower, it keeps its own proportions.
-      className="relative mx-auto aspect-[4/5] w-full max-w-[860px] rounded-2xl border sm:aspect-[4/3] lg:aspect-auto lg:h-full"
+      className="relative mx-auto aspect-[4/5] w-full max-w-[53.75rem] rounded-2xl border sm:aspect-[4/3] lg:aspect-auto lg:h-full"
       style={{ background: PANEL_BG, borderColor: PANEL_BORDER }}
       initial="hidden"
       whileInView="shown"
@@ -60,7 +60,7 @@ export default function AlioPositioningMap({ xAxis, yAxis, opportunity, points, 
         style={{ ...pct(opp), borderColor: "#B9BCF2", background: "rgba(99, 102, 241, 0.07)" }}
         variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.6 } } }}
       >
-        <span className="text-[12px] font-medium" style={{ color: "#6A6DC9" }}>
+        <span className="text-[length:calc(0.75*var(--tr))] font-medium" style={{ color: "#6A6DC9" }}>
           {opportunity.label}
         </span>
       </motion.div>
@@ -68,16 +68,16 @@ export default function AlioPositioningMap({ xAxis, yAxis, opportunity, points, 
       {/* Axes, arrowheads at both ends */}
       <Axis orientation="x" />
       <Axis orientation="y" />
-      <span className="absolute top-[calc(50%+10px)] left-3 text-[11px] font-medium sm:left-4 sm:text-[12px]" style={{ color: MUTED }}>
+      <span className="absolute top-[calc(50%+0.625rem)] left-3 text-[length:calc(0.6875*var(--tr))] font-medium sm:left-4 sm:text-[length:calc(0.75*var(--tr))]" style={{ color: MUTED }}>
         {xAxis[0]}
       </span>
-      <span className="absolute top-[calc(50%+10px)] right-3 text-right text-[11px] font-medium sm:right-4 sm:text-[12px]" style={{ color: MUTED }}>
+      <span className="absolute top-[calc(50%+0.625rem)] right-3 text-right text-[length:calc(0.6875*var(--tr))] font-medium sm:right-4 sm:text-[length:calc(0.75*var(--tr))]" style={{ color: MUTED }}>
         {xAxis[1]}
       </span>
-      <span className="absolute top-2.5 left-[calc(50%+10px)] text-[11px] font-medium sm:text-[12px]" style={{ color: MUTED }}>
+      <span className="absolute top-2.5 left-[calc(50%+0.625rem)] text-[length:calc(0.6875*var(--tr))] font-medium sm:text-[length:calc(0.75*var(--tr))]" style={{ color: MUTED }}>
         {yAxis[1]}
       </span>
-      <span className="absolute bottom-2.5 left-[calc(50%+10px)] text-[11px] font-medium sm:text-[12px]" style={{ color: MUTED }}>
+      <span className="absolute bottom-2.5 left-[calc(50%+0.625rem)] text-[length:calc(0.6875*var(--tr))] font-medium sm:text-[length:calc(0.75*var(--tr))]" style={{ color: MUTED }}>
         {yAxis[0]}
       </span>
 
@@ -90,7 +90,7 @@ export default function AlioPositioningMap({ xAxis, yAxis, opportunity, points, 
           <motion.div
             key={point.name}
             // Centered on the point: the dot sits right above the middle of its name
-            className="absolute -translate-x-1/2 -translate-y-[9px]"
+            className="absolute -translate-x-1/2 -translate-y-[0.5625rem]"
             style={{ left: `${left}%`, top: `${top}%`, zIndex: isActive ? 20 : point.highlight ? 10 : 1 }}
             variants={{
               hidden: { opacity: 0, scale: 0.4 },
@@ -113,19 +113,19 @@ export default function AlioPositioningMap({ xAxis, yAxis, opportunity, points, 
               {/* The dot, with its description card centered above it */}
               <span className="relative flex">
                 {point.highlight ? (
-                  <span className="relative flex h-[22px] w-[22px] items-center justify-center">
+                  <span className="relative flex h-[1.375rem] w-[1.375rem] items-center justify-center">
                     <span
                       className="absolute inset-0 rounded-full motion-safe:animate-ping"
                       style={{ background: INDIGO, opacity: 0.25 }}
                     />
                     <span
-                      className="relative h-[22px] w-[22px] rounded-full border-2"
+                      className="relative h-[1.375rem] w-[1.375rem] rounded-full border-2"
                       style={{ background: "#E0E1FF", borderColor: INDIGO }}
                     />
                   </span>
                 ) : (
                   <span
-                    className="h-[18px] w-[18px] rounded-full border-[1.5px] transition-transform group-hover:scale-110"
+                    className="h-[1.125rem] w-[1.125rem] rounded-full border-[1.5px] transition-transform group-hover:scale-110"
                     style={{ background: "#EFEDE6", borderColor: "#9A9AA0" }}
                   />
                 )}
@@ -133,14 +133,14 @@ export default function AlioPositioningMap({ xAxis, yAxis, opportunity, points, 
                   {description && isActive && (
                     <motion.span
                       role="tooltip"
-                      className="pointer-events-none absolute bottom-[calc(100%+12px)] left-1/2 w-56 -translate-x-1/2 rounded-xl px-3.5 py-2.5 text-left text-[12.5px] leading-snug text-white shadow-[0_10px_30px_rgba(30,27,75,0.3)]"
+                      className="pointer-events-none absolute bottom-[calc(100%+0.75rem)] left-1/2 w-56 -translate-x-1/2 rounded-xl px-3.5 py-2.5 text-left text-[length:calc(0.78125*var(--tr))] leading-snug text-white shadow-[0_10px_30px_rgba(30,27,75,0.3)]"
                       style={{ background: INK, transformOrigin: "50% 100%" }}
                       initial={{ opacity: 0, y: 6, scale: 0.94 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.97 }}
                       transition={{ duration: 0.18, ease: "easeOut" }}
                     >
-                      <span className="mb-0.5 block text-[13px] font-semibold">{point.name}</span>
+                      <span className="mb-0.5 block text-[length:calc(0.8125*var(--tr))] font-semibold">{point.name}</span>
                       {description}
                       {/* Pointer down to the dot */}
                       <span
@@ -156,12 +156,12 @@ export default function AlioPositioningMap({ xAxis, yAxis, opportunity, points, 
                 // Alio's own point carries its logo instead of a plain name. The
                 // left padding matches the coral dot's width on the right, so the
                 // letters themselves sit centered under the circle.
-                <AlioWordmark className="mt-0.5 pl-[0.24em] text-[19px] sm:text-[21px]" />
+                <AlioWordmark className="mt-0.5 pl-[0.24em] text-[length:calc(1.1875*var(--tr))] sm:text-[length:calc(1.3125*var(--tr))]" />
               ) : (
                 <span
                   // The panel color behind the name, so where a name reaches an
                   // axis the line passes behind the text instead of through it
-                  className="rounded px-1 text-[12px] leading-tight font-medium whitespace-nowrap sm:text-[13.5px]"
+                  className="rounded px-1 text-[length:calc(0.75*var(--tr))] leading-tight font-medium whitespace-nowrap sm:text-[length:calc(0.84375*var(--tr))]"
                   style={{ color: INK, background: PANEL_BG }}
                 >
                   {point.name}

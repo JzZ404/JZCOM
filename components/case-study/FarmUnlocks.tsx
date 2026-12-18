@@ -74,13 +74,13 @@ function UnlockTile({ item }: { item: Unlock }) {
       </div>
       <div>
         <h3
-          className={`font-serif text-[17px] leading-snug font-bold transition-colors duration-300 ${
+          className={`font-serif text-[length:calc(1.0625*var(--tr))] leading-snug font-bold transition-colors duration-300 ${
             open ? "text-[var(--color-fg)]" : "text-[color-mix(in_srgb,var(--color-fg)_75%,var(--color-bg))]"
           }`}
         >
           {item.title}
         </h3>
-        <p className="mt-1 text-[14.5px] leading-snug text-[var(--color-muted)]">{item.body}</p>
+        <p className="mt-1 text-[length:calc(0.90625*var(--tr))] leading-snug text-[var(--color-muted)]">{item.body}</p>
       </div>
     </motion.div>
   );

@@ -35,7 +35,7 @@ export default function ThemeToggle() {
   };
 
   if (theme === null) {
-    return <div className="fixed right-6 bottom-6 z-50 h-[84px] w-14" aria-hidden />;
+    return <div className="fixed right-6 bottom-6 z-50 h-[5.25rem] w-14" aria-hidden />;
   }
 
   const isDark = theme === "dark";
@@ -66,7 +66,7 @@ export default function ThemeToggle() {
           </motion.span>
         )}
       </AnimatePresence>
-      <svg width="56" height="84" viewBox="0 0 56 84" fill="none">
+      <svg viewBox="0 0 56 84" fill="none" style={{ width: "3.5rem", height: "5.25rem" }}>
         <defs>
           <pattern id="switch-grip" width="4" height="4" patternUnits="userSpaceOnUse">
             <circle cx="1" cy="1" r="0.6" fill="var(--color-primary)" />

@@ -132,14 +132,14 @@ export default function ExplodedViewEditor({
         <button
           type="button"
           onClick={() => setEditing(!editing)}
-          className="rounded-full border border-dashed border-[var(--color-primary)] px-3 py-1 font-mono text-[12px] text-[var(--color-primary)]"
+          className="rounded-full border border-dashed border-[var(--color-primary)] px-3 py-1 font-mono text-[length:calc(0.75*var(--tr))] text-[var(--color-primary)]"
         >
           {editing ? "Close layout editor" : "Edit layout (dev only)"}
         </button>
       </div>
 
       {editing && part && (
-        <div className="mt-3 grid grid-cols-1 gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 text-[13px] text-[var(--color-fg)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <div className="mt-3 grid grid-cols-1 gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 text-[length:calc(0.8125*var(--tr))] text-[var(--color-fg)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
           {/* Layers, front-most first (the data draws later parts on top) */}
           <div>
             <div className="mb-2 font-semibold">Layers</div>
@@ -158,7 +158,7 @@ export default function ExplodedViewEditor({
                     >
                       <img src={p.src} alt="" className="h-6 w-6 object-contain" />
                       <span className="truncate">{p.name}</span>
-                      <span className="ml-auto font-mono text-[11px] opacity-70">{i + 1}</span>
+                      <span className="ml-auto font-mono text-[length:calc(0.6875*var(--tr))] opacity-70">{i + 1}</span>
                     </button>
                   </li>
                 ))}
@@ -194,7 +194,7 @@ export default function ExplodedViewEditor({
             </label>
 
             <div className="mt-1 flex items-center gap-2 border-t border-[var(--color-border)] pt-3">
-              <span className="text-[12px] text-[var(--color-muted)]">
+              <span className="text-[length:calc(0.75*var(--tr))] text-[var(--color-muted)]">
                 {{
                   clean: "Drag parts or use the sliders. Arrow keys nudge (Shift for 10).",
                   dirty: "Unsaved changes",

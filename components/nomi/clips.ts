@@ -2,6 +2,12 @@
 // nomiBrain.ts decides what plays when; Nomi.tsx / NomiSprite.tsx render it.
 
 const img = (name: string) => `/images/cat-widget/${name}.png`;
+
+// Every size / distance in this folder is in px at the base 16px root font.
+// Render them through rem() so Nomi grows with the rest of the site on big
+// screens; measured px (e.g. the track's width) must be divided by the
+// current rem scale before mixing with these.
+export const rem = (px: number) => `${px / 16}rem`;
 export const WALK_FRAMES = Array.from({ length: 7 }, (_, i) => img(`walk-${String(i + 1).padStart(2, "0")}`));
 
 // --- Size --------------------------------------------------------------------

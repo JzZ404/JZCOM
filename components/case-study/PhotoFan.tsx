@@ -63,8 +63,8 @@ export default function PhotoFan({
               width: `${card.width}%`,
               zIndex: isFront ? FRONT_Z : card.z,
             }}
-            initial={{ opacity: 0, x: `${fromCenter}%`, y: 30, rotate: 0 }}
-            whileInView={{ opacity: 1, x: "0%", y: 0, rotate: card.rotate }}
+            initial={{ opacity: 0, x: `${fromCenter}%`, y: "1.875rem", rotate: 0 }}
+            whileInView={{ opacity: 1, x: "0%", y: "0rem", rotate: card.rotate }}
             viewport={{ once: false, margin: "-60px" }}
             transition={{ type: "spring", stiffness: 170, damping: 22, delay: i * 0.12 }}
           >

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Fraunces, Notable } from "next/font/google";
+import { Geist, Geist_Mono, Fraunces, Notable, Bagel_Fat_One, Rubik_Wet_Paint } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
@@ -48,6 +48,19 @@ const notable = Notable({
   weight: "400",
 });
 
+// Archive subtitle Easter eggs only: "fun" is set in a fat balloon face,
+// "odd" in a dripping, melting one (see components/archive/ArchiveTitle).
+const bagelFatOne = Bagel_Fat_One({
+  variable: "--font-fun",
+  subsets: ["latin"],
+  weight: "400",
+});
+const rubikWetPaint = Rubik_Wet_Paint({
+  variable: "--font-odd",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 export const metadata: Metadata = {
   title: "Joyce Zhou",
   description: "Design technologist working across UX/product design, AI, and robotics.",
@@ -64,7 +77,7 @@ export default function RootLayout({
       // theme-init below sets data-theme before hydration on purpose — this
       // silences the expected server/client mismatch warning for it.
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${notable.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${notable.variable} ${bagelFatOne.variable} ${rubikWetPaint.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Script

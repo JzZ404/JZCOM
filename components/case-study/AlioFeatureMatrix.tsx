@@ -32,7 +32,7 @@ export default function AlioFeatureMatrix({
           scroll box — without a positioned ancestor here they'd anchor to
           the page and widen it on phones */}
       <div className="relative h-full overflow-x-auto rounded-2xl border" style={{ background: PANEL_BG, borderColor: LINE }}>
-        <table className="h-full w-full min-w-[640px] table-fixed border-collapse text-left lg:min-w-0">
+        <table className="h-full w-full min-w-[40rem] table-fixed border-collapse text-left lg:min-w-0">
           <thead>
             <tr>
               <th className="sticky left-0 z-10 w-[24%] px-3 py-3 lg:w-[25%]" style={{ background: PANEL_BG }}>
@@ -42,7 +42,7 @@ export default function AlioFeatureMatrix({
                 <th
                   key={product}
                   scope="col"
-                  className={`px-0.5 py-3 text-center text-[12px] leading-tight ${i === 0 ? "font-bold" : "font-semibold"}`}
+                  className={`px-0.5 py-3 text-center text-[length:calc(0.75*var(--tr))] leading-tight ${i === 0 ? "font-bold" : "font-semibold"}`}
                   style={{ color: i === 0 ? INDIGO : INK, background: i === 0 ? HIGHLIGHT_HEAD : undefined }}
                 >
                   {product}
@@ -55,7 +55,7 @@ export default function AlioFeatureMatrix({
               <tr key={row.feature} className="border-t" style={{ borderColor: LINE }}>
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 px-3 py-3.5 text-[13.5px] leading-snug font-semibold"
+                  className="sticky left-0 z-10 px-3 py-3.5 text-[length:calc(0.84375*var(--tr))] leading-snug font-semibold"
                   style={{ color: INK, background: PANEL_BG }}
                 >
                   {row.feature}
@@ -78,7 +78,7 @@ export default function AlioFeatureMatrix({
 }
 
 function Mark({ value }: { value: Value }) {
-  const size = "h-[22px] w-[22px]";
+  const size = "h-[1.375rem] w-[1.375rem]";
   if (value === "yes") {
     return (
       <span aria-hidden className={`flex items-center justify-center rounded-full ${size}`} style={{ background: INDIGO }}>

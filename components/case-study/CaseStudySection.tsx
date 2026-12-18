@@ -31,8 +31,8 @@ export default function CaseStudySection({
     // under the fixed floating nav.
     <motion.div
       id={id}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: "1.5rem" }}
+      whileInView={{ opacity: 1, y: "0rem" }}
       viewport={{ once: false, margin: "-80px" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`scroll-mt-28 px-10 ${className}`}

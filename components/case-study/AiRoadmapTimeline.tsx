@@ -36,7 +36,7 @@ export default function AiRoadmapTimeline({ count }: { count: number }) {
       viewport={{ once: false, margin: "-60px" }}
     >
       <motion.div
-        className="h-[3px] w-full origin-left rounded-full"
+        className="h-[0.1875rem] w-full origin-left rounded-full"
         style={{ background: `linear-gradient(in oklch to right, ${RAMP_START}, ${RAMP_END})` }}
         variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: DRAW_S, ease: "easeInOut" } } }}
       />
@@ -44,7 +44,7 @@ export default function AiRoadmapTimeline({ count }: { count: number }) {
         {Array.from({ length: count }, (_, i) => (
           <div key={i} className="flex justify-center">
             <motion.div
-              className="mt-[-5px] h-3 w-3 rounded-full ring-4 ring-[var(--color-bg)]"
+              className="mt-[-0.3125rem] h-3 w-3 rounded-full ring-4 ring-[var(--color-bg)]"
               style={{ background: phaseColor(i, count) }}
               variants={{
                 hidden: { scale: 0 },

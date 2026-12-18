@@ -12,6 +12,7 @@ import {
 } from "@/components/AboutSectionIcons";
 import type { AboutData } from "@/data/about";
 import GradientCarousel from "@/components/GradientCarousel";
+import { useRemScale } from "@/components/useRemScale";
 
 // Section heading icons: Joyce's own drawn icons (AboutSectionIcons).
 type SectionIcon = React.ComponentType<{ className?: string }>;
@@ -40,7 +41,7 @@ function Entry({ title, subtitle }: { title: React.ReactNode; subtitle: React.Re
   return (
     <div className="py-3 first:pt-0 last:pb-0">
       <div className="font-semibold text-[var(--color-fg)]">{title}</div>
-      <div className="text-[14px] text-[var(--color-muted)]">{subtitle}</div>
+      <div className="text-[length:calc(0.875*var(--tr))] text-[var(--color-muted)]">{subtitle}</div>
     </div>
   );
 }
@@ -71,7 +72,7 @@ function EducationEntry({
       </div>
       <div>
         <div className="font-semibold text-[var(--color-fg)]">{degree}</div>
-        <div className="text-[14px] text-[var(--color-muted)]">{subtitle}</div>
+        <div className="text-[length:calc(0.875*var(--tr))] text-[var(--color-muted)]">{subtitle}</div>
       </div>
     </div>
   );
@@ -184,6 +185,11 @@ function HighlightedPhrase({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [width, setWidth] = useState(0);
+  // The wave is drawn in unscaled (1rem = 16px) units and the SVG is sized
+  // in rem, so on big screens the whole squiggle (amplitude, stroke) grows
+  // with the text. `width` is a real measured px width, hence ÷ remScale.
+  const remScale = useRemScale();
+  const drawWidth = width / remScale;
 
   useEffect(() => {
     function measure() {
@@ -220,18 +226,17 @@ function HighlightedPhrase({
       {width > 0 && !cursorEmoji && (
         <svg
           width={width}
-          height={style.viewBoxHeight}
-          viewBox={`0 0 ${width} ${style.viewBoxHeight}`}
+          viewBox={`0 0 ${drawWidth} ${style.viewBoxHeight}`}
           aria-hidden
-          // calc(100% - 4px), not top-full — top-full sat right at the
+          // calc(100% - 0.25rem), not top-full — top-full sat right at the
           // text line-box's own bottom edge, which left a visible gap
           // under the actual glyphs once leading-relaxed widened that
           // line-box. Pulling it up tucks it right under the letters.
           className="absolute left-0 text-[var(--color-primary)]"
-          style={{ top: "calc(100% - 4px)" }}
+          style={{ top: "calc(100% - 0.25rem)", height: `${style.viewBoxHeight / 16}rem` }}
         >
           <motion.path
-            d={buildWavePath(width, style.baseline, style.amplitude, style.halfWave)}
+            d={buildWavePath(drawWidth, style.baseline, style.amplitude, style.halfWave)}
             fill="none"
             stroke="currentColor"
             strokeWidth={2.5}
@@ -241,7 +246,7 @@ function HighlightedPhrase({
           />
           {style.offset != null && (
             <motion.path
-              d={buildWavePath(width, style.baseline + style.offset, style.amplitude, style.halfWave)}
+              d={buildWavePath(drawWidth, style.baseline + style.offset, style.amplitude, style.halfWave)}
               fill="none"
               stroke="currentColor"
               strokeWidth={2.5}
@@ -302,8 +307,8 @@ function BoldReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 56, rotate: -2 }}
-      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+      initial={{ opacity: 0, y: "3.5rem", rotate: -2 }}
+      whileInView={{ opacity: 1, y: "0rem", rotate: 0 }}
       viewport={{ once: false, margin: "-100px" }}
       transition={{ type: "spring", stiffness: 120, damping: 14, delay }}
       className={className}
@@ -359,16 +364,16 @@ export default function AboutPageContent({ about }: { about: AboutData }) {
             Joyce, rather than matching the body's narrower reading width.
             leading-relaxed (not leading-tight) gives the now-3-line
             header more breathing room between lines. */}
-        <h1 className="mx-auto mb-6 max-w-6xl font-serif text-[32px] leading-relaxed font-bold text-[var(--color-fg)]">
+        <h1 className="mx-auto mb-6 max-w-6xl font-serif text-[length:calc(2*var(--tr))] leading-relaxed font-bold text-[var(--color-fg)]">
           <SquiggleHighlight lines={about.introHeaderLines} highlights={about.introHeaderHighlights} />
         </h1>
-        {/* max-w-[823px] isn't an arbitrary round number — it's the
+        {/* max-w-[51.4375rem] (823px) isn't an arbitrary round number — it's the
             measured width of the header's own third line ("moving
             across UX, product design, AI, and robotics.") at a standard
             desktop viewport, so this paragraph's own edges line up with
             that line's, not just share the same vague "narrower" idea
             max-w-2xl (672px) gave it before. */}
-        <p className="mx-auto max-w-[823px] text-[20px] leading-relaxed text-[var(--color-fg)]">
+        <p className="mx-auto max-w-[51.4375rem] text-[length:calc(1.25*var(--tr))] leading-relaxed text-[var(--color-fg)]">
           <HighlightedText text={about.introBody} highlights={about.introHighlights} />
         </p>
       </BoldReveal>
@@ -439,10 +444,10 @@ export default function AboutPageContent({ about }: { about: AboutData }) {
           </Section>
         </BoldReveal>
 
-        {/* gap-[25.5px], not gap-14 (56px) — tightened by exactly the
+        {/* gap-[1.59375rem] (25.5px), not gap-14 (56px) — tightened by exactly the
             measured overshoot so Certifications' own bottom edge lines
             up with Competitions' bottom edge in the column beside it. */}
-        <BoldReveal delay={0.1} className="flex flex-col gap-[25.5px]">
+        <BoldReveal delay={0.1} className="flex flex-col gap-[1.59375rem]">
           <Section title="Leadership" icon={GroupIcon}>
             <EntryList>
               {about.leadership.map((item, i) => (
@@ -455,7 +460,7 @@ export default function AboutPageContent({ about }: { about: AboutData }) {
             <EntryList>
               {about.certifications.map((cert, i) => (
                 <div key={i} className="py-3 first:pt-0 last:pb-0">
-                  <div className="text-[15px] text-[var(--color-fg)]">{cert}</div>
+                  <div className="text-[length:calc(0.9375*var(--tr))] text-[var(--color-fg)]">{cert}</div>
                 </div>
               ))}
             </EntryList>

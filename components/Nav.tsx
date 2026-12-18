@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { pageContainerClass } from "./pageWidth";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -65,7 +64,7 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3">
       <nav
         aria-label="Primary"
-        className={`mx-auto flex ${pageContainerClass(pathname)} items-center justify-between border ${
+        className={`mx-auto flex max-w-page-wide items-center justify-between border ${
           suppressTransition ? "" : "transition-all duration-300"
         } ${
           scrolled
@@ -89,7 +88,7 @@ export default function Nav() {
           </span>
         </Link>
         <ul
-          className="flex gap-4 text-[14px] font-bold sm:gap-10 sm:text-[17px]"
+          className="flex gap-4 text-[length:calc(0.875*var(--tr))] font-bold sm:gap-10 sm:text-[length:calc(1.0625*var(--tr))]"
           onMouseLeave={() => setHovered(null)}
         >
           {LINKS.map((link) => (
@@ -122,8 +121,8 @@ export default function Nav() {
                 {(ripples[link.href] ?? []).map((ripple) => (
                   <motion.span
                     key={ripple.id}
-                    initial={{ width: 0, height: 0, opacity: 0.5 }}
-                    animate={{ width: 120, height: 120, opacity: 0 }}
+                    initial={{ width: "0rem", height: "0rem", opacity: 0.5 }}
+                    animate={{ width: "7.5rem", height: "7.5rem", opacity: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     style={{ left: ripple.x, top: ripple.y }}
                     className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/50"

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import type { Project } from "@/data/projects";
 import { pickColorsAt } from "./pickColorsAt";
+import { useRemScale } from "./useRemScale";
 
 type Sprinkle = { id: number; x: number; y: number; dx: number; dy: number; color: string };
 
@@ -20,8 +21,8 @@ const sprinkleColor = (i: number, [from, to]: [string, string]) =>
 const NAVIGATE_DELAY_MS = 380;
 
 const cardVariants = {
-  rest: { y: 0 },
-  hover: { y: -8 },
+  rest: { y: "0rem" },
+  hover: { y: "-0.5rem" },
 };
 
 const imageVariants = {
@@ -46,6 +47,7 @@ export default function ProjectCard({
   // Falls back to the plain placeholder block if a project's cover image
   // hasn't been dropped into /public/images/<slug>/ yet.
   const [coverFailed, setCoverFailed] = useState(false);
+  const remScale = useRemScale();
 
   function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
@@ -57,7 +59,7 @@ export default function ProjectCard({
 
     const burst = Array.from({ length: SPRINKLE_COUNT }, (_, i) => {
       const angle = (i / SPRINKLE_COUNT) * Math.PI * 2 + Math.random() * 0.5;
-      const distance = 36 + Math.random() * 36;
+      const distance = (36 + Math.random() * 36) * remScale;
       return {
         id: Date.now() + i,
         x,
@@ -77,7 +79,7 @@ export default function ProjectCard({
     // in WorkSection, which is what makes the cards in a row reveal one
     // after another instead of all at once.
     <motion.div
-      variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
+      variants={{ hidden: { opacity: 0, y: "1rem" }, show: { opacity: 1, y: "0rem" } }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
       <Link
@@ -142,20 +144,20 @@ export default function ProjectCard({
               every card matching its tallest row-mate (see WorkSection's
               items-start on the grid, which is the other half of this). */}
           <div className="flex flex-col p-5">
-            <Title className="line-clamp-2 text-[2rem] leading-tight font-bold text-[var(--color-fg)]">
+            <Title className="line-clamp-2 text-[length:calc(2*var(--tr))] leading-tight font-bold text-[var(--color-fg)]">
               {project.title}
             </Title>
             <ul className="mt-2 flex flex-wrap content-start gap-1.5">
               {project.chips.map((chip) => (
                 <li
                   key={chip}
-                  className="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[0.8125rem] font-normal text-white"
+                  className="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[length:calc(0.8125*var(--tr))] font-normal text-white"
                 >
                   {chip}
                 </li>
               ))}
             </ul>
-            <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-snug font-normal text-[var(--color-muted)]">
+            <p className="mt-3 line-clamp-3 text-[length:calc(0.9375*var(--tr))] leading-snug font-normal text-[var(--color-muted)]">
               {project.summary}
             </p>
           </div>

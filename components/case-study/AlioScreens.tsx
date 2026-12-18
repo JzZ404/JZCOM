@@ -17,23 +17,23 @@ export default function AlioScreens({ groups }: { groups: Group[] }) {
       {groups.map((group, g) => (
         <section key={group.app} className="w-fit max-w-full rounded-2xl p-5" style={{ background: TINTS[g % TINTS.length] }}>
           <div className="mb-4 flex items-baseline gap-4">
-            <h3 className="shrink-0 font-serif text-[19px] font-bold text-[var(--color-fg)]">{group.app}</h3>
-            <p className="text-[14px] leading-snug text-[var(--color-muted)]">{group.intro}</p>
+            <h3 className="shrink-0 font-serif text-[length:calc(1.1875*var(--tr))] font-bold text-[var(--color-fg)]">{group.app}</h3>
+            <p className="text-[length:calc(0.875*var(--tr))] leading-snug text-[var(--color-muted)]">{group.intro}</p>
           </div>
           <ol className="flex gap-3">
             {group.items.map((item) => (
-              <li key={item.src} className="shrink-0" style={{ width: "calc((100cqw - 40px - 8 * 12px) / 9)" }}>
+              <li key={item.src} className="shrink-0" style={{ width: "calc((100cqw - 2.5rem - 8 * 0.75rem) / 9)" }}>
                 <img
                   src={item.src}
                   alt={`${group.app}: ${item.title}`}
                   width={393}
                   height={852}
-                  className="block h-auto w-full rounded-[14px] shadow-[0_8px_18px_-8px_rgba(40,40,90,0.35)]"
+                  className="block h-auto w-full rounded-[0.875rem] shadow-[0_8px_18px_-8px_rgba(40,40,90,0.35)]"
                 />
-                <div className="mt-2.5 text-center text-[12.5px] leading-tight font-semibold text-[var(--color-fg)]">
+                <div className="mt-2.5 text-center text-[length:calc(0.78125*var(--tr))] leading-tight font-semibold text-[var(--color-fg)]">
                   {item.title}
                 </div>
-                <p className="mt-0.5 text-center text-[11px] leading-snug text-[var(--color-muted)]">{item.body}</p>
+                <p className="mt-0.5 text-center text-[length:calc(0.6875*var(--tr))] leading-snug text-[var(--color-muted)]">{item.body}</p>
               </li>
             ))}
           </ol>

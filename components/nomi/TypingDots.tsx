@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 // Three bouncing dots — "Nomi is typing".
 export default function TypingDots({ dotClassName = "bg-[var(--color-muted)]" }: { dotClassName?: string }) {
   return (
-    <span className="flex h-[21px] items-center gap-1 px-1" role="status" aria-label="Nomi is typing">
+    <span className="flex h-[1.3125rem] items-center gap-1 px-1" role="status" aria-label="Nomi is typing">
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}

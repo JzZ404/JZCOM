@@ -11,6 +11,7 @@ import {
   WALK_END_RIGHT,
   WALK_EYE_FRACTION,
   WALK_W,
+  rem,
   sitRest,
   type Step,
 } from "./clips";
@@ -18,6 +19,7 @@ import { entrySegment, nextSegment, wakeUp, type Segment } from "./nomiBrain";
 import NomiSprite from "./NomiSprite";
 import NomiBubble from "./NomiBubble";
 import NomiChat from "./NomiChat";
+import { useRemScale } from "@/components/useRemScale";
 
 // Nomi, the site's cat — mounted once in the root layout, so she keeps doing
 // whatever she was doing as you move between pages. She walks in only when a
@@ -73,7 +75,11 @@ export default function Nomi() {
   const reduceMotion = usePrefersReducedMotion();
   const start = useEntry();
   const trackRef = useRef<HTMLDivElement>(null);
-  const [trackWidth, setTrackWidth] = useState(0);
+  const [trackPx, setTrackPx] = useState(0);
+  // Track width in base px (the units clips.ts uses), so on big screens where
+  // rem grows her walk/stroll math stays in step with her rem-sized frames.
+  const remScale = useRemScale();
+  const trackWidth = trackPx / remScale;
   const [segment, setSegment] = useState<Segment | null>(null); // null = still on the entry segment / walk
   const [index, setIndex] = useState(0);
   const [chatOpen, setChatOpen] = useState(false);
@@ -90,7 +96,7 @@ export default function Nomi() {
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const observer = new ResizeObserver(([e]) => setTrackWidth(e.contentRect.width));
+    const observer = new ResizeObserver(([e]) => setTrackPx(e.contentRect.width));
     observer.observe(track);
     return () => observer.disconnect();
   }, []);
@@ -169,7 +175,7 @@ export default function Nomi() {
       <div
         ref={trackRef}
         className="pointer-events-none fixed inset-x-0 bottom-0 z-[90]"
-        style={{ height: TRACK_H }}
+        style={{ height: rem(TRACK_H) }}
       >
         <div aria-hidden>
           <NomiSprite step={walking ? null : step} walk={walk} />
@@ -184,7 +190,7 @@ export default function Nomi() {
             onPointerEnter={touched}
             aria-label="Chat with Nomi about Joyce"
             className="pointer-events-auto absolute cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
-            style={{ right: 24, bottom: 6, width: 170, height: HEAD_TOP[step.layer] + 12 }}
+            style={{ right: "1.5rem", bottom: "0.375rem", width: "10.625rem", height: rem(HEAD_TOP[step.layer] + 12) }}
           />
         )}
 

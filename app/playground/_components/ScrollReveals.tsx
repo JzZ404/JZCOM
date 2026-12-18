@@ -8,8 +8,8 @@ const REPLAYABLE_VIEWPORT = { once: false, margin: "-80px" };
 function FadeUpReveal() {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: "2.5rem" }}
+      whileInView={{ opacity: 1, y: "0rem" }}
       viewport={REPLAYABLE_VIEWPORT}
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-8 py-6 font-medium"
@@ -32,7 +32,7 @@ function StaggeredListReveal() {
       {items.map((item) => (
         <motion.li
           key={item}
-          variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
+          variants={{ hidden: { opacity: 0, y: "1rem" }, show: { opacity: 1, y: "0rem" } }}
           className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2 text-sm font-medium"
         >
           {item}

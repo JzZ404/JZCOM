@@ -73,9 +73,9 @@ export default function ThresholdChart({ low, high, lowLabel, highLabel, title, 
 
   return (
     <figure ref={figureRef} className="rounded-xl bg-[var(--color-card)] p-5 sm:p-7">
-      {title && <h3 className="mb-1.5 font-serif text-[19px] font-bold text-[var(--color-fg)]">{title}</h3>}
+      {title && <h3 className="mb-1.5 font-serif text-[length:calc(1.1875*var(--tr))] font-bold text-[var(--color-fg)]">{title}</h3>}
       {caption && (
-        <figcaption className="mb-5 max-w-[65ch] text-[15px] leading-relaxed text-[var(--color-muted)]">
+        <figcaption className="mb-5 max-w-[65ch] text-[length:calc(0.9375*var(--tr))] leading-relaxed text-[var(--color-muted)]">
           {caption}
         </figcaption>
       )}
@@ -118,9 +118,9 @@ export default function ThresholdChart({ low, high, lowLabel, highLabel, title, 
             style={{ stroke: "var(--color-fg)", strokeWidth: 2.5 }}
           />
         </svg>
-        <span className="absolute top-0 left-0 text-[13px] text-[var(--color-muted)]">Focus score</span>
+        <span className="absolute top-0 left-0 text-[length:calc(0.8125*var(--tr))] text-[var(--color-muted)]">Focus score</span>
         <span
-          className="absolute right-0 mb-1 -translate-y-full rounded bg-[var(--color-card)] px-1 text-[13px] text-[var(--color-fg)]"
+          className="absolute right-0 mb-1 -translate-y-full rounded bg-[var(--color-card)] px-1 text-[length:calc(0.8125*var(--tr))] text-[var(--color-fg)]"
           style={{ top: `${toY(high)}%` }}
         >
           <b className="tabular-nums">{high}</b>
@@ -128,7 +128,7 @@ export default function ThresholdChart({ low, high, lowLabel, highLabel, title, 
           <span className="hidden sm:inline"> back to {highLabel.toLowerCase()}</span>
         </span>
         <span
-          className="absolute right-0 mt-1 rounded bg-[var(--color-card)] px-1 text-[13px] text-[var(--color-fg)]"
+          className="absolute right-0 mt-1 rounded bg-[var(--color-card)] px-1 text-[length:calc(0.8125*var(--tr))] text-[var(--color-fg)]"
           style={{ top: `${toY(low)}%` }}
         >
           <b className="tabular-nums">{low}</b>
@@ -137,7 +137,7 @@ export default function ThresholdChart({ low, high, lowLabel, highLabel, title, 
       </div>
 
       {/* The resulting state, lined up under the curve */}
-      <div className={`mt-4 flex h-8 overflow-hidden rounded-full text-[11px] font-semibold sm:text-[13px] ${drawClass}`}>
+      <div className={`mt-4 flex h-8 overflow-hidden rounded-full text-[length:calc(0.6875*var(--tr))] font-semibold sm:text-[length:calc(0.8125*var(--tr))] ${drawClass}`}>
         {segments.map(([from, to, isHigh]) => (
           <div
             key={from}

@@ -25,7 +25,7 @@ export default function NestGoal({ goal }: { goal: Goal }) {
         {[goal.what, goal.who].map((part, i) => (
           <Reveal key={part.label} variant="left" delay={i * 0.08} className="flex-1 rounded-xl bg-[var(--color-card)] p-7">
             <div className={LABEL}>{part.label}</div>
-            <p className="text-[17px] leading-relaxed text-[var(--color-fg)]">{part.text}</p>
+            <p className="text-[length:calc(1.0625*var(--tr))] leading-relaxed text-[var(--color-fg)]">{part.text}</p>
           </Reveal>
         ))}
       </div>
@@ -44,7 +44,7 @@ export default function NestGoal({ goal }: { goal: Goal }) {
                 >
                   <mark.Icon aria-hidden className="h-5 w-5" color={mark.fg} strokeWidth={2} />
                 </span>
-                <span className="pt-2.5 text-[16px] leading-snug font-semibold text-[var(--color-fg)]">{item}</span>
+                <span className="pt-2.5 text-[length:calc(1*var(--tr))] leading-snug font-semibold text-[var(--color-fg)]">{item}</span>
               </li>
             );
           })}

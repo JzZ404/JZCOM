@@ -115,7 +115,7 @@ export default function CatKeyboardMash() {
     // drifting the start point leftward as content is added on both
     // sides.
     <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden">
-      <div className="pl-[38%] text-left font-mono text-[16px] whitespace-nowrap text-[var(--color-fg)] sm:text-[19px]">
+      <div className="pl-[38%] text-left font-mono text-[length:calc(1*var(--tr))] whitespace-nowrap text-[var(--color-fg)] sm:text-[length:calc(1.1875*var(--tr))]">
         {text}
         <span
           aria-hidden

@@ -44,7 +44,7 @@ function TiltCard() {
   }
 
   return (
-    <div style={{ perspective: 800 }}>
+    <div style={{ perspective: "50rem" }}>
       <motion.div
         ref={ref}
         onMouseMove={handleMouseMove}
@@ -177,7 +177,7 @@ function BackgroundSwipe() {
 
 function CardFlip3D() {
   return (
-    <div className="h-32 w-48" style={{ perspective: 1000 }}>
+    <div className="h-32 w-48" style={{ perspective: "62.5rem" }}>
       <motion.div
         className="relative h-full w-full"
         style={{ transformStyle: "preserve-3d" }}

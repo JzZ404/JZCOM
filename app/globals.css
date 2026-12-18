@@ -72,15 +72,25 @@
      desktop size (3.5rem / 1.875rem) is left alone on purpose; clamp()
      only kicks in below that to keep mobile from overflowing/overlapping
      the wave emoji, it doesn't change anything at desktop widths. */
-  --text-display: clamp(2rem, 7vw, 3.5rem);
-  --text-greeting: clamp(1.25rem, 4vw, 1.875rem);
-  --text-h1: 3rem;
-  --text-h2: 2.125rem;
-  --text-body: 1.125rem;
-  --text-caption: 0.9375rem;
+  --text-display: clamp(calc(2 * var(--tr)), 7vw, calc(3.5 * var(--tr)));
+  --text-greeting: clamp(calc(1.25 * var(--tr)), 4vw, calc(1.875 * var(--tr)));
+  --text-h1: calc(3 * var(--tr));
+  --text-h2: calc(2.125 * var(--tr));
+  --text-body: calc(1.125 * var(--tr));
+  --text-caption: calc(0.9375 * var(--tr));
+  /* Tailwind's built-in sizes, on the same text unit (line heights keep
+     Tailwind's own ratios). */
+  --text-xs: calc(0.75 * var(--tr));
+  --text-sm: calc(0.875 * var(--tr));
+  --text-base: calc(1 * var(--tr));
+  --text-lg: calc(1.125 * var(--tr));
+  --text-xl: calc(1.25 * var(--tr));
+  --text-2xl: calc(1.5 * var(--tr));
+  --text-4xl: calc(2.25 * var(--tr));
 
   /* Content width for the grid pages (Home, Work, Archive) — max-w-page-wide.
-     Work detail + About still use max-w-6xl (72rem). */
+     The nav and footer use it on every page so they never change width
+     between pages. Work detail + About content still use max-w-6xl (72rem). */
   --container-page-wide: 80rem;
 
   /* Long, soft ease-out (fast start, gentle settle) for hover transitions. */
@@ -259,12 +269,35 @@ body {
   background: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-size: var(--tr);
 }
 
 /* Scroll still works — just hide the visible scrollbar track/thumb. */
 html {
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+/* Large-screen scaling. Every size on the site is in rem, so this one value
+   scales the whole layout — type, cards, gaps, content width — together.
+   Up to 1512px wide (Joyce's MacBook) it stays at the browser default
+   (100%, normally 16px), so nothing changes there or on anything smaller.
+   Above that it grows linearly, reaching 160% (25.6px) at 2560px — a 27"
+   1440p monitor or a 4K screen at 150% scaling — and holds there.
+   (Media queries are unaffected: rem in a media query always means the
+   browser default, not this.) */
+html {
+  font-size: clamp(100%, calc(100% + (100vw - 1512px) * 0.00916), 160%);
+}
+
+/* Text unit. Text sizes use --tr instead of rem so type can grow a little
+   less than the layout on big screens (Joyce: layout right, text a bit big).
+   Equal to 1rem up to 1512px; above that it trails rem by a growing amount,
+   so at 2560px text is 1.35x (21.6px) while the layout is 1.6x (25.6px).
+   Written as rem minus an offset so it still respects a visitor's own
+   browser font-size setting. Usage: calc(0.875 * var(--tr)) = "0.875rem". */
+:root {
+  --tr: calc(1rem - clamp(0px, calc((100vw - 1512px) * 0.003817), 4px));
 }
 
 html::-webkit-scrollbar {
@@ -486,4 +519,56 @@ body:has([data-pdf-root]) > main {
   box-shadow:
     inset 0 1.5px 1px rgb(255 255 255 / 0.8),
     0 12px 32px color-mix(in srgb, var(--color-fg) 10%, transparent);
+}
+
+/* Instant-film print for the About photo gallery (GradientCarousel):
+   warm off-white paper with a faint grain and edge wear, thin top/side
+   borders and the thick bottom border, and a soft drop shadow. */
+.polaroid {
+  padding: 0.6875rem 0.6875rem 2.875rem;
+  border-radius: 0.125rem;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.7), transparent 60%),
+    linear-gradient(180deg, #f7f5ef, #eeebe2);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 1px 1px rgb(0 0 0 / 0.08),
+    0 10px 22px -6px rgb(0 0 0 / 0.28);
+}
+
+/* The photo sits slightly recessed into the paper: an inset shadow on an
+   overlay (the cards are 3D-transformed, so no z-index tricks). */
+.polaroid-photo {
+  position: relative;
+}
+.polaroid-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08), inset 0 1px 4px rgb(0 0 0 / 0.18);
+  pointer-events: none;
+}
+
+/* "random" letter dice in the Archive subtitle (RandomDice): cream tiles
+   with a bevelled bottom edge and a soft shadow, bold serif letter. One
+   "lucky" die per toss is green. */
+.random-die {
+  width: 1.18em;
+  height: 1.18em;
+  border-radius: 0.24em;
+  background: linear-gradient(180deg, #fffdf6, #f1eddf);
+  color: var(--color-fg);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.95em;
+  line-height: 1;
+  box-shadow:
+    inset 0 -0.09em 0 rgb(0 0 0 / 0.1),
+    inset 0 0 0 1px rgb(0 0 0 / 0.07),
+    0 0.08em 0.16em rgb(0 0 0 / 0.16);
+  backface-visibility: visible;
+}
+.random-die-lucky {
+  background: linear-gradient(180deg, #8fbb3a, var(--color-primary));
+  color: #fffdf6;
 }

@@ -38,12 +38,12 @@ export default function NestCompetitiveTable({
   return (
     // relative: keeps the sticky column's positioning inside this scroll box
     <div className="relative mb-11 overflow-x-auto rounded-2xl border bg-white" style={{ borderColor: LINE }}>
-      <table className="w-full min-w-[760px] table-fixed border-collapse text-left">
+      <table className="w-full min-w-[47.5rem] table-fixed border-collapse text-left">
         <thead>
           <tr style={{ background: HEADER_BG }}>
             <th
               scope="col"
-              className="sticky left-0 z-10 w-[17%] px-4 py-3.5 text-[14px] font-bold"
+              className="sticky left-0 z-10 w-[17%] px-4 py-3.5 text-[length:calc(0.875*var(--tr))] font-bold"
               style={{ color: INK, background: HEADER_BG }}
             >
               Competitor
@@ -54,7 +54,7 @@ export default function NestCompetitiveTable({
                 <th
                   key={column}
                   scope="col"
-                  className="border-l px-4 py-3.5 text-[14px] font-bold"
+                  className="border-l px-4 py-3.5 text-[length:calc(0.875*var(--tr))] font-bold"
                   style={{ color: INK, borderColor: LINE }}
                 >
                   <span className="flex items-center gap-2">
@@ -74,14 +74,14 @@ export default function NestCompetitiveTable({
               key={row.name}
               className="group border-t"
               style={{ borderColor: LINE }}
-              initial={{ opacity: 0, x: -16 }}
+              initial={{ opacity: 0, x: "-1rem" }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, ease: "easeOut", delay: r * 0.07 }}
             >
               <th
                 scope="row"
-                className="sticky left-0 z-10 px-4 py-4 align-top text-[15px] leading-snug font-bold"
+                className="sticky left-0 z-10 px-4 py-4 align-top text-[length:calc(0.9375*var(--tr))] leading-snug font-bold"
                 style={{ color: INK, background: NAME_BG }}
               >
                 {row.name}
@@ -89,7 +89,7 @@ export default function NestCompetitiveTable({
               {row.cells.map((cell, c) => (
                 <td
                   key={c}
-                  className={`border-l px-4 py-4 align-top text-[14px] leading-relaxed transition-colors duration-150 group-hover:bg-[#FAFBFF] ${
+                  className={`border-l px-4 py-4 align-top text-[length:calc(0.875*var(--tr))] leading-relaxed transition-colors duration-150 group-hover:bg-[#FAFBFF] ${
                     c === last ? "font-medium" : ""
                   }`}
                   style={{

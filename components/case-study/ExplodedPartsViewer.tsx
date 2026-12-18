@@ -66,7 +66,7 @@ export default function ExplodedPartsViewer({ canvas, items }: { canvas: Explode
             className="pointer-events-none absolute block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
             style={{ ...partStyle(part, canvas, false), zIndex: isSelected ? 50 : undefined }}
             animate={{
-              y: isSelected ? -14 : i === hovered && selected === null ? -4 : 0,
+              y: isSelected ? "-0.875rem" : i === hovered && selected === null ? "-0.25rem" : "0rem",
               opacity: selected === null || isSelected ? 1 : 0.4,
             }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
@@ -97,9 +97,9 @@ export default function ExplodedPartsViewer({ canvas, items }: { canvas: Explode
                   exit={{ opacity: 0, scale: 0.9, y: below ? -6 : 6 }}
                   transition={{ duration: 0.18, ease: "easeOut" }}
                 >
-                  <span className="block text-[14px] leading-snug font-semibold text-[var(--color-fg)]">{part.name}</span>
+                  <span className="block text-[length:calc(0.875*var(--tr))] leading-snug font-semibold text-[var(--color-fg)]">{part.name}</span>
                   {part.detail && (
-                    <span className="mt-0.5 block text-[12.5px] leading-snug text-[var(--color-muted)]">{part.detail}</span>
+                    <span className="mt-0.5 block text-[length:calc(0.78125*var(--tr))] leading-snug text-[var(--color-muted)]">{part.detail}</span>
                   )}
                 </motion.span>
               )}

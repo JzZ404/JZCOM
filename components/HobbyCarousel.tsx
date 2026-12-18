@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import PlaceholderBlock from "./case-study/PlaceholderBlock";
+import { useRemScale } from "./useRemScale";
 
 // objectPosition is CSS object-position verbatim — for a photo whose
 // focal point isn't dead center (e.g. a headshot that gets top-cropped at
@@ -17,19 +18,21 @@ const TILTS = [-3, 2, -2, 3];
 // whatever card happens to sit at the scroll boundary.
 const EDGE_FADE = {
   maskImage:
-    "linear-gradient(to right, transparent 0, black 48px, black calc(100% - 48px), transparent 100%)",
+    "linear-gradient(to right, transparent 0, black 3rem, black calc(100% - 3rem), transparent 100%)",
   WebkitMaskImage:
-    "linear-gradient(to right, transparent 0, black 48px, black calc(100% - 48px), transparent 100%)",
+    "linear-gradient(to right, transparent 0, black 3rem, black calc(100% - 3rem), transparent 100%)",
 };
 
 export default function HobbyCarousel({ hobbies }: { hobbies: Hobby[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const remScale = useRemScale();
 
   function scrollByCard(direction: 1 | -1) {
     const track = trackRef.current;
     if (!track) return;
     const card = track.firstElementChild as HTMLElement | null;
-    const step = card ? card.offsetWidth + 24 : 260;
+    // 24 = the track's gap-6 (1.5rem), which grows with the root font size.
+    const step = card ? card.offsetWidth + 24 * remScale : 260 * remScale;
     track.scrollBy({ left: direction * step, behavior: "smooth" });
   }
 
@@ -66,7 +69,7 @@ export default function HobbyCarousel({ hobbies }: { hobbies: Hobby[] }) {
             ) : (
               <PlaceholderBlock label={hobby.label} height={224} />
             )}
-            <p className="mt-2 text-center text-[14px] font-semibold text-[var(--color-fg)]">
+            <p className="mt-2 text-center text-[length:calc(0.875*var(--tr))] font-semibold text-[var(--color-fg)]">
               {hobby.label}
             </p>
           </div>

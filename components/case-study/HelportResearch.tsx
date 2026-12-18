@@ -31,7 +31,7 @@ export default function HelportResearch({ research }: { research: Research }) {
   return (
     <>
       <Reveal variant="soft">
-        <p className="mb-8 text-[19px] leading-relaxed text-[var(--color-fg)]">
+        <p className="mb-8 text-[length:calc(1.1875*var(--tr))] leading-relaxed text-[var(--color-fg)]">
           <BoldPhrases
             text={research.intro}
             phrases={research.introBold}
@@ -64,12 +64,12 @@ function StatCard({ stat }: { stat: Stat }) {
       style={{ borderColor: CARD_BORDER, boxShadow: SOFT_SHADOW }}
     >
       <div
-        className="font-serif text-[2.25rem] leading-tight font-bold"
+        className="font-serif text-[length:calc(2.25*var(--tr))] leading-tight font-bold"
         style={{ color: MEDIUM }}
       >
         {stat.value}
       </div>
-      <p className="mt-1.5 text-[16px] leading-snug" style={{ color: INK }}>
+      <p className="mt-1.5 text-[length:calc(1*var(--tr))] leading-snug" style={{ color: INK }}>
         {stat.finding}
       </p>
     </div>
@@ -90,13 +90,13 @@ function HeadlineNumber({
       {...handlers}
     >
       <div
-        className="font-serif text-[3.25rem] font-bold"
+        className="font-serif text-[length:calc(3.25*var(--tr))] font-bold"
         style={{ color: DARK, lineHeight: ROLL_LINE }}
       >
         <RollingNumber value={value} rolls={replays} />
       </div>
       <p
-        className="mt-2 text-[15px] leading-snug whitespace-nowrap"
+        className="mt-2 text-[length:calc(0.9375*var(--tr))] leading-snug whitespace-nowrap"
         style={{ color: INK }}
       >
         {caption}
@@ -131,7 +131,7 @@ function Readiness({ label, gap }: { label: string; gap: Research["gap"] }) {
           <HeadlineNumber value={gap.value} caption={gap.valueLabel} />
         </div>
         <div>
-          <p className="mb-4 text-[15px] font-semibold" style={{ color: INK }}>
+          <p className="mb-4 text-[length:calc(0.9375*var(--tr))] font-semibold" style={{ color: INK }}>
             {gap.signalsLead}
           </p>
           <ul className="flex flex-col gap-3">
@@ -140,7 +140,7 @@ function Readiness({ label, gap }: { label: string; gap: Research["gap"] }) {
                 key={signal.text}
                 className="flex items-start gap-4 rounded-lg bg-white p-4"
                 style={{ boxShadow: SOFT_SHADOW }}
-                initial={{ opacity: 0, x: 16 }}
+                initial={{ opacity: 0, x: "1rem" }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={inView}
                 transition={{
@@ -163,7 +163,7 @@ function Readiness({ label, gap }: { label: string; gap: Research["gap"] }) {
                   />
                 </span>
                 <span
-                  className="pt-2 text-[15px] leading-snug"
+                  className="pt-2 text-[length:calc(0.9375*var(--tr))] leading-snug"
                   style={{ color: INK }}
                 >
                   <BoldPhrases

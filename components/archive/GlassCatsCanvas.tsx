@@ -116,9 +116,11 @@ function shade(hex: string, amount: number) {
 }
 
 // Page cats shrink a little on narrow screens so phones aren't swamped.
-function sizeScale(cat: GlassCat, preview: boolean, viewWidth: number) {
+// `rem` = root font size ÷ 16, so cats grow with the rest of the site on
+// big monitors (1 at 1512px wide and below).
+function sizeScale(cat: GlassCat, preview: boolean, viewWidth: number, rem: number) {
   const fit = preview ? PREVIEW_SCALE : Math.min(1, Math.max(0.7, viewWidth / 1100));
-  return (CAT_SIZES.find((s) => s.id === cat.size)?.scale ?? 1) * DRAW_SCALE * fit;
+  return (CAT_SIZES.find((s) => s.id === cat.size)?.scale ?? 1) * DRAW_SCALE * fit * rem;
 }
 
 function rand(min: number, max: number) {
@@ -342,7 +344,7 @@ export default function GlassCatsCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const simRef = useRef<Map<string, SimCat>>(new Map());
   const printsRef = useRef<Print[]>([]);
-  const sizeRef = useRef({ w: 0, h: 0, dpr: 1 });
+  const sizeRef = useRef({ w: 0, h: 0, dpr: 1, rem: 1 });
   const catsRef = useRef(cats);
   const drawRef = useRef<(now: number) => void>(() => {});
   const boundsFnRef = useRef<() => Bounds>(() => ({ left: 0, right: 0, top: 0, bottom: 0 }));
@@ -357,7 +359,7 @@ export default function GlassCatsCanvas({
   useEffect(() => {
     catsRef.current = cats;
     const sim = simRef.current;
-    const { w } = sizeRef.current;
+    const { w, rem } = sizeRef.current;
     const now = performance.now();
     const firstPaint = now - mountedAtRef.current < 400;
     const ids = new Set(cats.map((c) => c.id));
@@ -366,14 +368,14 @@ export default function GlassCatsCanvas({
       const existing = sim.get(cat.id);
       if (existing) {
         existing.config = cat;
-        existing.scale = sizeScale(cat, preview, w);
+        existing.scale = sizeScale(cat, preview, w, rem);
         if (preview) {
           const b = boundsFnRef.current();
           existing.x = (b.left + b.right) / 2 + 12 * existing.scale;
         }
       } else if (w > 0) {
         const enter = !preview && !firstPaint && !reduceMotionRef.current;
-        sim.set(cat.id, makeSimCat(cat, spawnFnRef.current(), sizeScale(cat, preview, w), now, enter, preview));
+        sim.set(cat.id, makeSimCat(cat, spawnFnRef.current(), sizeScale(cat, preview, w, rem), now, enter, preview));
       }
     }
     drawRef.current(now);
@@ -394,7 +396,7 @@ export default function GlassCatsCanvas({
     const spawn = (): Bounds => {
       const b = bounds();
       // Page mode: keep new cats out from under the fixed nav.
-      return pageMode ? { ...b, top: Math.min(b.bottom - 1, 80) } : b;
+      return pageMode ? { ...b, top: Math.min(b.bottom - 1, 80 * sizeRef.current.rem) } : b;
     };
     boundsFnRef.current = bounds;
     spawnFnRef.current = spawn;
@@ -409,18 +411,19 @@ export default function GlassCatsCanvas({
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      sizeRef.current = { w: rect.width, h: rect.height, dpr };
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+      sizeRef.current = { w: rect.width, h: rect.height, dpr, rem };
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
       const now = performance.now();
       for (const cat of catsRef.current) {
         if (!simRef.current.has(cat.id)) {
-          simRef.current.set(cat.id, makeSimCat(cat, spawn(), sizeScale(cat, preview, rect.width), now, false, preview));
+          simRef.current.set(cat.id, makeSimCat(cat, spawn(), sizeScale(cat, preview, rect.width, rem), now, false, preview));
         }
       }
       const b = bounds();
       for (const cat of simRef.current.values()) {
-        cat.scale = sizeScale(cat.config, preview, rect.width);
+        cat.scale = sizeScale(cat.config, preview, rect.width, rem);
         if (preview) {
           cat.x = rect.width / 2 + 12 * cat.scale;
           cat.y = rect.height / 2;

@@ -15,7 +15,7 @@ const LABEL = "#B84A00";
 // PELICAN's Why We Built This text: the lead, the character, the paragraph
 // about what the camera spots (with a bottle in the sentence, boxed like a
 // YOLO detection), and the beak line.
-// Sizes match Drunky's Why We Built This (17px body / 18px emphasis) so the
+// Sizes match Drunky's Why We Built This (1.0625rem body / 1.125rem emphasis) so the
 // two case studies read consistently.
 export default function PelicanStory({ story }: { story: Paragraph[] }) {
   return (
@@ -25,7 +25,7 @@ export default function PelicanStory({ story }: { story: Paragraph[] }) {
           return (
             <p
               key={i}
-              className={`text-[17px] leading-relaxed ${i === 0 ? "text-[var(--color-fg)]" : "text-[var(--color-muted)]"}`}
+              className={`text-[length:calc(1.0625*var(--tr))] leading-relaxed ${i === 0 ? "text-[var(--color-fg)]" : "text-[var(--color-muted)]"}`}
             >
               {paragraph}
             </p>
@@ -33,7 +33,7 @@ export default function PelicanStory({ story }: { story: Paragraph[] }) {
         }
         if ("detection" in paragraph) return <DetectedParagraph key={i} text={paragraph.text} {...paragraph.detection} />;
         return (
-          <p key={i} className="text-[18px] leading-relaxed font-bold text-[var(--color-primary)]">
+          <p key={i} className="text-[length:calc(1.125*var(--tr))] leading-relaxed font-bold text-[var(--color-primary)]">
             {paragraph.text}
           </p>
         );
@@ -55,7 +55,7 @@ function DetectedParagraph({ text, image, label }: { text: string; image: string
   const [, lead, joined] = before.match(/^(.*\s)?(\S+\s*)$/) ?? [null, before, ""];
   return (
     // Taller lines leave room for the label tab above the box
-    <p className="text-[17px] leading-[2.2] text-[var(--color-muted)]" {...handlers}>
+    <p className="text-[length:calc(1.0625*var(--tr))] leading-[2.2] text-[var(--color-muted)]" {...handlers}>
       {lead}
       <span className="whitespace-nowrap">
         {joined}
@@ -63,7 +63,7 @@ function DetectedParagraph({ text, image, label }: { text: string; image: string
           key={replays}
           role="img"
           aria-label={label}
-          className="relative mx-0.5 inline-block px-[3px] py-[2px] align-middle leading-none"
+          className="relative mx-0.5 inline-block px-[0.1875rem] py-[0.125rem] align-middle leading-none"
           initial="hidden"
           {...play}
         >
@@ -77,14 +77,14 @@ function DetectedParagraph({ text, image, label }: { text: string; image: string
           />
           <motion.span
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-[2px] border-[1.5px]"
+            className="pointer-events-none absolute inset-0 rounded-[0.125rem] border-[1.5px]"
             style={{ borderColor: LID }}
             variants={{ hidden: { opacity: 0, scale: 1.5 }, shown: { opacity: 1, scale: 1 } }}
             transition={{ delay: 0.35, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           />
           <motion.span
             aria-hidden
-            className="pointer-events-none absolute bottom-full left-0 rounded-t-[2px] px-1 font-mono text-[9.5px] leading-[1.35] font-semibold whitespace-nowrap text-white"
+            className="pointer-events-none absolute bottom-full left-0 rounded-t-[0.125rem] px-1 font-mono text-[length:calc(0.59375*var(--tr))] leading-[1.35] font-semibold whitespace-nowrap text-white"
             style={{ background: LABEL }}
             variants={{ hidden: { opacity: 0, y: 3 }, shown: { opacity: 1, y: 0 } }}
             transition={{ delay: 0.6, duration: 0.25, ease: "easeOut" }}

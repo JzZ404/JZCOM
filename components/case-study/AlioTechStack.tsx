@@ -30,16 +30,16 @@ export default function AlioTechStack({ layers }: { layers: Layer[] }) {
             {/* The icon with a lime copy offset behind it — the same lime
                 drop the original graphic's hand-drawn numerals had */}
             <span className="relative h-7 w-7 shrink-0">
-              <IconGlyph name={layer.icon} className="absolute top-[3px] left-[3px] h-7 w-7" style={{ color: LIME }} />
+              <IconGlyph name={layer.icon} className="absolute top-[0.1875rem] left-[0.1875rem] h-7 w-7" style={{ color: LIME }} />
               <IconGlyph name={layer.icon} className="relative h-7 w-7" style={{ color: NAVY }} />
             </span>
-            <h3 className="font-serif text-[18px] leading-tight font-bold" style={{ color: NAVY }}>
+            <h3 className="font-serif text-[length:calc(1.125*var(--tr))] leading-tight font-bold" style={{ color: NAVY }}>
               {layer.title}
             </h3>
           </div>
           <ul className="flex flex-1 flex-col gap-2 px-4 py-5" style={{ background: BODY_BG }}>
             {layer.items.map((item) => (
-              <li key={item} className="flex items-baseline gap-2 text-[14px] leading-snug" style={{ color: TEXT }}>
+              <li key={item} className="flex items-baseline gap-2 text-[length:calc(0.875*var(--tr))] leading-snug" style={{ color: TEXT }}>
                 <span aria-hidden className="h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full" style={{ background: NAVY }} />
                 {item}
               </li>

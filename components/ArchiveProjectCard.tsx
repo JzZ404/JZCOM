@@ -110,8 +110,10 @@ export default function ArchiveProjectCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 32, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      // Landing surface for the paint drips from "odd" in the Archive title.
+      data-archive-card
+      initial={{ opacity: 0, y: "2rem", scale: 0.97 }}
+      whileInView={{ opacity: 1, y: "0rem", scale: 1 }}
       viewport={{ once: false, margin: "-80px" }}
       transition={{ duration: 0.5, ease: "easeOut", delay }}
       // "Interactive claw machine": grab cursor invites the hover, whileTap

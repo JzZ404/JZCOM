@@ -87,7 +87,7 @@ export default function UserCursor() {
           // of whatever copy lands here, regardless of how it was typed in
           // data/page content — not Tailwind's capitalize utility, which
           // would title-case every word instead of just the first one.
-          className="pointer-events-none fixed top-0 left-0 z-[100] rounded-full bg-[var(--color-primary)] px-3 py-1 text-[14px] font-semibold whitespace-nowrap text-[var(--color-bg)] shadow-[0px_2px_8px_rgba(0,0,0,0.18)] first-letter:uppercase"
+          className="pointer-events-none fixed top-0 left-0 z-[100] rounded-full bg-[var(--color-primary)] px-3 py-1 text-[length:calc(0.875*var(--tr))] font-semibold whitespace-nowrap text-[var(--color-bg)] shadow-[0px_2px_8px_rgba(0,0,0,0.18)] first-letter:uppercase"
           // LABEL_OFFSET shifts the pill down-right of the real cursor
           // rather than centering under it — translate keeps that offset
           // fixed regardless of the pill's own text-driven width.

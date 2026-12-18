@@ -23,7 +23,7 @@ export default function LinkedInPostEmbed({
         loading="lazy"
         allowFullScreen
         className="block h-[calc(var(--embed-h)*1.24)] w-full sm:h-[var(--embed-h)] lg:h-[calc(var(--embed-h)*0.93)]"
-        style={{ "--embed-h": `${height}px` } as React.CSSProperties}
+        style={{ "--embed-h": `${height / 16}rem` } as React.CSSProperties}
       />
     </div>
   );

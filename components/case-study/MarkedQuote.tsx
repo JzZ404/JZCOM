@@ -25,10 +25,10 @@ export default function MarkedQuote({
       whileInView="shown"
       viewport={{ once: true, margin: "-80px" }}
     >
-      <div aria-hidden className="absolute top-0 left-0 font-serif text-[5.5rem] leading-none text-[var(--color-border)]">
+      <div aria-hidden className="absolute top-0 left-0 font-serif text-[length:calc(5.5*var(--tr))] leading-none text-[var(--color-border)]">
         “
       </div>
-      <blockquote className="pt-7 font-serif text-[22px] leading-relaxed text-[var(--color-fg)]">
+      <blockquote className="pt-7 font-serif text-[length:calc(1.375*var(--tr))] leading-relaxed text-[var(--color-fg)]">
         {parts.map((part, i) => {
           if (!highlights.includes(part)) return <span key={i}>{part}</span>;
           const order = marked++;

@@ -172,7 +172,7 @@ function UxArrow({ d, markerAt = "end" }: { d: string; markerAt?: "end" }) {
 // bottom-right feeding back into the main frame.
 function UxSketch() {
   return (
-    <svg width={340} height={270} viewBox="0 0 340 270">
+    <svg viewBox="0 0 340 270" style={{ width: "21.25rem", height: "16.875rem" }}>
       <UxArrow d="M 68 30 L 106 30" />
       <UxArrow d="M 60 145 C 90 165, 90 185, 118 215" />
       <UxArrow d="M 165 240 C 200 240, 210 225, 210 205" />
@@ -283,7 +283,7 @@ function UxTypingLorem() {
     // each row a true single typed line (consistent with the rest of
     // this backdrop already letting content run past its own container
     // and duck behind cards, rather than reflowing).
-    <div className="flex w-64 flex-col gap-1 font-mono text-[13px] leading-snug whitespace-nowrap text-[var(--color-muted)]">
+    <div className="flex w-64 flex-col gap-1 font-mono text-[length:calc(0.8125*var(--tr))] leading-snug whitespace-nowrap text-[var(--color-muted)]">
       <AnimatePresence initial={false}>
         {finishedRows.map((row) => (
           <motion.div
@@ -475,7 +475,7 @@ function CodeCloud({
   // still landing centered on average across the whole shape.
   const boundingWidth = Math.max(...widthProfile);
   return (
-    <div className="font-mono text-[11px] leading-[1.6] text-[var(--color-primary)] opacity-15">
+    <div className="font-mono text-[length:calc(0.6875*var(--tr))] leading-[1.6] text-[var(--color-primary)] opacity-15">
       {widthProfile.map((width, i) => {
         const seed = seedOffset + i;
         const text = buildRowText(i, rowCount, seed);
@@ -515,7 +515,7 @@ function CodeCloud({
             // backstop that can't be defeated by any of this file's own
             // px math being wrong — 65vw is ~208px even on a 320px-wide
             // phone, still comfortably over the 30-char/~198px target.
-            style={{ width: `min(${rowWidth}px, 65vw)`, marginLeft: rowMarginLeft }}
+            style={{ width: `min(${rem(rowWidth)}, 65vw)`, marginLeft: rem(rowMarginLeft) }}
           >
             <div
               className="inline-block"
@@ -536,6 +536,13 @@ function CodeCloud({
 function round(n: number, decimals: number) {
   const factor = 10 ** decimals;
   return Math.round(n * factor) / factor;
+}
+
+// px number -> rem string, so JS-computed sizes grow with the root font size
+// on large screens (1rem = 16px up to 1512px wide). Rounded for the same
+// hydration reason as round()'s other call sites.
+function rem(px: number) {
+  return `${round(px / 16, 6)}rem`;
 }
 
 // Four clouds — three in the row's side-margin gutters, one dead-center
@@ -575,7 +582,7 @@ function round(n: number, decimals: number) {
 // top-right cloud's 556px, which xl:max-w-none leaves untouched since
 // 1440px is past the xl breakpoint).
 const CLOUD_WRAPPER_CLAMP =
-  "max-w-[130px] overflow-hidden sm:max-w-[150px] md:max-w-[220px] lg:max-w-[320px] xl:max-w-none";
+  "max-w-[8.125rem] overflow-hidden sm:max-w-[9.375rem] md:max-w-[13.75rem] lg:max-w-[20rem] xl:max-w-none";
 
 function CodeBackdrop() {
   return (
@@ -754,6 +761,7 @@ function StatusHud({ size }: { size: number }) {
   const ringSize = size * 0.62;
   const c = ringSize / 2;
   const sw = (frac: number) => ringSize * frac; // stroke width as a fraction of ring size
+  const ringBox = { width: rem(ringSize), height: rem(ringSize) };
 
   // Irregular arc segments, hand-placed (not evenly divided) and offset
   // from each other layer to layer so the gaps never line up radially.
@@ -775,7 +783,7 @@ function StatusHud({ size }: { size: number }) {
   ];
 
   return (
-    <div className="relative font-mono" style={{ width: size, height: size }}>
+    <div className="relative font-mono" style={{ width: rem(size), height: rem(size) }}>
       {/* Ring dial, centered-right so the stat column has room on the left.
           ~13 independent layers (outline / tick / arc / dot / fine-dash,
           repeated at different radii, three of them — the orange
@@ -784,9 +792,9 @@ function StatusHud({ size }: { size: number }) {
           box) instead of a couple of rescaled circles — each layer has
           its own purpose, stroke weight, and (where it rotates) its own
           speed/direction. */}
-      <div className="absolute top-1/2 right-0 -translate-y-1/2" style={{ width: ringSize, height: ringSize }}>
+      <div className="absolute top-1/2 right-0 -translate-y-1/2" style={ringBox}>
         {/* L1 — outer thin outline, static */}
-        <svg width={ringSize} height={ringSize} viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0">
+        <svg viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0" style={ringBox}>
           <circle cx={c} cy={c} r={ringSize * 0.48} fill="none" stroke="var(--color-primary)" strokeWidth={sw(0.006)} />
         </svg>
 
@@ -796,10 +804,9 @@ function StatusHud({ size }: { size: number }) {
             otherwise clip against the other layers' ringSize-sized
             viewBox. */}
         <svg
-          width={ringSize * 1.25}
-          height={ringSize * 1.25}
           viewBox={`0 0 ${ringSize * 1.25} ${ringSize * 1.25}`}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          style={{ width: rem(ringSize * 1.25), height: rem(ringSize * 1.25) }}
         >
           <ArcSegment
             cx={(ringSize * 1.25) / 2}
@@ -818,11 +825,9 @@ function StatusHud({ size }: { size: number }) {
             clip against the ringSize-sized viewBox" trick as the orange
             quarter-circle above. */}
         <svg
-          width={ringSize * 1.4}
-          height={ringSize * 1.4}
           viewBox={`0 0 ${ringSize * 1.4} ${ringSize * 1.4}`}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{ animation: "hud-spin 65s linear infinite reverse" }}
+          style={{ width: rem(ringSize * 1.4), height: rem(ringSize * 1.4), animation: "hud-spin 65s linear infinite reverse" }}
         >
           <circle
             cx={(ringSize * 1.4) / 2}
@@ -840,11 +845,9 @@ function StatusHud({ size }: { size: number }) {
             #3fd0ff used on AriaGauge's radar-sweep highlight, so both
             robotics gauges carry the same "bit of blue" accent note. */}
         <svg
-          width={ringSize * 1.6}
-          height={ringSize * 1.6}
           viewBox={`0 0 ${ringSize * 1.6} ${ringSize * 1.6}`}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{ animation: "hud-spin 24s linear infinite" }}
+          style={{ width: rem(ringSize * 1.6), height: rem(ringSize * 1.6), animation: "hud-spin 24s linear infinite" }}
         >
           <ArcBand
             cx={(ringSize * 1.6) / 2}
@@ -859,11 +862,9 @@ function StatusHud({ size }: { size: number }) {
 
         {/* L2 — fine dense tick ring, slow spin */}
         <svg
-          width={ringSize}
-          height={ringSize}
           viewBox={`0 0 ${ringSize} ${ringSize}`}
           className="absolute inset-0"
-          style={{ animation: "hud-spin 48s linear infinite" }}
+          style={{ ...ringBox, animation: "hud-spin 48s linear infinite" }}
         >
           <TickRing
             cx={c}
@@ -878,39 +879,33 @@ function StatusHud({ size }: { size: number }) {
 
         {/* L3 — heavy segmented arc band, medium spin */}
         <svg
-          width={ringSize}
-          height={ringSize}
           viewBox={`0 0 ${ringSize} ${ringSize}`}
           className="absolute inset-0"
-          style={{ animation: "hud-spin 22s linear infinite reverse" }}
+          style={{ ...ringBox, animation: "hud-spin 22s linear infinite reverse" }}
         >
           <ArcBand cx={c} cy={c} r={ringSize * 0.39} segments={arcOuter} stroke="var(--color-primary)" strokeWidth={sw(0.05)} cap="butt" />
         </svg>
 
         {/* L4 — dot ring, fast spin */}
         <svg
-          width={ringSize}
-          height={ringSize}
           viewBox={`0 0 ${ringSize} ${ringSize}`}
           className="absolute inset-0"
-          style={{ animation: "hud-spin 14s linear infinite" }}
+          style={{ ...ringBox, animation: "hud-spin 14s linear infinite" }}
         >
           <DotRing cx={c} cy={c} r={ringSize * 0.34} count={40} dotRadius={sw(0.007)} color="var(--color-accent)" />
         </svg>
 
         {/* L5 — second segmented arc band, offset from L3, opposite spin */}
         <svg
-          width={ringSize}
-          height={ringSize}
           viewBox={`0 0 ${ringSize} ${ringSize}`}
           className="absolute inset-0"
-          style={{ animation: "hud-spin 27s linear infinite" }}
+          style={{ ...ringBox, animation: "hud-spin 27s linear infinite" }}
         >
           <ArcBand cx={c} cy={c} r={ringSize * 0.29} segments={arcMid} stroke="var(--color-accent)" strokeWidth={sw(0.032)} cap="square" />
         </svg>
 
         {/* L6 — very fine dashed detail ring between major layers, static */}
-        <svg width={ringSize} height={ringSize} viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0">
+        <svg viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0" style={ringBox}>
           <circle
             cx={c}
             cy={c}
@@ -924,11 +919,9 @@ function StatusHud({ size }: { size: number }) {
 
         {/* L7 — sparser, longer/thicker tick ring, slow reverse spin */}
         <svg
-          width={ringSize}
-          height={ringSize}
           viewBox={`0 0 ${ringSize} ${ringSize}`}
           className="absolute inset-0"
-          style={{ animation: "hud-spin 60s linear infinite reverse" }}
+          style={{ ...ringBox, animation: "hud-spin 60s linear infinite reverse" }}
         >
           <TickRing
             cx={c}
@@ -942,35 +935,31 @@ function StatusHud({ size }: { size: number }) {
         </svg>
 
         {/* L8 — inner thin outline, static */}
-        <svg width={ringSize} height={ringSize} viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0">
+        <svg viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0" style={ringBox}>
           <circle cx={c} cy={c} r={ringSize * 0.17} fill="none" stroke="var(--color-primary)" strokeWidth={sw(0.006)} />
         </svg>
 
         {/* L9 — third, tighter segmented arc band, fast reverse spin */}
         <svg
-          width={ringSize}
-          height={ringSize}
           viewBox={`0 0 ${ringSize} ${ringSize}`}
           className="absolute inset-0"
-          style={{ animation: "hud-spin 18s linear infinite reverse" }}
+          style={{ ...ringBox, animation: "hud-spin 18s linear infinite reverse" }}
         >
           <ArcBand cx={c} cy={c} r={ringSize * 0.135} segments={arcInner} stroke="var(--color-primary)" strokeWidth={sw(0.02)} cap="butt" />
         </svg>
 
         {/* L10 — dense fine dot ring, medium spin */}
         <svg
-          width={ringSize}
-          height={ringSize}
           viewBox={`0 0 ${ringSize} ${ringSize}`}
           className="absolute inset-0"
-          style={{ animation: "hud-spin 33s linear infinite" }}
+          style={{ ...ringBox, animation: "hud-spin 33s linear infinite" }}
         >
           <DotRing cx={c} cy={c} r={ringSize * 0.1} count={50} dotRadius={sw(0.004)} color="var(--color-primary)" />
         </svg>
 
         {/* L11 — targeting reticle ring: a static ring plus 4 cardinal
             crosshair alignment ticks, like a lock indicator, doesn't spin */}
-        <svg width={ringSize} height={ringSize} viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0">
+        <svg viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0" style={ringBox}>
           <circle cx={c} cy={c} r={ringSize * 0.07} fill="none" stroke="var(--color-primary)" strokeWidth={sw(0.005)} />
           {[0, 90, 180, 270].map((angle) => {
             const outer = polar(c, c, ringSize * 0.09, angle);
@@ -983,7 +972,7 @@ function StatusHud({ size }: { size: number }) {
 
         {/* Center reticle cluster — nested fine circles + center dot,
             behind the "00/00" readout text below */}
-        <svg width={ringSize} height={ringSize} viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0">
+        <svg viewBox={`0 0 ${ringSize} ${ringSize}`} className="absolute inset-0" style={ringBox}>
           <circle cx={c} cy={c} r={ringSize * 0.04} fill="none" stroke="var(--color-primary)" strokeWidth={sw(0.004)} />
           <circle cx={c} cy={c} r={ringSize * 0.02} fill="none" stroke="var(--color-primary)" strokeWidth={sw(0.004)} />
           <circle cx={c} cy={c} r={1.2} fill="var(--color-primary)" />
@@ -1023,7 +1012,7 @@ const ARIA_OUTER_BAND: [number, number][] = [
 
 function AriaGauge({ size }: { size: number }) {
   return (
-    <div className="relative" style={{ width: size, height: size, fontFamily: "'Saira', sans-serif" }}>
+    <div className="relative" style={{ width: rem(size), height: rem(size), fontFamily: "'Saira', sans-serif" }}>
       {/* overflow: visible — the new outer layers below extend past the
           nominal 280x280 viewBox (up to r=210), which the SVG's default
           overflow:hidden would otherwise clip flush at the box edge. The
@@ -1187,8 +1176,8 @@ function AriaGauge({ size }: { size: number }) {
       <div
         className="absolute inset-0 flex items-center justify-center font-bold"
         style={{
-          fontSize: size * 0.085,
-          letterSpacing: size * 0.02,
+          fontSize: rem(size * 0.085),
+          letterSpacing: rem(size * 0.02),
           color: "#dff1fb",
         }}
       >
@@ -1233,7 +1222,7 @@ function HudBackdrop() {
           image's bottom edge flush with the row's actual bottom edge
           instead of eyeballing a percentage against the wrong box. */}
       <div className="absolute bottom-12 left-[2%]">
-        <img src="/images/work/Vector%201.png" alt="" aria-hidden className="h-[410px] w-[80px] object-contain" />
+        <img src="/images/work/Vector%201.png" alt="" aria-hidden className="h-[25.625rem] w-[5rem] object-contain" />
       </div>
       {/* Top-right silhouette — Joyce's second reference vector (public/
           images/work/Group 45.png), same "use directly, no recoloring"
@@ -1244,7 +1233,7 @@ function HudBackdrop() {
           one, landing this image's top edge flush with the row's actual
           top edge. */}
       <div className="absolute top-12 right-[2%]">
-        <img src="/images/work/Group%2045.png" alt="" aria-hidden className="h-[300px] w-[34px] object-contain" />
+        <img src="/images/work/Group%2045.png" alt="" aria-hidden className="h-[18.75rem] w-[2.125rem] object-contain" />
       </div>
     </div>
   );

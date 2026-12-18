@@ -60,12 +60,12 @@ function TitleBodyCard({
           />
         </div>
       ) : index !== undefined && (
-        <div className="absolute -top-5 left-0 font-serif text-[28px] leading-none font-bold text-[#0AD48C]">
+        <div className="absolute -top-5 left-0 font-serif text-[length:calc(1.75*var(--tr))] leading-none font-bold text-[#0AD48C]">
           #{index + 1}
         </div>
       )}
-      <h3 className="mb-1.5 font-serif text-[17px] font-bold text-[var(--color-fg)]">{title}</h3>
-      <p className="text-[15px] leading-relaxed text-[var(--color-fg)]">{body}</p>
+      <h3 className="mb-1.5 font-serif text-[length:calc(1.0625*var(--tr))] font-bold text-[var(--color-fg)]">{title}</h3>
+      <p className="text-[length:calc(0.9375*var(--tr))] leading-relaxed text-[var(--color-fg)]">{body}</p>
     </div>
   );
 }
@@ -108,8 +108,8 @@ function PillarCard({ pillar }: { pillar: CaseStudyHelport["painPoints"]["pillar
           }}
         />
       )}
-      <h3 className="mb-1.5 font-serif text-[17px] font-bold text-[var(--color-fg)]">{pillar.title}</h3>
-      <p className="text-[15px] leading-relaxed text-[var(--color-fg)]">{pillar.body}</p>
+      <h3 className="mb-1.5 font-serif text-[length:calc(1.0625*var(--tr))] font-bold text-[var(--color-fg)]">{pillar.title}</h3>
+      <p className="text-[length:calc(0.9375*var(--tr))] leading-relaxed text-[var(--color-fg)]">{pillar.body}</p>
     </motion.div>
   );
 }
@@ -153,21 +153,21 @@ function PricingHalf({
       viewport={{ once: true, margin: "-80px 0px -80px 0px" }}
     >
       <div
-        className={`mb-2 font-mono text-[11px] font-semibold tracking-wider uppercase ${
+        className={`mb-2 font-mono text-[length:calc(0.6875*var(--tr))] font-semibold tracking-wider uppercase ${
           dark ? "text-[var(--color-primary-light)]" : "text-[var(--color-muted)]"
         }`}
       >
         {data.title}
       </div>
       <div
-        className={`font-serif text-[28px] leading-tight font-bold ${
+        className={`font-serif text-[length:calc(1.75*var(--tr))] leading-tight font-bold ${
           dark ? "text-[var(--color-bg)]" : "text-[var(--color-fg)]"
         }`}
       >
         <CountingHeadline text={data.headline} />
       </div>
       <p
-        className={`mt-1 mb-6 text-[14px] ${
+        className={`mt-1 mb-6 text-[length:calc(0.875*var(--tr))] ${
           dark ? "text-[color-mix(in_srgb,var(--color-bg)_70%,transparent)]" : "text-[var(--color-muted)]"
         }`}
       >
@@ -201,11 +201,11 @@ function PricingHalf({
                 }}
               />
             )}
-            <span className={`relative text-[14px] ${dark ? "text-[var(--color-bg)]" : "text-[var(--color-fg)]"}`}>
+            <span className={`relative text-[length:calc(0.875*var(--tr))] ${dark ? "text-[var(--color-bg)]" : "text-[var(--color-fg)]"}`}>
               {row.label}
             </span>
             <span
-              className={`relative font-mono text-[13px] whitespace-nowrap ${
+              className={`relative font-mono text-[length:calc(0.8125*var(--tr))] whitespace-nowrap ${
                 "highlight" in row && row.highlight
                   ? "font-bold text-[var(--color-primary-light)]"
                   : dark
@@ -272,15 +272,15 @@ function TargetMarketCard({ targetMarket }: { targetMarket: CaseStudyHelport["ma
                   To"/"Then") and on the heading (only phase 1's wraps to 2
                   lines at this column width) — without it, whichever
                   column wraps starts its bullets lower than its neighbors. */}
-              <div className="mb-2 min-h-8 font-mono text-[11px] leading-snug font-bold tracking-wider text-[#00774D] uppercase">
+              <div className="mb-2 min-h-8 font-mono text-[length:calc(0.6875*var(--tr))] leading-snug font-bold tracking-wider text-[#00774D] uppercase">
                 {phase.step} — {phase.stepLabel}
               </div>
-              <h4 className="mb-3 min-h-13 font-serif text-[19px] leading-snug font-bold text-[var(--color-fg)]">
+              <h4 className="mb-3 min-h-13 font-serif text-[length:calc(1.1875*var(--tr))] leading-snug font-bold text-[var(--color-fg)]">
                 {phase.heading}
               </h4>
               <ul className="flex flex-col gap-2.5">
                 {phase.bullets.map((bullet, j) => (
-                  <li key={j} className="flex gap-2 text-[14px] leading-relaxed text-[var(--color-fg)]">
+                  <li key={j} className="flex gap-2 text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-fg)]">
                     <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0AD48C]" />
                     <span>{bullet}</span>
                   </li>
@@ -300,12 +300,12 @@ function TargetMarketCard({ targetMarket }: { targetMarket: CaseStudyHelport["ma
             className="rounded-xl border bg-white p-6 shadow-[0px_1px_2px_rgba(0,0,0,0.06),0px_4px_14px_rgba(0,0,0,0.05)]"
             style={{ borderColor: HELPORT_CARD_BORDER }}
           >
-            <div className="mb-2 font-mono text-[11px] font-bold tracking-wider text-[#00774D] uppercase">
+            <div className="mb-2 font-mono text-[length:calc(0.6875*var(--tr))] font-bold tracking-wider text-[#00774D] uppercase">
               {block.label}
             </div>
             <ul className="flex flex-col gap-2">
               {block.bullets.map((bullet, j) => (
-                <li key={j} className="flex gap-2 text-[14px] leading-relaxed text-[var(--color-fg)]">
+                <li key={j} className="flex gap-2 text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-fg)]">
                   <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0AD48C]" />
                   <span>{bullet}</span>
                 </li>
@@ -363,11 +363,11 @@ function DemoIterations({
             >
               {i !== 1 && (
                 <div className="mb-2 flex items-baseline gap-2">
-                  <span className="font-mono text-[11px] font-bold tracking-wider text-[var(--color-muted)] uppercase">
+                  <span className="font-mono text-[length:calc(0.6875*var(--tr))] font-bold tracking-wider text-[var(--color-muted)] uppercase">
                     {iteration.title}
                   </span>
                   {iteration.stage && (
-                    <span className="rounded-full bg-[var(--color-border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--color-muted)] uppercase">
+                    <span className="rounded-full bg-[var(--color-border)] px-2 py-0.5 text-[length:calc(0.625*var(--tr))] font-semibold text-[var(--color-muted)] uppercase">
                       {iteration.stage}
                     </span>
                   )}
@@ -380,15 +380,15 @@ function DemoIterations({
               {iteration.feedback.length > 0 && (
                 <>
                   {iteration.feedbackLabel && (
-                    <div className="mb-2 font-mono text-[11px] font-bold tracking-wider text-[var(--color-muted)] uppercase">
+                    <div className="mb-2 font-mono text-[length:calc(0.6875*var(--tr))] font-bold tracking-wider text-[var(--color-muted)] uppercase">
                       {iteration.feedbackLabel}
                     </div>
                   )}
                   <div className="flex flex-col gap-4">
                     {iteration.feedback.map((item, j) => (
                       <div key={j}>
-                        <h4 className="text-[14px] font-semibold text-[var(--color-fg)]">{item.label}</h4>
-                        <p className="mt-0.5 text-[14px] leading-relaxed text-[var(--color-muted)]">
+                        <h4 className="text-[length:calc(0.875*var(--tr))] font-semibold text-[var(--color-fg)]">{item.label}</h4>
+                        <p className="mt-0.5 text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)]">
                           {item.detail}
                         </p>
                       </div>
@@ -398,10 +398,10 @@ function DemoIterations({
               )}
               {iteration.outcome && (
                 <div className="mt-4 border-t pt-4" style={{ borderColor: HELPORT_CARD_BORDER }}>
-                  <span className="font-mono text-[11px] font-bold tracking-wider text-[var(--color-muted)] uppercase">
+                  <span className="font-mono text-[length:calc(0.6875*var(--tr))] font-bold tracking-wider text-[var(--color-muted)] uppercase">
                     Design Outcome
                   </span>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--color-fg)]">
+                  <p className="mt-1.5 text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-fg)]">
                     {iteration.outcome.map((segment, k) =>
                       typeof segment === "string" ? (
                         <Fragment key={k}>{segment}</Fragment>
@@ -421,17 +421,17 @@ function DemoIterations({
 
       {demoIterations.videos.length > 0 && (
         <div className="flex flex-col gap-7">
-          <span className="self-center text-center font-mono text-[11px] font-bold tracking-wider text-[var(--color-muted)] uppercase">
+          <span className="self-center text-center font-mono text-[length:calc(0.6875*var(--tr))] font-bold tracking-wider text-[var(--color-muted)] uppercase">
             Final Prototype
           </span>
           <div className="flex flex-col gap-20">
             {demoIterations.videos.map((video) => (
               <Reveal key={video.src} variant="scale" className="flex flex-col gap-5">
-                <div className="mx-auto w-full max-w-[900px] text-center">
-                  <div className="font-mono text-[12px] font-bold tracking-wider text-[#0AD48C] uppercase">
+                <div className="mx-auto w-full max-w-[56.25rem] text-center">
+                  <div className="font-mono text-[length:calc(0.75*var(--tr))] font-bold tracking-wider text-[#0AD48C] uppercase">
                     {video.title}
                   </div>
-                  <h3 className="mt-2 font-serif text-[22px] leading-tight font-bold whitespace-nowrap text-[var(--color-fg)] sm:text-[30px] lg:text-[34px]">
+                  <h3 className="mt-2 font-serif text-[length:calc(1.375*var(--tr))] leading-tight font-bold whitespace-nowrap text-[var(--color-fg)] sm:text-[length:calc(1.875*var(--tr))] lg:text-[length:calc(2.125*var(--tr))]">
                     {video.subtitle}
                   </h3>
                 </div>
@@ -456,7 +456,7 @@ function DemoIterations({
                   className="mx-auto w-full max-w-2xl rounded-xl border border-[var(--color-border)] object-cover"
                 />
                 )}
-                <p className="mx-auto w-full max-w-2xl text-[16px] leading-relaxed text-[var(--color-fg)]">
+                <p className="mx-auto w-full max-w-2xl text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-fg)]">
                   {video.explanation}
                 </p>
               </Reveal>
@@ -484,9 +484,9 @@ function PersonaHeadshot({ name, image }: { name: string; image?: string }) {
       aria-hidden
       style={{
         backgroundImage:
-          "repeating-linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.14) 5px, transparent 5px, transparent 10px)",
+          "repeating-linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.14) 0.3125rem, transparent 0.3125rem, transparent 0.625rem)",
       }}
-      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/10 text-center font-mono text-[8px] leading-tight text-white/70 uppercase"
+      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/10 text-center font-mono text-[length:calc(0.5*var(--tr))] leading-tight text-white/70 uppercase"
     >
       Headshot
     </div>
@@ -526,8 +526,8 @@ function PersonaCard({
         <div className="flex items-center gap-4">
           <PersonaHeadshot name={persona.name} image={persona.image} />
           <div>
-            <h3 className="font-serif text-[26px] font-bold text-white">{persona.name}</h3>
-            <p className="mt-0.5 text-[11px] font-semibold tracking-wide text-white/85 uppercase">
+            <h3 className="font-serif text-[length:calc(1.625*var(--tr))] font-bold text-white">{persona.name}</h3>
+            <p className="mt-0.5 text-[length:calc(0.6875*var(--tr))] font-semibold tracking-wide text-white/85 uppercase">
               {persona.role}
             </p>
           </div>
@@ -535,27 +535,27 @@ function PersonaCard({
         <div className="grid grid-cols-[auto_auto] items-baseline gap-x-2 gap-y-1 sm:justify-end">
           {persona.meta.map((row) => (
             <Fragment key={row.label}>
-              <span className="text-right font-mono text-[10px] font-semibold tracking-wider text-white/60 uppercase">
+              <span className="text-right font-mono text-[length:calc(0.625*var(--tr))] font-semibold tracking-wider text-white/60 uppercase">
                 {row.label}
               </span>
-              <span className="text-[12px] text-white/95">{row.value}</span>
+              <span className="text-[length:calc(0.75*var(--tr))] text-white/95">{row.value}</span>
             </Fragment>
           ))}
         </div>
       </div>
 
       <div className="flex-1 p-6">
-        <p className="mb-5 border-b border-[var(--color-border)] pb-5 font-serif text-[17px] leading-relaxed text-[var(--color-fg)] italic">
+        <p className="mb-5 border-b border-[var(--color-border)] pb-5 font-serif text-[length:calc(1.0625*var(--tr))] leading-relaxed text-[var(--color-fg)] italic">
           “{persona.quote}”
         </p>
 
         <div className="mb-5">
-          <div className="mb-2 font-mono text-[11px] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
+          <div className="mb-2 font-mono text-[length:calc(0.6875*var(--tr))] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
             Objectives
           </div>
           <ul className="flex flex-col gap-2">
             {persona.objectives.map((item, i) => (
-              <li key={i} className="text-[13px] leading-relaxed text-[var(--color-muted)]">
+              <li key={i} className="text-[length:calc(0.8125*var(--tr))] leading-relaxed text-[var(--color-muted)]">
                 • <span className="font-semibold text-[var(--color-fg)]">{item.label}:</span> {item.detail}
               </li>
             ))}
@@ -563,12 +563,12 @@ function PersonaCard({
         </div>
 
         <div className="border-t border-[var(--color-border)] pt-5">
-          <div className="mb-2 font-mono text-[11px] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
+          <div className="mb-2 font-mono text-[length:calc(0.6875*var(--tr))] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
             Frustrations
           </div>
           <ul className="flex flex-col gap-2">
             {persona.frustrations.map((item, i) => (
-              <li key={i} className="text-[13px] leading-relaxed text-[var(--color-muted)]">
+              <li key={i} className="text-[length:calc(0.8125*var(--tr))] leading-relaxed text-[var(--color-muted)]">
                 • <span className="font-semibold text-[var(--color-fg)]">{item.label}:</span> {item.detail}
               </li>
             ))}
@@ -600,7 +600,7 @@ function DemoFlowDiagram({
       {/* Mobile-only compact legend — at this width there's no room for the
           side gutter the sm+ layout uses below, so the two layers are named
           once up top instead. */}
-      <div className="mb-5 flex items-center gap-3 text-[10px] font-bold tracking-wider uppercase sm:hidden">
+      <div className="mb-5 flex items-center gap-3 text-[length:calc(0.625*var(--tr))] font-bold tracking-wider uppercase sm:hidden">
         <span
           className="rounded-2xl border bg-white px-3 py-1.5 text-center leading-tight text-[var(--color-fg)]"
           style={{ borderColor: HELPORT_CARD_BORDER }}
@@ -628,13 +628,13 @@ function DemoFlowDiagram({
             its own band and colored to match that band's own boxes (white/
             bordered for Human, mint for Co-Pilot) instead of a shared
             legend. Two lines each (word / "Layer") instead of one nowrap
-            line. The min-h-[72px] zones and h-5 spacer below mirror the
+            line. The min-h-[4.5rem] zones and h-5 spacer below mirror the
             stage/co-pilot box height and connector height so each label
             centers against the band it names. */}
         <div className="hidden shrink-0 flex-col gap-2 sm:flex">
-          <div className="flex min-h-[72px] items-center">
+          <div className="flex min-h-[4.5rem] items-center">
             <span
-              className="rounded-2xl border bg-white px-3 py-2 text-center text-[10px] leading-tight font-bold tracking-wider text-[var(--color-fg)] uppercase"
+              className="rounded-2xl border bg-white px-3 py-2 text-center text-[length:calc(0.625*var(--tr))] leading-tight font-bold tracking-wider text-[var(--color-fg)] uppercase"
               style={{ borderColor: HELPORT_CARD_BORDER }}
             >
               Human
@@ -643,9 +643,9 @@ function DemoFlowDiagram({
             </span>
           </div>
           <div className="h-5" aria-hidden />
-          <div className="flex min-h-[72px] items-center">
+          <div className="flex min-h-[4.5rem] items-center">
             <span
-              className="rounded-2xl border px-3 py-2 text-center text-[10px] leading-tight font-bold tracking-wider uppercase"
+              className="rounded-2xl border px-3 py-2 text-center text-[length:calc(0.625*var(--tr))] leading-tight font-bold tracking-wider uppercase"
               style={{
                 backgroundColor: `color-mix(in srgb, ${HELPORT_MINT} 16%, white)`,
                 borderColor: `color-mix(in srgb, ${HELPORT_MINT} 42%, white)`,
@@ -706,7 +706,7 @@ function FlowSequence({
               {/* 1. the human step */}
               <motion.div
                 variants={flowShown(flowAt(i, 0))}
-                className="flex min-h-[72px] w-full items-center justify-center rounded-xl border bg-white px-4 py-4 text-center text-[14px] leading-snug font-bold text-[var(--color-fg)]"
+                className="flex min-h-[4.5rem] w-full items-center justify-center rounded-xl border bg-white px-4 py-4 text-center text-[length:calc(0.875*var(--tr))] leading-snug font-bold text-[var(--color-fg)]"
                 style={{ borderColor: HELPORT_CARD_BORDER, boxShadow: "0px 1px 2px rgba(0,0,0,0.06), 0px 4px 14px rgba(0,0,0,0.05)" }}
               >
                 {step.title}
@@ -717,8 +717,8 @@ function FlowSequence({
                   <motion.div
                     className="h-5 w-1 origin-top rounded-full"
                     style={{
-                      backgroundImage: `radial-gradient(circle, ${HELPORT_MINT} 1.5px, transparent 1.8px)`,
-                      backgroundSize: "4px 8px",
+                      backgroundImage: `radial-gradient(circle, ${HELPORT_MINT} 0.09375rem, transparent 0.1125rem)`,
+                      backgroundSize: "0.25rem 0.5rem",
                       backgroundRepeat: "repeat-y",
                     }}
                     variants={{
@@ -729,7 +729,7 @@ function FlowSequence({
                   {/* 3. …to the co-pilot system and what it does */}
                   <motion.div
                     variants={flowShown(flowAt(i, 0.4))}
-                    className="flex min-h-[72px] w-full items-center justify-center rounded-xl border px-4 py-3 text-center text-[14px] leading-snug font-bold"
+                    className="flex min-h-[4.5rem] w-full items-center justify-center rounded-xl border px-4 py-3 text-center text-[length:calc(0.875*var(--tr))] leading-snug font-bold"
                     style={{
                       backgroundColor: `color-mix(in srgb, ${HELPORT_MINT} 16%, white)`,
                       borderColor: `color-mix(in srgb, ${HELPORT_MINT} 42%, white)`,
@@ -740,7 +740,7 @@ function FlowSequence({
                   </motion.div>
                   <motion.div
                     variants={flowShown(flowAt(i, 0.5))}
-                    className="w-full rounded-md bg-white/70 p-2.5 text-center text-[13px] leading-snug text-[var(--color-fg)]"
+                    className="w-full rounded-md bg-white/70 p-2.5 text-center text-[length:calc(0.8125*var(--tr))] leading-snug text-[var(--color-fg)]"
                   >
                     {system.caption}
                   </motion.div>
@@ -749,8 +749,8 @@ function FlowSequence({
             </div>
             {/* 4. the arrow draws to the next step */}
             {i < flow.length - 1 && (
-              <div aria-hidden className="hidden items-start justify-center pt-[29px] sm:flex">
-                <svg viewBox="0 0 22 14" className="h-3.5 w-[22px]" fill="none" stroke={HELPORT_MEDIUM} strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round">
+              <div aria-hidden className="hidden items-start justify-center pt-[1.8125rem] sm:flex">
+                <svg viewBox="0 0 22 14" className="h-3.5 w-[1.375rem]" fill="none" stroke={HELPORT_MEDIUM} strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round">
                   <motion.path
                     d="M1 7h18M14 2l5 5-5 5"
                     variants={{
@@ -777,7 +777,7 @@ function CompetitorAuditGrid({
 }: {
   competitors: CaseStudyHelport["competitive"]["competitors"];
 }) {
-  const gridTemplateColumns = `minmax(46px, 64px) repeat(${competitors.length}, minmax(0, 1fr))`;
+  const gridTemplateColumns = `minmax(2.875rem, 4rem) repeat(${competitors.length}, minmax(0, 1fr))`;
   const consBg = `color-mix(in srgb, ${HELPORT_MINT} 14%, white)`;
   const bodyRows = [
     {
@@ -831,7 +831,7 @@ function CompetitorAuditGrid({
           style={{ gridTemplateColumns }}
         >
           <div
-            className="flex items-start rounded-xl bg-[var(--color-card)] px-2 py-4 text-[12px] leading-tight font-bold text-[#00422B] shadow-[0px_1px_2px_rgba(0,0,0,0.04)]"
+            className="flex items-start rounded-xl bg-[var(--color-card)] px-2 py-4 text-[length:calc(0.75*var(--tr))] leading-tight font-bold text-[#00422B] shadow-[0px_1px_2px_rgba(0,0,0,0.04)]"
           >
             {row.label}
           </div>
@@ -841,7 +841,7 @@ function CompetitorAuditGrid({
             return (
               <div
                 key={c.name}
-                className={`min-w-0 px-2.5 py-4 text-[12.5px] leading-snug ${
+                className={`min-w-0 px-2.5 py-4 text-[length:calc(0.78125*var(--tr))] leading-snug ${
                   competitorIndex === 0 ? "" : "border-l border-dashed border-[var(--color-border)]"
                 } ${
                   rowIndex === bodyRows.length - 1
@@ -896,13 +896,13 @@ function PerceptualMap({
       className="flex h-full flex-col rounded-xl border bg-[var(--color-card)] p-4"
       style={{ borderColor: HELPORT_CARD_BORDER, boxShadow: HELPORT_SOFT_SHADOW }}
     >
-      <h4 className="mb-4 text-center font-serif text-[17px] font-bold text-[var(--color-fg)]">
+      <h4 className="mb-4 text-center font-serif text-[length:calc(1.0625*var(--tr))] font-bold text-[var(--color-fg)]">
         {title}
       </h4>
       {/* On scroll-in: the axes draw out from the center, the competitors pop
           in one by one, Helport lands last and keeps rippling */}
       <motion.div
-        className="relative min-h-[300px] w-full flex-1 overflow-hidden"
+        className="relative min-h-[18.75rem] w-full flex-1 overflow-hidden"
         initial="hidden"
         whileInView="shown"
         viewport={{ once: true, margin: "-80px 0px -80px 0px" }}
@@ -913,11 +913,11 @@ function PerceptualMap({
         />
         <div
           aria-hidden
-          className="absolute top-1/2 right-4 h-0 w-0 -translate-y-1/2 border-y-[5px] border-l-[8px] border-y-transparent border-l-[#0AD48C]/70"
+          className="absolute top-1/2 right-4 h-0 w-0 -translate-y-1/2 border-y-[0.3125rem] border-l-[0.5rem] border-y-transparent border-l-[#0AD48C]/70"
         />
         <div
           aria-hidden
-          className="absolute top-1/2 left-4 h-0 w-0 -translate-y-1/2 border-y-[5px] border-r-[8px] border-y-transparent border-r-[#0AD48C]/70"
+          className="absolute top-1/2 left-4 h-0 w-0 -translate-y-1/2 border-y-[0.3125rem] border-r-[0.5rem] border-y-transparent border-r-[#0AD48C]/70"
         />
         <motion.div
           className="absolute inset-y-4 left-1/2 w-px bg-[#0AD48C]/45"
@@ -925,22 +925,22 @@ function PerceptualMap({
         />
         <div
           aria-hidden
-          className="absolute top-4 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[5px] border-b-[8px] border-x-transparent border-b-[#0AD48C]/70"
+          className="absolute top-4 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[0.3125rem] border-b-[0.5rem] border-x-transparent border-b-[#0AD48C]/70"
         />
         <div
           aria-hidden
-          className="absolute bottom-4 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[5px] border-t-[8px] border-x-transparent border-t-[#0AD48C]/70"
+          className="absolute bottom-4 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[0.3125rem] border-t-[0.5rem] border-x-transparent border-t-[#0AD48C]/70"
         />
-        <span className="absolute top-0 left-1/2 max-w-[12rem] -translate-x-1/2 text-center text-[11px] leading-tight font-semibold text-[var(--color-muted)]">
+        <span className="absolute top-0 left-1/2 max-w-[12rem] -translate-x-1/2 text-center text-[length:calc(0.6875*var(--tr))] leading-tight font-semibold text-[var(--color-muted)]">
           {yAxis[1]}
         </span>
-        <span className="absolute bottom-0 left-1/2 max-w-none -translate-x-1/2 text-center text-[11px] leading-tight font-semibold whitespace-nowrap text-[var(--color-muted)]">
+        <span className="absolute bottom-0 left-1/2 max-w-none -translate-x-1/2 text-center text-[length:calc(0.6875*var(--tr))] leading-tight font-semibold whitespace-nowrap text-[var(--color-muted)]">
           {yAxis[0]}
         </span>
-        <span className="absolute top-[calc(50%+0.5rem)] left-4 w-[4.25rem] text-left text-[11px] leading-tight font-semibold text-[var(--color-muted)]">
+        <span className="absolute top-[calc(50%+0.5rem)] left-4 w-[4.25rem] text-left text-[length:calc(0.6875*var(--tr))] leading-tight font-semibold text-[var(--color-muted)]">
           {xAxis[0]}
         </span>
-        <span className="absolute top-[calc(50%+0.5rem)] right-1 w-[5.75rem] text-right text-[11px] leading-tight font-semibold text-[var(--color-muted)]">
+        <span className="absolute top-[calc(50%+0.5rem)] right-1 w-[5.75rem] text-right text-[length:calc(0.6875*var(--tr))] leading-tight font-semibold text-[var(--color-muted)]">
           {xAxis[1]}
         </span>
 
@@ -1004,7 +1004,7 @@ function PerceptualMap({
                 <img src={point.logo} alt={point.name} className="max-h-6 max-w-full object-contain" />
               </div>
             )}
-            <span className="text-[10px] font-semibold whitespace-nowrap text-[var(--color-muted)]">
+            <span className="text-[length:calc(0.625*var(--tr))] font-semibold whitespace-nowrap text-[var(--color-muted)]">
               {point.name}
             </span>
           </motion.div>
@@ -1033,11 +1033,11 @@ function CompetitiveConclusionCallout({ conclusion }: { conclusion: string }) {
           className="h-11 w-1 origin-top rounded-full"
           style={{
             backgroundImage: `linear-gradient(to bottom, color-mix(in srgb, ${HELPORT_MINT} 18%, white), ${HELPORT_MINT})`,
-            WebkitMaskImage: "radial-gradient(circle, black 1.5px, transparent 1.8px)",
-            WebkitMaskSize: "4px 8px",
+            WebkitMaskImage: "radial-gradient(circle, black 0.09375rem, transparent 0.1125rem)",
+            WebkitMaskSize: "0.25rem 0.5rem",
             WebkitMaskRepeat: "repeat-y",
-            maskImage: "radial-gradient(circle, black 1.5px, transparent 1.8px)",
-            maskSize: "4px 8px",
+            maskImage: "radial-gradient(circle, black 0.09375rem, transparent 0.1125rem)",
+            maskSize: "0.25rem 0.5rem",
             maskRepeat: "repeat-y",
           }}
           variants={{
@@ -1045,7 +1045,7 @@ function CompetitiveConclusionCallout({ conclusion }: { conclusion: string }) {
             shown: {
               scaleY: 1,
               // the dots' drift: the mask slides one dot-step down, on loop
-              maskPosition: ["0px 0px", "0px 8px"],
+              maskPosition: ["0rem 0rem", "0rem 0.5rem"],
               transition: {
                 scaleY: { duration: 0.5, ease: "easeOut" },
                 maskPosition: { duration: 0.6, ease: "linear", repeat: Infinity, delay: 1.2 },
@@ -1054,7 +1054,7 @@ function CompetitiveConclusionCallout({ conclusion }: { conclusion: string }) {
           }}
         />
         <motion.div
-          className="h-0 w-0 border-x-[6px] border-t-[9px] border-x-transparent border-t-[#0AD48C]"
+          className="h-0 w-0 border-x-[0.375rem] border-t-[0.5625rem] border-x-transparent border-t-[#0AD48C]"
           variants={{
             hidden: { opacity: 0, y: -8 },
             shown: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 400, damping: 14, delay: 0.45 } },
@@ -1072,7 +1072,7 @@ function CompetitiveConclusionCallout({ conclusion }: { conclusion: string }) {
           borderColor: "rgb(92 188 180 / 0.5)",
         }}
       >
-        <p className="mx-auto max-w-5xl text-[18px] leading-snug font-normal text-white">
+        <p className="mx-auto max-w-5xl text-[length:calc(1.125*var(--tr))] leading-snug font-normal text-white">
           <strong className="font-bold">{lead}</strong>
           {beforeFocus.replace(lead, "")}
           <strong className="font-bold">{focus}</strong>
@@ -1135,10 +1135,10 @@ export default function HelportCaseStudyPage({
             load-bearing phrases bolded in Helport's own teal so the
             statement doesn't just blend into the surrounding body copy. */}
         <div className="relative mb-16 w-full pl-8 sm:mb-20 sm:pl-12">
-          <div className="absolute top-0 left-0 font-serif text-[5.5rem] leading-none text-[var(--color-border)]">
+          <div className="absolute top-0 left-0 font-serif text-[length:calc(5.5*var(--tr))] leading-none text-[var(--color-border)]">
             “
           </div>
-          <p className="pt-7 font-serif text-[22px] leading-relaxed text-[var(--color-fg)]">
+          <p className="pt-7 font-serif text-[length:calc(1.375*var(--tr))] leading-relaxed text-[var(--color-fg)]">
             {caseStudy.problemStatement.map((segment, i) =>
               typeof segment === "string" ? (
                 <Fragment key={i}>{segment}</Fragment>
@@ -1153,7 +1153,7 @@ export default function HelportCaseStudyPage({
       </CaseStudySection>
 
       <CaseStudySection id="solution" number="04 — Solutions" title="Built to fix it">
-        <p className="mb-8 text-[18px] leading-relaxed font-semibold text-[var(--color-fg)]">
+        <p className="mb-8 text-[length:calc(1.125*var(--tr))] leading-relaxed font-semibold text-[var(--color-fg)]">
           {caseStudy.solution.intro}
         </p>
         <div className="mt-3 mb-11 grid grid-cols-1 items-stretch gap-x-6 gap-y-10 sm:grid-cols-2">
@@ -1203,7 +1203,7 @@ export default function HelportCaseStudyPage({
           coPilotSystems={caseStudy.demo.coPilotSystems}
           flow={caseStudy.demo.flow}
         />
-        <p className="mb-11 text-[16px] leading-relaxed text-[var(--color-fg)]">{caseStudy.demo.summary}</p>
+        <p className="mb-11 text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-fg)]">{caseStudy.demo.summary}</p>
       </CaseStudySection>
 
       <CaseStudySection id="demo-iterations" number="08 — Design Process" title="Design Process">
@@ -1236,11 +1236,11 @@ export default function HelportCaseStudyPage({
               className="rounded-xl border bg-white p-6"
               style={{ borderColor: HELPORT_CARD_BORDER, boxShadow: HELPORT_SOFT_SHADOW }}
             >
-              <div className="font-serif text-[1.75rem] leading-tight font-bold text-[#00774D]">
+              <div className="font-serif text-[length:calc(1.75*var(--tr))] leading-tight font-bold text-[#00774D]">
                 {stat.value}
               </div>
-              <p className="mt-1 text-[14px] leading-snug font-semibold text-[var(--color-fg)]">{stat.label}</p>
-              <p className="mt-1.5 text-[14px] leading-snug text-[var(--color-fg)]">{stat.detail}</p>
+              <p className="mt-1 text-[length:calc(0.875*var(--tr))] leading-snug font-semibold text-[var(--color-fg)]">{stat.label}</p>
+              <p className="mt-1.5 text-[length:calc(0.875*var(--tr))] leading-snug text-[var(--color-fg)]">{stat.detail}</p>
             </Reveal>
           ))}
         </div>
@@ -1252,12 +1252,12 @@ export default function HelportCaseStudyPage({
               the left, the link to the original on the right */}
           <Reveal variant="soft" className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <div>
-              <div className="font-serif text-[3rem] leading-none font-bold" style={{ color: HELPORT_MEDIUM }}>
+              <div className="font-serif text-[length:calc(3*var(--tr))] leading-none font-bold" style={{ color: HELPORT_MEDIUM }}>
                 {caseStudy.recognition.result}
               </div>
-              <p className="mt-3 font-serif text-[20px] leading-snug font-bold text-[var(--color-fg)]">
+              <p className="mt-3 font-serif text-[length:calc(1.25*var(--tr))] leading-snug font-bold text-[var(--color-fg)]">
                 {caseStudy.recognition.event}
-                <span className="ml-2 font-sans text-[15px] font-normal text-[var(--color-muted)]">
+                <span className="ml-2 font-sans text-[length:calc(0.9375*var(--tr))] font-normal text-[var(--color-muted)]">
                   {caseStudy.recognition.year}
                 </span>
               </p>
@@ -1266,7 +1266,7 @@ export default function HelportCaseStudyPage({
               href={caseStudy.recognition.post.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors hover:bg-[color-mix(in_srgb,#0AD48C_12%,white)]"
+              className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[length:calc(0.875*var(--tr))] font-semibold transition-colors hover:bg-[color-mix(in_srgb,#0AD48C_12%,white)]"
               style={{ borderColor: HELPORT_MINT, color: HELPORT_DARK }}
             >
               View on LinkedIn <ArrowUpRight aria-hidden className="h-4 w-4" strokeWidth={2} />

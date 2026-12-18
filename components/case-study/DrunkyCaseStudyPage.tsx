@@ -78,7 +78,11 @@ function FailurePie({ failures }: { failures: { label: string; pct: number }[] }
         setMouse({ x: e.clientX - rect.left, y: e.clientY - rect.top });
       }}
     >
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="overflow-visible">
+      <svg
+        viewBox={`0 0 ${size} ${size}`}
+        className="overflow-visible"
+        style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}
+      >
         {slices.map((slice, i) => {
           // Nudge the hovered slice outward along its own mid-angle — a
           // gentle "pop out of the plate" instead of a flat scale, which
@@ -107,8 +111,8 @@ function FailurePie({ failures }: { failures: { label: string; pct: number }[] }
       </svg>
       {hovered !== null && (
         <div
-          className="pointer-events-none absolute z-10 rounded-lg bg-[var(--color-fg)] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap text-[var(--color-bg)] shadow-lg"
-          style={{ left: mouse.x + 14, top: mouse.y - 12 }}
+          className="pointer-events-none absolute z-10 rounded-lg bg-[var(--color-fg)] px-3 py-1.5 text-[length:calc(0.75*var(--tr))] font-semibold whitespace-nowrap text-[var(--color-bg)] shadow-lg"
+          style={{ left: `calc(${mouse.x}px + 0.875rem)`, top: `calc(${mouse.y}px - 0.75rem)` }}
         >
           {slices[hovered].label} — {slices[hovered].pct}%
         </div>
@@ -127,8 +131,8 @@ function FailureLegend({ failures }: { failures: { label: string; pct: number }[
               className="h-3 w-3 shrink-0 rounded-sm"
               style={{ background: PIE_COLORS[i % PIE_COLORS.length] }}
             />
-            <span className="text-[14px] text-[var(--color-fg)]">{failure.label}</span>
-            <span className="ml-auto font-mono text-[13px] font-semibold text-[var(--color-muted)]">
+            <span className="text-[length:calc(0.875*var(--tr))] text-[var(--color-fg)]">{failure.label}</span>
+            <span className="ml-auto font-mono text-[length:calc(0.8125*var(--tr))] font-semibold text-[var(--color-muted)]">
               {failure.pct}%
             </span>
           </Reveal>
@@ -195,7 +199,7 @@ export default function DrunkyCaseStudyPage({
             the text (it was closing the 12px gap, not the ~94px of dead
             column space next to it). Sizing the column to match the image
             directly means `gap` is now the only space between them. */}
-        <div className="mb-11 grid grid-cols-1 gap-5 sm:grid-cols-[2fr_3fr] sm:gap-[40px]">
+        <div className="mb-11 grid grid-cols-1 gap-5 sm:grid-cols-[2fr_3fr] sm:gap-[2.5rem]">
           {caseStudy.whyWeBuiltThis.image && (
             <Reveal variant="left">
               <img
@@ -215,18 +219,18 @@ export default function DrunkyCaseStudyPage({
             </Reveal>
           )}
           <div ref={whyTextRef} className="flex flex-col justify-start gap-5 self-start">
-            <p className="text-[17px] leading-relaxed text-[var(--color-muted)]">
+            <p className="text-[length:calc(1.0625*var(--tr))] leading-relaxed text-[var(--color-muted)]">
               {caseStudy.whyWeBuiltThis.lead}
             </p>
-            <p className="text-[17px] leading-relaxed text-[var(--color-muted)]">
+            <p className="text-[length:calc(1.0625*var(--tr))] leading-relaxed text-[var(--color-muted)]">
               {caseStudy.whyWeBuiltThis.problem}
             </p>
             {/* Extra breathing room before the pivot line — the rest of
                 the stack shares a tighter gap-5. */}
-            <p className="mt-4 font-serif text-[18px] leading-relaxed text-[var(--color-primary)] italic">
+            <p className="mt-4 font-serif text-[length:calc(1.125*var(--tr))] leading-relaxed text-[var(--color-primary)] italic">
               {caseStudy.whyWeBuiltThis.question}
             </p>
-            <p className="text-[17px] leading-relaxed font-semibold text-[var(--color-primary-dark)]">
+            <p className="text-[length:calc(1.0625*var(--tr))] leading-relaxed font-semibold text-[var(--color-primary-dark)]">
               {caseStudy.whyWeBuiltThis.answer}
             </p>
           </div>
@@ -246,15 +250,15 @@ export default function DrunkyCaseStudyPage({
           {caseStudy.systemArchitecture.stages.map((stage, i) => (
             <Fragment key={stage.title}>
               <Reveal delay={i * 0.08} className="rounded-xl bg-[var(--color-card)] p-5">
-                <div className="mb-1 font-mono text-[11px] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
+                <div className="mb-1 font-mono text-[length:calc(0.6875*var(--tr))] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
                   {stage.title}
                 </div>
-                <h3 className="mb-2 font-serif text-[16px] font-bold text-[var(--color-fg)] italic">
+                <h3 className="mb-2 font-serif text-[length:calc(1*var(--tr))] font-bold text-[var(--color-fg)] italic">
                   {stage.body}
                 </h3>
                 <ul className="flex flex-col gap-1">
                   {stage.items.map((item) => (
-                    <li key={item} className="text-[13px] leading-snug text-[var(--color-muted)]">
+                    <li key={item} className="text-[length:calc(0.8125*var(--tr))] leading-snug text-[var(--color-muted)]">
                       • {item}
                     </li>
                   ))}
@@ -263,7 +267,7 @@ export default function DrunkyCaseStudyPage({
               {i < caseStudy.systemArchitecture.stages.length - 1 && (
                 <div
                   aria-hidden
-                  className="hidden items-center justify-center text-[20px] text-[var(--color-border)] sm:flex"
+                  className="hidden items-center justify-center text-[length:calc(1.25*var(--tr))] text-[var(--color-border)] sm:flex"
                 >
                   →
                 </div>
@@ -272,11 +276,11 @@ export default function DrunkyCaseStudyPage({
           ))}
         </div>
         <div className="mb-3 rounded-xl bg-[var(--color-surface)] p-6.5 text-center">
-          <p className="font-mono text-[13px] leading-relaxed font-semibold text-[var(--color-fg)]">
+          <p className="font-mono text-[length:calc(0.8125*var(--tr))] leading-relaxed font-semibold text-[var(--color-fg)]">
             {caseStudy.systemArchitecture.flow}
           </p>
         </div>
-        <p className="mb-11 text-[14px] leading-relaxed text-[var(--color-muted)] italic">
+        <p className="mb-11 text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)] italic">
           {caseStudy.systemArchitecture.note}
         </p>
       </CaseStudySection>
@@ -288,7 +292,7 @@ export default function DrunkyCaseStudyPage({
         icon={SECTION_ICONS.pipeline}
       >
         {caseStudy.pipeline.video && (
-          <p className="mb-5 text-[14px] leading-relaxed text-[var(--color-muted)] italic">
+          <p className="mb-5 text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)] italic">
             {caseStudy.pipeline.video.caption}
           </p>
         )}
@@ -315,14 +319,14 @@ export default function DrunkyCaseStudyPage({
           <div className="flex flex-col gap-4">
             {caseStudy.pipeline.phases.map((phase, i) => (
               <Reveal key={phase.title} delay={i * 0.06} className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] font-serif text-[15px] font-bold text-[var(--color-on-primary)]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] font-serif text-[length:calc(0.9375*var(--tr))] font-bold text-[var(--color-on-primary)]">
                   {phase.number}
                 </div>
                 <div>
-                  <h3 className="font-serif text-[16px] font-bold text-[var(--color-fg)]">
+                  <h3 className="font-serif text-[length:calc(1*var(--tr))] font-bold text-[var(--color-fg)]">
                     {phase.title}
                   </h3>
-                  <p className="text-[13px] leading-snug text-[var(--color-muted)]">{phase.body}</p>
+                  <p className="text-[length:calc(0.8125*var(--tr))] leading-snug text-[var(--color-muted)]">{phase.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -331,7 +335,7 @@ export default function DrunkyCaseStudyPage({
         <div
           className="mb-11 rounded-xl bg-[var(--color-surface)] p-6.5"
         >
-          <p className="text-[15px] leading-relaxed text-[var(--color-fg)]">
+          <p className="text-[length:calc(0.9375*var(--tr))] leading-relaxed text-[var(--color-fg)]">
             {caseStudy.pipeline.summary}
           </p>
         </div>
@@ -366,40 +370,40 @@ export default function DrunkyCaseStudyPage({
         title="Challenges"
         icon={SECTION_ICONS.challenges}
       >
-        <h3 className="mb-4 font-serif text-[19px] font-bold text-[var(--color-fg)]">
+        <h3 className="mb-4 font-serif text-[length:calc(1.1875*var(--tr))] font-bold text-[var(--color-fg)]">
           {caseStudy.challenges.pivot.title}
         </h3>
         <div className="mb-3 grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Reveal className="rounded-xl bg-[var(--color-surface)] p-6">
-            <h4 className="mb-3 font-serif text-[16px] font-bold text-[var(--color-muted)] italic">
+            <h4 className="mb-3 font-serif text-[length:calc(1*var(--tr))] font-bold text-[var(--color-muted)] italic">
               {caseStudy.challenges.pivot.before.title}
             </h4>
             <ul className="flex flex-col gap-2">
               {caseStudy.challenges.pivot.before.items.map((item) => (
-                <li key={item} className="text-[14px] leading-relaxed text-[var(--color-muted)]">
+                <li key={item} className="text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)]">
                   • {item}
                 </li>
               ))}
             </ul>
           </Reveal>
           <Reveal delay={0.08} className="rounded-xl border border-[var(--color-primary)] bg-[var(--color-card)] p-6">
-            <h4 className="mb-3 font-serif text-[16px] font-bold text-[var(--color-primary)] italic">
+            <h4 className="mb-3 font-serif text-[length:calc(1*var(--tr))] font-bold text-[var(--color-primary)] italic">
               {caseStudy.challenges.pivot.after.title}
             </h4>
             <ul className="flex flex-col gap-2">
               {caseStudy.challenges.pivot.after.items.map((item) => (
-                <li key={item} className="text-[14px] leading-relaxed text-[var(--color-fg)]">
+                <li key={item} className="text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-fg)]">
                   • {item}
                 </li>
               ))}
             </ul>
           </Reveal>
         </div>
-        <p className="mb-11 text-[14px] leading-relaxed text-[var(--color-muted)] italic">
+        <p className="mb-11 text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)] italic">
           {caseStudy.challenges.pivot.note}
         </p>
 
-        <h3 className="mb-4 font-serif text-[19px] font-bold text-[var(--color-fg)]">
+        <h3 className="mb-4 font-serif text-[length:calc(1.1875*var(--tr))] font-bold text-[var(--color-fg)]">
           Engineering challenges overcome
         </h3>
         <div className="mb-11 flex flex-col gap-5">
@@ -409,8 +413,8 @@ export default function DrunkyCaseStudyPage({
               delay={i * 0.06}
               className="grid grid-cols-1 gap-1 border-b border-[var(--color-border)] pb-5 last:border-b-0 sm:grid-cols-[1fr_2fr] sm:gap-6"
             >
-              <h4 className="font-serif text-[15px] font-bold text-[var(--color-fg)]">{item.title}</h4>
-              <p className="text-[14px] leading-relaxed text-[var(--color-muted)]">{item.body}</p>
+              <h4 className="font-serif text-[length:calc(0.9375*var(--tr))] font-bold text-[var(--color-fg)]">{item.title}</h4>
+              <p className="text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)]">{item.body}</p>
             </Reveal>
           ))}
         </div>
@@ -432,20 +436,20 @@ export default function DrunkyCaseStudyPage({
             // three have no visible box — otherwise the tile's own padding
             // pushes its number/label down and the row reads misaligned.
             <Reveal key={stat.label} delay={i * 0.06} className="py-3 text-center">
-              <div className="font-serif text-[2rem] leading-none font-bold text-[var(--color-fg)] sm:text-[2.5rem]">
+              <div className="font-serif text-[length:calc(2*var(--tr))] leading-none font-bold text-[var(--color-fg)] sm:text-[length:calc(2.5*var(--tr))]">
                 {stat.value}
               </div>
-              <p className="mt-1.5 text-[13px] leading-snug text-[var(--color-muted)]">{stat.label}</p>
+              <p className="mt-1.5 text-[length:calc(0.8125*var(--tr))] leading-snug text-[var(--color-muted)]">{stat.label}</p>
             </Reveal>
           ))}
           <Reveal
             delay={caseStudy.evaluation.experiment.length * 0.06}
             className="rounded-xl bg-[var(--color-primary)] py-3 text-center"
           >
-            <div className="font-serif text-[2rem] leading-none font-bold text-[var(--color-on-primary)] sm:text-[2.5rem]">
+            <div className="font-serif text-[length:calc(2*var(--tr))] leading-none font-bold text-[var(--color-on-primary)] sm:text-[length:calc(2.5*var(--tr))]">
               {caseStudy.evaluation.headline.value}
             </div>
-            <p className="mt-1.5 text-[13px] leading-snug text-[var(--color-on-primary)] opacity-90">
+            <p className="mt-1.5 text-[length:calc(0.8125*var(--tr))] leading-snug text-[var(--color-on-primary)] opacity-90">
               {caseStudy.evaluation.headline.label}
             </p>
           </Reveal>
@@ -454,26 +458,26 @@ export default function DrunkyCaseStudyPage({
         <div className="mb-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
           {caseStudy.evaluation.stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.06} className="rounded-xl bg-[var(--color-card)] p-6">
-              <div className="font-serif text-[1.5rem] leading-none font-bold text-[var(--color-fg)]">
+              <div className="font-serif text-[length:calc(1.5*var(--tr))] leading-none font-bold text-[var(--color-fg)]">
                 {stat.value}
               </div>
-              <p className="mt-1.5 text-[14px] leading-snug text-[var(--color-muted)]">{stat.label}</p>
+              <p className="mt-1.5 text-[length:calc(0.875*var(--tr))] leading-snug text-[var(--color-muted)]">{stat.label}</p>
             </Reveal>
           ))}
         </div>
 
         {/* Timing sits right under the vodka/coke result pair — the last
             two "how well does it perform" numbers grouped with the rest.
-            Same bg-card + text-[1.5rem] as the stats grid above, not
+            Same bg-card + text-[length:calc(1.5*var(--tr))] as the stats grid above, not
             bg-surface/1.75rem — this row needs to read as one continuous
             set of result tiles, not a visually distinct group. */}
         <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
           {caseStudy.evaluation.timing.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.06} className="rounded-xl bg-[var(--color-card)] p-6">
-              <div className="font-serif text-[1.5rem] leading-none font-bold text-[var(--color-fg)]">
+              <div className="font-serif text-[length:calc(1.5*var(--tr))] leading-none font-bold text-[var(--color-fg)]">
                 {stat.value}
               </div>
-              <p className="mt-1.5 text-[14px] leading-snug text-[var(--color-muted)]">{stat.label}</p>
+              <p className="mt-1.5 text-[length:calc(0.875*var(--tr))] leading-snug text-[var(--color-muted)]">{stat.label}</p>
             </Reveal>
           ))}
         </div>
@@ -486,8 +490,8 @@ export default function DrunkyCaseStudyPage({
                 <p
                   className={
                     isEmphasis
-                      ? "text-[15px] leading-relaxed font-bold text-[var(--color-primary)]"
-                      : "text-[15px] leading-relaxed text-[var(--color-muted)]"
+                      ? "text-[length:calc(0.9375*var(--tr))] leading-relaxed font-bold text-[var(--color-primary)]"
+                      : "text-[length:calc(0.9375*var(--tr))] leading-relaxed text-[var(--color-muted)]"
                   }
                 >
                   {isEmphasis ? insight.text : insight}
@@ -497,16 +501,16 @@ export default function DrunkyCaseStudyPage({
           })}
         </div>
 
-        <h3 className="mb-1 font-serif text-[19px] font-bold text-[var(--color-fg)]">
+        <h3 className="mb-1 font-serif text-[length:calc(1.1875*var(--tr))] font-bold text-[var(--color-fg)]">
           Where it fails
         </h3>
-        <p className="mb-5 text-[13px] text-[var(--color-muted)]">{caseStudy.evaluation.failuresNote}</p>
+        <p className="mb-5 text-[length:calc(0.8125*var(--tr))] text-[var(--color-muted)]">{caseStudy.evaluation.failuresNote}</p>
         <div className="mb-11 flex flex-col items-center gap-8 sm:flex-row sm:items-center sm:gap-10">
           <FailurePie failures={caseStudy.evaluation.failures} />
           <FailureLegend failures={caseStudy.evaluation.failures} />
         </div>
 
-        <p className="mb-11 text-[14px] leading-relaxed text-[var(--color-muted)] italic">
+        <p className="mb-11 text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)] italic">
           {caseStudy.evaluation.mitigations}
         </p>
       </CaseStudySection>
@@ -522,7 +526,7 @@ export default function DrunkyCaseStudyPage({
           {caseStudy.whatsNext.map((item, i) => (
             <li key={item.title}>
               <Reveal delay={i * 0.06}>
-                <p className="text-[16px] leading-relaxed text-[var(--color-fg)]">
+                <p className="text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-fg)]">
                   <span className="font-bold">{item.title}</span> {item.body}
                 </p>
               </Reveal>

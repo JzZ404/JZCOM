@@ -15,10 +15,10 @@ import CatKeyboardMash from "@/components/CatKeyboardMash";
 export default function NotFound() {
   return (
     <section className="mx-auto flex min-h-[calc(100vh-14rem)] max-w-3xl flex-col items-center justify-center px-3 text-center sm:min-h-[calc(100vh-12rem)]">
-      <span className="font-serif text-[80px] leading-none font-bold text-[var(--color-primary)] sm:text-[120px]">
+      <span className="font-serif text-[length:calc(5*var(--tr))] leading-none font-bold text-[var(--color-primary)] sm:text-[length:calc(7.5*var(--tr))]">
         404
       </span>
-      <h1 className="mt-4 font-serif text-[28px] leading-tight font-bold text-[var(--color-fg)] sm:text-[36px]">
+      <h1 className="mt-4 font-serif text-[length:calc(1.75*var(--tr))] leading-tight font-bold text-[var(--color-fg)] sm:text-[length:calc(2.25*var(--tr))]">
         This page doesn&apos;t exist.
       </h1>
 
@@ -34,13 +34,13 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/"
-          className="rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-[15px] font-semibold text-white no-underline transition-opacity hover:opacity-90"
+          className="rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-[length:calc(0.9375*var(--tr))] font-semibold text-white no-underline transition-opacity hover:opacity-90"
         >
           Back to home
         </Link>
         <Link
           href="/#work"
-          className="rounded-full border border-[var(--color-border)] px-5 py-2.5 text-[15px] font-semibold text-[var(--color-fg)] no-underline transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+          className="rounded-full border border-[var(--color-border)] px-5 py-2.5 text-[length:calc(0.9375*var(--tr))] font-semibold text-[var(--color-fg)] no-underline transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
         >
           See the work
         </Link>

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { Hobby } from "./HobbyCarousel";
 import PlaceholderBlock from "./case-study/PlaceholderBlock";
+import { useRemScale } from "./useRemScale";
 
 // Custom build of the "gradient carousel" concept (originally a 3D
 // coverflow + a background that tinted to match whichever card was
@@ -13,7 +14,8 @@ import PlaceholderBlock from "./case-study/PlaceholderBlock";
 // tint itself was dropped per Joyce ("no green backdrop") — just the 3D
 // card motion remains. Replaces HobbyCarousel on the About page;
 // HobbyCarousel itself is left in place unused rather than deleted, in
-// case the flat-row treatment comes back.
+// case the flat-row treatment comes back. Each photo is framed as a
+// polaroid print (.polaroid in globals.css) — Joyce loves photography.
 
 // Plain chevron, not the "←"/"→" text glyphs — those render with a full
 // arrow shaft/tail in most fonts, not the bare "<" angle Joyce wants.
@@ -21,14 +23,16 @@ function ChevronIcon({ direction }: { direction: "left" | "right" }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="26"
-      height="26"
       fill="none"
       stroke="currentColor"
       strokeWidth={2.5}
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={direction === "right" ? { transform: "scaleX(-1)" } : undefined}
+      style={{
+        width: "1.625rem",
+        height: "1.625rem",
+        ...(direction === "right" ? { transform: "scaleX(-1)" } : {}),
+      }}
     >
       <polyline points="15 6 9 12 15 18" />
     </svg>
@@ -36,7 +40,7 @@ function ChevronIcon({ direction }: { direction: "left" | "right" }) {
 }
 
 const VISIBLE_RANGE = 2; // neighbors shown on each side before fading out
-const STEP_X = 190; // px of horizontal offset per step away from center
+const STEP_X = 190; // px of horizontal offset per step away from center (at 1rem = 16px; scaled by useRemScale)
 // Softer again — lower stiffness still read as stiff once triggered by a
 // scroll/wheel gesture rather than a click, since the discrete per-step
 // jump is more noticeable mid-gesture. Low stiffness + high mass + modest
@@ -56,6 +60,9 @@ export default function GradientCarousel({ hobbies }: { hobbies: Hobby[] }) {
   const [active, setActive] = useState(() => Math.floor(hobbies.length / 2));
   const count = hobbies.length;
   const lastWheelRef = useRef(0);
+  // Card offsets are computed in JS, so they're scaled with the rest of the
+  // layout on big screens.
+  const remScale = useRemScale();
 
   function go(delta: number) {
     setActive((a) => (a + delta + count) % count);
@@ -100,11 +107,10 @@ export default function GradientCarousel({ hobbies }: { hobbies: Hobby[] }) {
           turns a flat translateX/rotateY into an actual coverflow tilt
           instead of a 2D skew. */}
       <div
-        // h-96, not h-80 — the active card now scales to 1.2x (card +
-        // shadow needs more vertical room than before, or the outer
-        // overflow-hidden wrapper clips the top/bottom of the enlarged
-        // photo and its drop shadow).
-        className="relative flex h-96 items-center justify-center"
+        // Tall enough for the active polaroid at 1.2x (square photo plus the
+        // print's thick bottom border) and its drop shadow, so the outer
+        // overflow-hidden wrapper doesn't clip it.
+        className="relative flex h-[27rem] items-center justify-center"
         style={{ perspective: "1400px" }}
       >
         <motion.button
@@ -133,7 +139,7 @@ export default function GradientCarousel({ hobbies }: { hobbies: Hobby[] }) {
               type="button"
               onClick={() => setActive(i)}
               animate={{
-                x: offset * STEP_X,
+                x: offset * STEP_X * remScale,
                 // >1 for the active card, not just "not shrunk" — makes
                 // the centered photo read as a deliberate spotlight
                 // rather than merely the least-shrunk of the five.
@@ -153,10 +159,10 @@ export default function GradientCarousel({ hobbies }: { hobbies: Hobby[] }) {
               // mid-transition toward or away from center, so hovering one
               // of those isn't really "looking at" that photo yet.
               data-cursor-pill={isActive ? hobby.label : undefined}
-              className="absolute w-64 cursor-pointer overflow-hidden rounded-xl shadow-[0px_10px_24px_rgba(0,0,0,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+              className="polaroid absolute w-64 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
             >
               {hobby.image ? (
-                <div className="aspect-square w-full overflow-hidden rounded-xl">
+                <div className="polaroid-photo aspect-square w-full overflow-hidden">
                   <img
                     src={hobby.image}
                     alt={hobby.label}

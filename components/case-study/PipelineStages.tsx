@@ -35,7 +35,7 @@ export default function PipelineStages({ stages }: { stages: Stage[] }) {
       <motion.svg
         aria-hidden
         viewBox="0 0 12 12"
-        className="absolute top-5 right-0 -mt-[7px] hidden h-3.5 w-3.5 lg:block"
+        className="absolute top-5 right-0 -mt-[0.4375rem] hidden h-3.5 w-3.5 lg:block"
         style={{ fill: "var(--color-primary)" }}
         variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { delay: DRAW_S - 0.1, duration: 0.2 } } }}
       >
@@ -49,7 +49,7 @@ export default function PipelineStages({ stages }: { stages: Stage[] }) {
             className="flex flex-col lg:basis-0"
             style={{ flexGrow: stage.steps.length + 2 }}
             variants={{
-              hidden: { opacity: 0, y: 14 },
+              hidden: { opacity: 0, y: "0.875rem" },
               shown: { opacity: 1, y: 0, transition: { delay: stageDelay(i), duration: 0.45, ease: "easeOut" } },
             }}
           >
@@ -59,11 +59,11 @@ export default function PipelineStages({ stages }: { stages: Stage[] }) {
               {stage.icon ? (
                 <IconBadge name={stage.icon} />
               ) : (
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[var(--color-primary)] bg-[var(--color-primary-light)] text-[14px] font-bold text-[var(--color-primary-dark)] tabular-nums">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[var(--color-primary)] bg-[var(--color-primary-light)] text-[length:calc(0.875*var(--tr))] font-bold text-[var(--color-primary-dark)] tabular-nums">
                   {i + 1}
                 </span>
               )}
-              <h3 className="font-serif text-[19px] font-bold text-[var(--color-fg)]">
+              <h3 className="font-serif text-[length:calc(1.1875*var(--tr))] font-bold text-[var(--color-fg)]">
                 {stage.title}
               </h3>
             </div>
@@ -77,8 +77,8 @@ export default function PipelineStages({ stages }: { stages: Stage[] }) {
             >
               {stage.steps.map((step) => (
                 <li key={step.title}>
-                  <h4 className="mb-1 text-[16px] font-bold text-[var(--color-fg)]">{step.title}</h4>
-                  <p className="max-w-[46ch] text-[15px] leading-relaxed text-[var(--color-muted)]">{step.body}</p>
+                  <h4 className="mb-1 text-[length:calc(1*var(--tr))] font-bold text-[var(--color-fg)]">{step.title}</h4>
+                  <p className="max-w-[46ch] text-[length:calc(0.9375*var(--tr))] leading-relaxed text-[var(--color-muted)]">{step.body}</p>
                 </li>
               ))}
             </ol>

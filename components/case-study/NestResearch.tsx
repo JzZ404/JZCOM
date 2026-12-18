@@ -41,7 +41,7 @@ export default function NestResearch({ research }: { research: Research }) {
 // The intro sentence with its numbers set large and counting up
 function IntroWithCounts({ text }: { text: string }) {
   return (
-    <p className="mb-9 text-[17px] leading-relaxed text-[var(--color-muted)]">
+    <p className="mb-9 text-[length:calc(1.0625*var(--tr))] leading-relaxed text-[var(--color-muted)]">
       {text.split(/(\d+)/).map((part, i) =>
         /^\d+$/.test(part) ? (
           <span key={i} className="mx-0.5 font-serif text-[1.75em] leading-none font-bold text-[var(--color-primary)]">
@@ -70,7 +70,7 @@ function Finding({ stat, replay }: { stat: CaseStudyResearchStat; replay: boolea
     return (
       <div className="flex items-center gap-5">
         <Ring percent={stat.percent} replay={replay} />
-        <p className="text-[15px] leading-snug text-[var(--color-muted)]">
+        <p className="text-[length:calc(0.9375*var(--tr))] leading-snug text-[var(--color-muted)]">
           <BoldPhrases text={stat.finding} phrases={stat.bold} className="text-[var(--color-primary)]" />
         </p>
       </div>
@@ -78,8 +78,8 @@ function Finding({ stat, replay }: { stat: CaseStudyResearchStat; replay: boolea
   }
   return (
     <>
-      <div className="font-serif text-[1.4rem] leading-tight font-bold text-[var(--color-primary)]">{stat.value}</div>
-      <p className="mt-1.5 text-[16px] leading-snug text-[var(--color-muted)]">{stat.finding}</p>
+      <div className="font-serif text-[length:calc(1.4*var(--tr))] leading-tight font-bold text-[var(--color-primary)]">{stat.value}</div>
+      <p className="mt-1.5 text-[length:calc(1*var(--tr))] leading-snug text-[var(--color-muted)]">{stat.finding}</p>
     </>
   );
 }
@@ -104,7 +104,7 @@ function Ring({ percent, replay }: { percent: number; replay: boolean }) {
           transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1] }}
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center font-serif text-[1.6rem] font-bold text-[var(--color-primary)]">
+      <span className="absolute inset-0 flex items-center justify-center font-serif text-[length:calc(1.6*var(--tr))] font-bold text-[var(--color-primary)]">
         <CountUp to={percent} suffix="%" replay={replay} />
       </span>
     </div>
@@ -116,7 +116,7 @@ function Ring({ percent, replay }: { percent: number; replay: boolean }) {
 function Voices({ title, quotes }: { title: string; quotes: string[] }) {
   return (
     <div className="mb-12">
-      <div className="mb-5 font-mono text-[12px] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
+      <div className="mb-5 font-mono text-[length:calc(0.75*var(--tr))] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
         {title}
       </div>
       <div className="flex flex-col gap-4">
@@ -132,12 +132,12 @@ function Voices({ title, quotes }: { title: string; quotes: string[] }) {
                 background: fromLeft ? MINT_TINT : PERIWINKLE_TINT,
                 transformOrigin: fromLeft ? "0% 100%" : "100% 100%",
               }}
-              initial={{ opacity: 0, scale: 0.85, y: 10 }}
+              initial={{ opacity: 0, scale: 0.85, y: "0.625rem" }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={inView}
               transition={{ type: "spring", stiffness: 260, damping: 22, delay: 0.15 + i * 0.35 }}
             >
-              <blockquote className="font-serif text-[18px] leading-relaxed text-[var(--color-fg)] italic">
+              <blockquote className="font-serif text-[length:calc(1.125*var(--tr))] leading-relaxed text-[var(--color-fg)] italic">
                 “{quote}”
               </blockquote>
             </motion.figure>
@@ -156,7 +156,7 @@ function Hypothesis({ hypothesis }: { hypothesis: Research["hypothesis"] }) {
   ];
   return (
     <div className="mb-11">
-      <div className="mb-4 font-mono text-[12px] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
+      <div className="mb-4 font-mono text-[length:calc(0.75*var(--tr))] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
         {hypothesis.label}
       </div>
       <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
@@ -176,10 +176,10 @@ function Hypothesis({ hypothesis }: { hypothesis: Research["hypothesis"] }) {
               </motion.div>
             )}
             <Reveal variant={i === 0 ? "left" : "right"} delay={i * 0.5} className="rounded-2xl p-7" style={{ background: side.tint }}>
-              <div className="mb-2 font-serif text-[2rem] leading-none font-bold" style={{ color: side.ink }}>
+              <div className="mb-2 font-serif text-[length:calc(2*var(--tr))] leading-none font-bold" style={{ color: side.ink }}>
                 {side.word}
               </div>
-              <p className="text-[16.5px] leading-relaxed text-[var(--color-fg)]">{side.text}</p>
+              <p className="text-[length:calc(1.03125*var(--tr))] leading-relaxed text-[var(--color-fg)]">{side.text}</p>
             </Reveal>
           </Fragment>
         ))}

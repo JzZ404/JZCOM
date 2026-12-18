@@ -21,7 +21,7 @@ function CursorSpotlight() {
       className="relative h-40 w-full overflow-hidden rounded-lg"
       style={{
         background:
-          "radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--color-primary), var(--color-fg) 70%)",
+          "radial-gradient(15rem circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--color-primary), var(--color-fg) 70%)",
       }}
     >
       <span className="absolute bottom-3 left-3 text-xs font-medium text-white/80">
@@ -35,13 +35,13 @@ function FloatingBlobs() {
   return (
     <div className="relative h-40 w-full overflow-hidden rounded-lg bg-[var(--color-bg)]">
       <motion.div
-        animate={{ x: [0, 30, -20, 0], y: [0, -20, 15, 0] }}
+        animate={{ x: ["0rem", "1.875rem", "-1.25rem", "0rem"], y: ["0rem", "-1.25rem", "0.9375rem", "0rem"] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         className="absolute h-24 w-24 rounded-full bg-[var(--color-primary)] opacity-50 blur-2xl"
         style={{ top: "10%", left: "15%" }}
       />
       <motion.div
-        animate={{ x: [0, -25, 20, 0], y: [0, 20, -15, 0] }}
+        animate={{ x: ["0rem", "-1.5625rem", "1.25rem", "0rem"], y: ["0rem", "1.25rem", "-0.9375rem", "0rem"] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         className="absolute h-28 w-28 rounded-full bg-[var(--color-accent)] opacity-50 blur-2xl"
         style={{ bottom: "10%", right: "15%" }}
@@ -85,7 +85,7 @@ function ParticleField() {
           animate={{ y: "-10%", opacity: [0, 1, 1, 0] }}
           transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: "linear" }}
           className="absolute rounded-full bg-[var(--color-primary)]"
-          style={{ left: `${p.left}%`, width: p.size, height: p.size }}
+          style={{ left: `${p.left}%`, width: `${p.size / 16}rem`, height: `${p.size / 16}rem` }}
         />
       ))}
     </div>

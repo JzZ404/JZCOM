@@ -90,7 +90,7 @@ export default function AlioCaseStudyPage({
               className="aspect-[2401/1958] w-5/6 rounded-xl object-cover"
             />
           </Reveal>
-          <Reveal variant="right" delay={0.08} className="relative right-[10px] flex flex-col justify-center">
+          <Reveal variant="right" delay={0.08} className="relative right-[0.625rem] flex flex-col justify-center">
             {/* Per-paragraph margin instead of a uniform flex gap — the
                 1st-to-2nd gap grew by 8px and the 2nd-to-3rd gap shrank by
                 the same 8px, so paragraph 2 shifts down without changing
@@ -103,8 +103,8 @@ export default function AlioCaseStudyPage({
                   key={i}
                   className={`${marginTop} ${
                     isEmphasis
-                      ? "text-[20px] leading-relaxed font-semibold text-[var(--color-primary)]"
-                      : "text-[18px] leading-relaxed text-[var(--color-muted)]"
+                      ? "text-[length:calc(1.25*var(--tr))] leading-relaxed font-semibold text-[var(--color-primary)]"
+                      : "text-[length:calc(1.125*var(--tr))] leading-relaxed text-[var(--color-muted)]"
                   }`}
                 >
                   {isEmphasis ? paragraph.text : paragraph}
@@ -126,7 +126,7 @@ export default function AlioCaseStudyPage({
           <div className="mb-2 font-mono text-xs font-semibold tracking-wider text-[var(--color-primary)] uppercase">
             {caseStudy.researchResults.gapLabel}
           </div>
-          <p className="text-[16px] leading-relaxed font-normal text-[var(--color-fg)]">
+          <p className="text-[length:calc(1*var(--tr))] leading-relaxed font-normal text-[var(--color-fg)]">
             {caseStudy.researchResults.gap}
           </p>
         </Reveal>
@@ -137,10 +137,10 @@ export default function AlioCaseStudyPage({
             matches the "Why We Built This" quote styling elsewhere on the
             page, reads as a statement rather than a templated callout box. */}
         <Reveal variant="soft" className="relative mb-11 w-full pl-8 sm:pl-12">
-          <div className="absolute top-0 left-0 font-serif text-[5.5rem] leading-none text-[var(--color-border)]">
+          <div className="absolute top-0 left-0 font-serif text-[length:calc(5.5*var(--tr))] leading-none text-[var(--color-border)]">
             “
           </div>
-          <p className="pt-7 font-serif text-[22px] leading-relaxed text-[var(--color-fg)]">
+          <p className="pt-7 font-serif text-[length:calc(1.375*var(--tr))] leading-relaxed text-[var(--color-fg)]">
             <HighlightedAlioProblem text={caseStudy.problem} />
           </p>
         </Reveal>
@@ -152,13 +152,13 @@ export default function AlioCaseStudyPage({
             the map fills it */}
         <div className="mb-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-4">
           <div className="flex flex-col">
-            <h3 className="mb-4 font-serif text-[20px] font-bold text-[var(--color-fg)]">Feature comparison</h3>
+            <h3 className="mb-4 font-serif text-[length:calc(1.25*var(--tr))] font-bold text-[var(--color-fg)]">Feature comparison</h3>
             <div className="flex-1">
               <AlioFeatureMatrix {...caseStudy.competitive.features} />
             </div>
           </div>
           <div className="flex flex-col">
-            <h3 className="mb-4 font-serif text-[20px] font-bold text-[var(--color-fg)]">Positioning</h3>
+            <h3 className="mb-4 font-serif text-[length:calc(1.25*var(--tr))] font-bold text-[var(--color-fg)]">Positioning</h3>
             <div className="flex-1">
               <AlioPositioningMap
                 {...caseStudy.competitive.positioning}
@@ -174,7 +174,7 @@ export default function AlioCaseStudyPage({
             <div className="mb-2 font-mono text-xs font-semibold tracking-wider text-[var(--color-primary)] uppercase">
               {caseStudy.competitive.gapLabel}
             </div>
-            <p className="text-[16px] leading-relaxed font-normal text-[var(--color-fg)]">
+            <p className="text-[length:calc(1*var(--tr))] leading-relaxed font-normal text-[var(--color-fg)]">
               {caseStudy.competitive.gap}
             </p>
           </Reveal>
@@ -182,7 +182,7 @@ export default function AlioCaseStudyPage({
             <div className="mb-2 font-mono text-xs font-semibold tracking-wider text-[#3730A3] uppercase">
               {caseStudy.competitive.positionLabel}
             </div>
-            <p className="text-[16px] leading-relaxed font-semibold text-[#1E1B4B]">
+            <p className="text-[length:calc(1*var(--tr))] leading-relaxed font-semibold text-[#1E1B4B]">
               {caseStudy.competitive.position}
             </p>
           </Reveal>
@@ -200,8 +200,8 @@ export default function AlioCaseStudyPage({
           <div className="flex flex-col gap-7 lg:sticky lg:top-32">
             {caseStudy.systemArchitecture.blocks.map((block, i) => (
               <Reveal key={i} delay={0.1 + i * 0.1} variant="right">
-                <h3 className="mb-1.5 font-serif text-[19px] font-bold text-[var(--color-fg)]">{block.title}</h3>
-                <p className="text-[16px] leading-relaxed text-[var(--color-muted)]">{block.body}</p>
+                <h3 className="mb-1.5 font-serif text-[length:calc(1.1875*var(--tr))] font-bold text-[var(--color-fg)]">{block.title}</h3>
+                <p className="text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-muted)]">{block.body}</p>
               </Reveal>
             ))}
           </div>
@@ -258,7 +258,7 @@ export default function AlioCaseStudyPage({
                       playsInline
                     />
                     {feature.media[0].caption && (
-                      <figcaption className="mt-3 text-center text-[14px] leading-relaxed text-[var(--color-muted)] italic">
+                      <figcaption className="mt-3 text-center text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)] italic">
                         {feature.media[0].caption}
                       </figcaption>
                     )}
@@ -278,14 +278,14 @@ export default function AlioCaseStudyPage({
                     : ""
                 }`}
               >
-                <h3 className="mb-1.5 flex items-center gap-2.5 font-serif text-[19px] font-bold text-[var(--color-fg)]">
+                <h3 className="mb-1.5 flex items-center gap-2.5 font-serif text-[length:calc(1.1875*var(--tr))] font-bold text-[var(--color-fg)]">
                   {/* In Alio's indigo, matching the page's other accents */}
                   {feature.icon && (
                     <IconGlyph name={feature.icon} className="h-6 w-6 shrink-0" style={{ color: "#3730A3" }} />
                   )}
                   {feature.title}
                 </h3>
-                <p className="text-[16px] leading-relaxed text-[var(--color-muted)]">
+                <p className="text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-muted)]">
                   {feature.body}
                 </p>
               </Reveal>
@@ -329,15 +329,15 @@ export default function AlioCaseStudyPage({
               const color = phaseColor(i, caseStudy.aiRoadmap.phases.length);
               return (
                 <Reveal key={i} delay={phaseDelay(i, caseStudy.aiRoadmap.phases.length)}>
-                  <h3 className="font-serif text-[17px] font-bold" style={{ color }}>
+                  <h3 className="font-serif text-[length:calc(1.0625*var(--tr))] font-bold" style={{ color }}>
                     {phase.title}
                   </h3>
-                  <p className="mb-4 text-[14px] leading-snug text-[var(--color-fg)]">
+                  <p className="mb-4 text-[length:calc(0.875*var(--tr))] leading-snug text-[var(--color-fg)]">
                     {phase.goal}
                   </p>
                   <ul className="flex flex-col gap-1">
                     {phase.steps.map((step, j) => (
-                      <li key={j} className="text-[12px] leading-snug text-[var(--color-muted)]">
+                      <li key={j} className="text-[length:calc(0.75*var(--tr))] leading-snug text-[var(--color-muted)]">
                         • {step}
                       </li>
                     ))}

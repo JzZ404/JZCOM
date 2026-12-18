@@ -121,7 +121,7 @@ function TypewriterHeadline({
       <motion.span
         animate={{ opacity: [1, 0] }}
         transition={{ duration: 0.7, repeat: Infinity, repeatType: "reverse" }}
-        className="ml-1 inline-block w-[3px] bg-[var(--color-fg)] align-middle"
+        className="ml-1 inline-block w-[0.1875rem] bg-[var(--color-fg)] align-middle"
         style={{ height: "0.85em" }}
       />
     </>
@@ -217,10 +217,10 @@ export default function HeroSection({
 }: HeroSectionProps) {
   const { scrollY } = useScroll();
   const textOpacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const textY = useTransform(scrollY, [0, 300], [-24, -50]);
+  const textY = useTransform(scrollY, [0, 300], ["-1.5rem", "-3.125rem"]);
 
   return (
-    <section className="relative mx-auto flex h-full min-h-[600px] max-w-6xl flex-col items-center justify-center px-3 text-center">
+    <section className="relative mx-auto flex h-full min-h-[37.5rem] max-w-6xl flex-col items-center justify-center px-3 text-center">
       <motion.div style={{ opacity: textOpacity, y: textY }}>
         <LetterStaggerGreeting name={name} namePill={namePill} />
         <h1 className="mt-4 min-h-[2.3em] font-serif text-[length:var(--text-display)] leading-[1.15] tracking-tight text-[var(--color-fg)]">

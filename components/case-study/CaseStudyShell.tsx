@@ -79,11 +79,11 @@ export default function CaseStudyShell({
   const [coverFailed, setCoverFailed] = useState(false);
   const heroMediaClassName =
     caseStudy.heroMediaLayout === "compactLower"
-      ? "mx-auto mt-10 mb-9 aspect-[16/9] w-[calc(100%-3rem)] max-w-[980px] rounded-xl object-cover sm:mt-12 sm:mb-10 sm:w-[calc(100%-5rem)] lg:mt-14 lg:mb-12"
+      ? "mx-auto mt-10 mb-9 aspect-[16/9] w-[calc(100%-3rem)] max-w-[61.25rem] rounded-xl object-cover sm:mt-12 sm:mb-10 sm:w-[calc(100%-5rem)] lg:mt-14 lg:mb-12"
       : "mx-5 my-7 aspect-[16/9] w-[calc(100%-2.5rem)] rounded-xl object-cover sm:mx-6 sm:w-[calc(100%-3rem)] lg:mx-10 lg:w-[calc(100%-5rem)]";
   const heroLinkClassName =
     caseStudy.heroMediaLayout === "compactLower"
-      ? "group relative mx-auto mt-10 mb-9 block w-[calc(100%-3rem)] max-w-[980px] overflow-hidden rounded-xl sm:mt-12 sm:mb-10 sm:w-[calc(100%-5rem)] lg:mt-14 lg:mb-12"
+      ? "group relative mx-auto mt-10 mb-9 block w-[calc(100%-3rem)] max-w-[61.25rem] overflow-hidden rounded-xl sm:mt-12 sm:mb-10 sm:w-[calc(100%-5rem)] lg:mt-14 lg:mb-12"
       : "group relative mx-5 my-7 block w-[calc(100%-2.5rem)] overflow-hidden rounded-xl sm:mx-6 sm:w-[calc(100%-3rem)] lg:mx-10 lg:w-[calc(100%-5rem)]";
 
   return (
@@ -93,7 +93,7 @@ export default function CaseStudyShell({
     // page and cause sideways scrolling on phones; clip, unlike hidden,
     // keeps the sticky sidebar working.
     <MotionConfig reducedMotion="user">
-    <div className="mx-auto flex max-w-[1280px] overflow-x-clip">
+    <div className="mx-auto flex max-w-[80rem] overflow-x-clip">
       {!pdf && <CaseStudySidebar mode={mode} onModeChange={setMode} tocItems={tocItems} />}
 
       <div className="min-w-0 flex-1">
@@ -102,7 +102,7 @@ export default function CaseStudyShell({
         {!pdf && (
           <Link
             href="/#work"
-            className="block px-5 pt-6 text-[15px] font-medium text-[var(--color-muted)] no-underline sm:px-6 lg:hidden"
+            className="block px-5 pt-6 text-[length:calc(0.9375*var(--tr))] font-medium text-[var(--color-muted)] no-underline sm:px-6 lg:hidden"
           >
             ← Back to work
           </Link>
@@ -120,7 +120,7 @@ export default function CaseStudyShell({
                   button side by side was overflowing the viewport on phone
                   widths (e.g. "FocusFarm" + GitHub icon + "Try Live Demo"). */}
               <div className="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                <h1 className="font-serif text-[32px] leading-[1.1] font-bold text-[var(--color-fg)] sm:text-[40px] lg:text-[56px]">
+                <h1 className="font-serif text-[length:calc(2*var(--tr))] leading-[1.1] font-bold text-[var(--color-fg)] sm:text-[length:calc(2.5*var(--tr))] lg:text-[length:calc(3.5*var(--tr))]">
                   {caseStudy.title}
                 </h1>
                 <div className="flex shrink-0 items-center gap-3">
@@ -130,7 +130,7 @@ export default function CaseStudyShell({
                       href={caseStudy.liveDemo.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-4 py-2 text-[14px] font-semibold whitespace-nowrap text-white no-underline transition-opacity hover:opacity-90 sm:px-5 sm:py-2.5 sm:text-[15px]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-4 py-2 text-[length:calc(0.875*var(--tr))] font-semibold whitespace-nowrap text-white no-underline transition-opacity hover:opacity-90 sm:px-5 sm:py-2.5 sm:text-[length:calc(0.9375*var(--tr))]"
                     >
                       {caseStudy.liveDemo.label}
                       <span aria-hidden>↗</span>
@@ -138,7 +138,7 @@ export default function CaseStudyShell({
                   )}
                 </div>
               </div>
-              <p className="mb-8 w-full text-[18px] leading-relaxed font-semibold text-[var(--color-muted)] sm:text-[20px] lg:mb-14 lg:text-[24px]">
+              <p className="mb-8 w-full text-[length:calc(1.125*var(--tr))] leading-relaxed font-semibold text-[var(--color-muted)] sm:text-[length:calc(1.25*var(--tr))] lg:mb-14 lg:text-[length:calc(1.5*var(--tr))]">
                 {caseStudy.subheading}
               </p>
               {/* grid-cols-4 splits the row into 4 equal columns with a
@@ -150,10 +150,10 @@ export default function CaseStudyShell({
               <div className="grid grid-cols-2 gap-4 border-b border-[var(--color-border)] pb-7 sm:grid-cols-4 sm:gap-6">
                 {caseStudy.meta.map((item) => (
                   <div key={item.label} className="flex min-w-0 flex-col gap-1">
-                    <span className="text-[12px] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
+                    <span className="text-[length:calc(0.75*var(--tr))] font-semibold tracking-wider text-[var(--color-primary)] uppercase">
                       {item.label}
                     </span>
-                    <span className="text-[16px] font-semibold text-balance text-[var(--color-fg)]">
+                    <span className="text-[length:calc(1*var(--tr))] font-semibold text-balance text-[var(--color-fg)]">
                       {item.value}
                     </span>
                   </div>
@@ -190,7 +190,7 @@ export default function CaseStudyShell({
               >
                 {video}
                 <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <span className="rounded-full bg-white px-6 py-3 text-[16px] font-semibold text-[var(--color-fg)]">
+                  <span className="rounded-full bg-white px-6 py-3 text-[length:calc(1*var(--tr))] font-semibold text-[var(--color-fg)]">
                     {caseStudy.liveDemo.label}
                   </span>
                 </div>
@@ -220,7 +220,7 @@ export default function CaseStudyShell({
                 className="aspect-[16/9] w-full object-cover"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                <span className="rounded-full bg-white px-6 py-3 text-[16px] font-semibold text-[var(--color-fg)]">
+                <span className="rounded-full bg-white px-6 py-3 text-[length:calc(1*var(--tr))] font-semibold text-[var(--color-fg)]">
                   {caseStudy.liveDemo.label}
                 </span>
               </div>
@@ -253,7 +253,7 @@ export default function CaseStudyShell({
             <div className="mb-2 font-mono text-xs font-semibold tracking-wider text-[var(--color-primary)] uppercase">
               TL;DR
             </div>
-            <p className="text-[16px] leading-relaxed text-[var(--color-muted)]">
+            <p className="text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-muted)]">
               {caseStudy.tldr}
             </p>
           </div>
@@ -276,7 +276,7 @@ export default function CaseStudyShell({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30" />
               </>
             )}
-            <div className="relative mb-3 text-[0.9375rem] text-white opacity-70">
+            <div className="relative mb-3 text-[length:calc(0.9375*var(--tr))] text-white opacity-70">
               Next case study
             </div>
             <div className="relative font-serif text-2xl font-bold text-white">

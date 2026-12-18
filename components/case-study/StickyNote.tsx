@@ -1,12 +1,13 @@
 "use client";
 
-import { motion, useMotionTemplate, useSpring } from "framer-motion";
+import { motion, useMotionTemplate, useSpring, useTransform } from "framer-motion";
 
 // A sticky note with its bottom-right corner peeled up. The note is cut along
 // the fold (clip-path), and the flap — the paper's underside, a darker shade
 // lit toward its tip — lies folded back over it. Hovering peels the corner
 // further, lifts the note, and straightens it a little; the drop-shadow sits
 // on an unclipped wrapper so it follows the cut corner like real paper.
+// Fold sizes are in px at the base 16px root, applied as rem so they scale.
 const FOLD_REST = 40;
 const FOLD_HOVER = 76;
 
@@ -22,7 +23,8 @@ export default function StickyNote({
   rotate: number;
 }) {
   const size = useSpring(FOLD_REST, { stiffness: 260, damping: 20 });
-  const noteClip = useMotionTemplate`polygon(0 0, 100% 0, 100% calc(100% - ${size}px), calc(100% - ${size}px) 100%, 0 100%)`;
+  const sizeRem = useTransform(size, (v) => `${v / 16}rem`);
+  const noteClip = useMotionTemplate`polygon(0 0, 100% 0, 100% calc(100% - ${sizeRem}), calc(100% - ${sizeRem}) 100%, 0 100%)`;
 
   return (
     <motion.div
@@ -37,14 +39,14 @@ export default function StickyNote({
         className="relative flex h-full w-full items-center justify-center rounded-sm p-7"
         style={{ backgroundColor: bg, clipPath: noteClip }}
       >
-        <p className="text-center text-[16px] leading-snug font-semibold text-[#1a1f16]">{text}</p>
+        <p className="text-center text-[length:calc(1*var(--tr))] leading-snug font-semibold text-[#1a1f16]">{text}</p>
 
         {/* The folded-back flap: a shadow wrapper around a triangle (the
             shadow has to sit outside the triangle's own clip-path) */}
         <motion.div
           aria-hidden
           className="pointer-events-none absolute right-0 bottom-0"
-          style={{ width: size, height: size, filter: "drop-shadow(-2px -3px 3px rgba(0,0,0,0.3))" }}
+          style={{ width: sizeRem, height: sizeRem, filter: "drop-shadow(-2px -3px 3px rgba(0,0,0,0.3))" }}
         >
           <div
             className="h-full w-full"

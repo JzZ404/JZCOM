@@ -35,7 +35,7 @@ function StatCard({ stat }: { stat: Stat }) {
       <motion.div
         // Re-keyed per hover so the wiggle replays each time
         key={rolling ? "number" : rolls}
-        className="inline-block origin-[30%_80%] font-serif text-[2.25rem] font-bold"
+        className="inline-block origin-[30%_80%] font-serif text-[length:calc(2.25*var(--tr))] font-bold"
         // Same line height as the digit windows, so digits and symbols align
         style={{ color: INDIGO, lineHeight: LINE }}
         animate={!rolling && rolls ? { rotate: [0, -10, 8, -6, 4, -2, 0] } : undefined}
@@ -52,7 +52,7 @@ function StatCard({ stat }: { stat: Stat }) {
           ),
         )}
       </motion.div>
-      <p className="mt-1.5 text-[16px] leading-snug text-[var(--color-muted)]">
+      <p className="mt-1.5 text-[length:calc(1*var(--tr))] leading-snug text-[var(--color-muted)]">
         {stat.finding}
       </p>
     </div>

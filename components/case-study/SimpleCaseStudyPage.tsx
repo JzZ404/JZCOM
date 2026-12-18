@@ -79,8 +79,8 @@ export default function SimpleCaseStudyPage({
                     key={i}
                     className={
                       isEmphasis
-                        ? "text-[18px] leading-relaxed font-bold text-[var(--color-primary)]"
-                        : "text-[16px] leading-relaxed text-[var(--color-muted)]"
+                        ? "text-[length:calc(1.125*var(--tr))] leading-relaxed font-bold text-[var(--color-primary)]"
+                        : "text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-muted)]"
                     }
                   >
                     {isEmphasis ? paragraph.text : paragraph}
@@ -103,10 +103,10 @@ export default function SimpleCaseStudyPage({
             <Reveal variant="right" delay={0.1} className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:grid-cols-1">
               {caseStudy.playground.stats.map((stat) => (
                 <div key={stat.label}>
-                  <div className="font-serif text-[2rem] leading-none font-bold text-[var(--color-fg)] tabular-nums">
+                  <div className="font-serif text-[length:calc(2*var(--tr))] leading-none font-bold text-[var(--color-fg)] tabular-nums">
                     {stat.value}
                   </div>
-                  <p className="mt-1.5 text-[13px] leading-snug text-[var(--color-muted)]">{stat.label}</p>
+                  <p className="mt-1.5 text-[length:calc(0.8125*var(--tr))] leading-snug text-[var(--color-muted)]">{stat.label}</p>
                 </div>
               ))}
             </Reveal>
@@ -136,13 +136,13 @@ export default function SimpleCaseStudyPage({
                   variant="scale"
                   className="rounded-xl bg-[var(--color-card)] p-6"
                 >
-                  <h3 className="mb-3 flex items-center gap-3 text-[14.5px] font-bold tracking-wider whitespace-nowrap text-[var(--color-primary)] uppercase">
+                  <h3 className="mb-3 flex items-center gap-3 text-[length:calc(0.90625*var(--tr))] font-bold tracking-wider whitespace-nowrap text-[var(--color-primary)] uppercase">
                     {category.icon && <IconBadge name={category.icon} size="sm" />}
                     {category.title}
                   </h3>
                   <ul className="flex flex-col gap-2">
                     {category.items.map((item) => (
-                      <li key={item} className="text-[16px] leading-relaxed text-[var(--color-fg)]">
+                      <li key={item} className="text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-fg)]">
                         {item}
                       </li>
                     ))}
@@ -159,7 +159,7 @@ export default function SimpleCaseStudyPage({
                 {(caseStudy.technicalStack.items ?? []).map((item, i) => (
                   <li key={i}>
                     <Reveal delay={i * 0.06}>
-                      <p className="text-[16px] leading-relaxed text-[var(--color-fg)]">• {item}</p>
+                      <p className="text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-fg)]">• {item}</p>
                     </Reveal>
                   </li>
                 ))}
@@ -176,7 +176,7 @@ export default function SimpleCaseStudyPage({
           title={caseStudy.pipeline.title}
         >
           {caseStudy.pipeline.intro && (
-            <p className="mb-8 text-[16px] leading-relaxed text-[var(--color-muted)]">
+            <p className="mb-8 text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-muted)]">
               {caseStudy.pipeline.intro}
             </p>
           )}
@@ -207,7 +207,7 @@ export default function SimpleCaseStudyPage({
                         />
                       )}
                       {caseStudy.pipeline.liveView.caption && (
-                        <figcaption className="mt-3 text-[14px] leading-relaxed text-[var(--color-muted)] italic">
+                        <figcaption className="mt-3 text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)] italic">
                           {caseStudy.pipeline.liveView.caption}
                         </figcaption>
                       )}
@@ -229,7 +229,7 @@ export default function SimpleCaseStudyPage({
         className="mb-20"
       >
         {whatsNextIsPlaceholder ? (
-          <p className="text-[16px] leading-relaxed text-[var(--color-muted)]">
+          <p className="text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-muted)]">
             Roadmap not written up yet — check back soon.
           </p>
         ) : whatsNextUnlocks.length ? (
@@ -239,7 +239,7 @@ export default function SimpleCaseStudyPage({
             {caseStudy.whatsNext.map((item, i) => (
               <li key={i}>
                 <Reveal delay={i * 0.06}>
-                  <p className="text-[16px] leading-relaxed text-[var(--color-fg)]">• {typeof item === "string" ? item : item.title}</p>
+                  <p className="text-[length:calc(1*var(--tr))] leading-relaxed text-[var(--color-fg)]">• {typeof item === "string" ? item : item.title}</p>
                 </Reveal>
               </li>
             ))}

@@ -17,7 +17,7 @@ export default function DemoCard({ name, description, children, className = "" }
         )}
       </div>
       <div
-        className={`flex min-h-[220px] items-center justify-center overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 ${className}`}
+        className={`flex min-h-[13.75rem] items-center justify-center overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 ${className}`}
       >
         {children}
       </div>

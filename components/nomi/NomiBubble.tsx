@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { nomiChat } from "@/data/nomiChat";
 import TypingDots from "./TypingDots";
+import { rem } from "./clips";
 
 type Phase = "hidden" | "typing" | "text";
 const FIRST_DELAY_MS = 2500;
@@ -24,8 +25,8 @@ export default function NomiBubble({
 }: {
   enabled: boolean; // false while walking in or while the chat is open
   asleep: boolean;
-  right: number; // px from the viewport's right edge to the bubble's center (and its tail)
-  bottom: number;
+  right: number; // base px (rendered as rem) from the viewport's right edge to the bubble's center (and its tail)
+  bottom: number; // base px, rendered as rem
   reduceMotion: boolean;
   onOpen: () => void;
 }) {
@@ -66,7 +67,7 @@ export default function NomiBubble({
     // Positioning lives on this plain wrapper (centered on `right` via
     // translate), outside the pop animation, so Framer's scale/y transforms
     // never fight the centering transform.
-    <div className="absolute translate-x-1/2" style={{ right, bottom }}>
+    <div className="absolute translate-x-1/2" style={{ right: rem(right), bottom: rem(bottom) }}>
       <AnimatePresence>
         {shown && shown !== "hidden" && (
           <motion.button
@@ -91,7 +92,7 @@ export default function NomiBubble({
             >
               <motion.div
                 layout
-                className={`rounded-2xl px-3.5 py-2 text-[14px] font-semibold whitespace-nowrap shadow-[0_6px_18px_rgba(43,58,26,0.16)] ${base} ${textColor} ${asleep ? "italic" : ""}`}
+                className={`rounded-2xl px-3.5 py-2 text-[length:calc(0.875*var(--tr))] font-semibold whitespace-nowrap shadow-[0_6px_18px_rgba(43,58,26,0.16)] ${base} ${textColor} ${asleep ? "italic" : ""}`}
               >
                 {shown === "typing" ? (
                   <TypingDots dotClassName="bg-[var(--color-primary)]" />
@@ -104,7 +105,7 @@ export default function NomiBubble({
                   part of the bubble rather than a separate diamond */}
               <span
                 aria-hidden
-                className="absolute -bottom-[5px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-r border-b border-[var(--color-primary-light)] bg-white"
+                className="absolute -bottom-[0.3125rem] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-r border-b border-[var(--color-primary-light)] bg-white"
               />
             </motion.div>
           </motion.button>

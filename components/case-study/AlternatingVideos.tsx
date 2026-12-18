@@ -104,7 +104,7 @@ export default function AlternatingVideos({ media }: { media: Clip[] }) {
               )}
             </div>
             {caption && (
-              <figcaption className="mt-3 text-center text-[14px] leading-relaxed text-[var(--color-muted)] italic">
+              <figcaption className="mt-3 text-center text-[length:calc(0.875*var(--tr))] leading-relaxed text-[var(--color-muted)] italic">
                 {caption}
               </figcaption>
             )}

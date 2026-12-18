@@ -12,9 +12,12 @@ const MODES: { key: CaseStudyMode; label: string }[] = [
   { key: "tldr", label: "TL;DR" },
 ];
 
-// Same 112px clearance as scroll-mt-28, so "current section" tracks what's
-// actually visible below the fixed nav, not what's hidden behind it.
-const NAV_CLEARANCE = 112;
+// Same 7rem clearance as scroll-mt-28 (112px at the 16px base; grows with the
+// fluid root font size), so "current section" tracks what's actually visible
+// below the fixed nav, not what's hidden behind it.
+function navClearance() {
+  return 7 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+}
 // Fixed short duration (not distance-scaled) so a jump to the bottom of the
 // page still lands quickly — deliberately faster than scrolling there by hand.
 const SCROLL_DURATION_MS = 400;
@@ -26,7 +29,7 @@ function animateScrollTo(id: string, onComplete: () => void) {
     return;
   }
   const startY = window.scrollY;
-  const targetY = startY + el.getBoundingClientRect().top - NAV_CLEARANCE;
+  const targetY = startY + el.getBoundingClientRect().top - navClearance();
   const distance = targetY - startY;
   const startTime = performance.now();
 
@@ -82,9 +85,10 @@ export default function CaseStudySidebar({
       }
 
       let current: string = tocItems[0].id;
+      const clearance = navClearance();
       for (const item of tocItems) {
         const el = document.getElementById(item.id);
-        if (el && el.getBoundingClientRect().top - NAV_CLEARANCE <= 0) {
+        if (el && el.getBoundingClientRect().top - clearance <= 0) {
           current = item.id;
         }
       }
@@ -116,7 +120,7 @@ export default function CaseStudySidebar({
     <div className="sticky top-28 hidden max-h-[calc(100vh-8rem)] w-59 shrink-0 self-start overflow-y-auto border-r border-[var(--color-border)] px-6.5 py-9 lg:block">
       <Link
         href="/#work"
-        className="mb-4 block text-[16px] font-medium text-[var(--color-muted)] no-underline"
+        className="mb-4 block text-[length:calc(1*var(--tr))] font-medium text-[var(--color-muted)] no-underline"
       >
         ← Back to work
       </Link>
@@ -128,7 +132,7 @@ export default function CaseStudySidebar({
             key={key}
             type="button"
             onClick={() => onModeChange(key)}
-            className={`relative flex-1 rounded-full px-2 py-2 text-[16px] font-semibold transition-colors ${
+            className={`relative flex-1 rounded-full px-2 py-2 text-[length:calc(1*var(--tr))] font-semibold transition-colors ${
               mode === key ? "text-[var(--color-fg)]" : "text-[var(--color-muted)]"
             }`}
           >
@@ -159,7 +163,7 @@ export default function CaseStudySidebar({
                   suppressSpyRef.current = false;
                 });
               }}
-              className={`border-l-2 py-1.5 pl-3 text-[16px] no-underline transition-colors ${
+              className={`border-l-2 py-1.5 pl-3 text-[length:calc(1*var(--tr))] no-underline transition-colors ${
                 activeId === item.id
                   ? "border-[var(--color-primary)] font-semibold text-[var(--color-primary)]"
                   : "border-transparent font-normal text-[var(--color-muted)] hover:text-[var(--color-primary)]"

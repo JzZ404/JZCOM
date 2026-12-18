@@ -20,7 +20,7 @@ function LetterStagger() {
       {text.split("").map((char, i) => (
         <motion.span
           key={i}
-          variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
+          variants={{ hidden: { opacity: 0, y: "1.25rem" }, show: { opacity: 1, y: "0rem" } }}
           className="inline-block"
         >
           {char === " " ? " " : char}
@@ -192,7 +192,7 @@ function WavyText() {
       {text.split("").map((char, i) => (
         <motion.span
           key={i}
-          animate={{ y: [0, -10, 0] }}
+          animate={{ y: ["0rem", "-0.625rem", "0rem"] }}
           transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.12, ease: "easeInOut" }}
           className="inline-block"
         >
@@ -217,9 +217,9 @@ function RotatingWords() {
         <AnimatePresence mode="wait">
           <motion.span
             key={ROTATING_WORDS[index]}
-            initial={{ y: 24, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -24, opacity: 0 }}
+            initial={{ y: "1.5rem", opacity: 0 }}
+            animate={{ y: "0rem", opacity: 1 }}
+            exit={{ y: "-1.5rem", opacity: 0 }}
             transition={{ duration: 0.35, ease: "easeInOut" }}
             className="absolute left-0 text-[var(--color-primary)]"
           >

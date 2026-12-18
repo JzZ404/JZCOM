@@ -26,7 +26,7 @@ function KaggleMark() {
 // not a stand-in.
 function HuggingFaceMark() {
   return (
-    <span className="text-[17px] leading-none" aria-hidden>
+    <span className="text-[length:calc(1.0625*var(--tr))] leading-none" aria-hidden>
       🤗
     </span>
   );
@@ -70,7 +70,7 @@ function LinkButton({ link }: { link: CaseStudyLink }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.85 }}
             transition={{ duration: 0.15 }}
-            className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[140%] rounded-full bg-[var(--color-fg)] px-3 py-1.5 text-[12px] font-medium whitespace-nowrap text-[var(--color-bg)] shadow-md"
+            className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-[140%] rounded-full bg-[var(--color-fg)] px-3 py-1.5 text-[length:calc(0.75*var(--tr))] font-medium whitespace-nowrap text-[var(--color-bg)] shadow-md"
           >
             {link.tooltip}
           </motion.span>

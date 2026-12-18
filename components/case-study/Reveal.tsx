@@ -5,26 +5,26 @@ import { motion } from "framer-motion";
 
 type RevealVariant = "up" | "left" | "right" | "scale" | "soft";
 
-const revealMotion: Record<RevealVariant, { initial: { opacity: number; x?: number; y?: number; scale?: number }; show: { opacity: number; x?: number; y?: number; scale?: number } }> = {
+const revealMotion: Record<RevealVariant, { initial: { opacity: number; x?: string; y?: string; scale?: number }; show: { opacity: number; x?: string; y?: string; scale?: number } }> = {
   up: {
-    initial: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 },
+    initial: { opacity: 0, y: "1.25rem" },
+    show: { opacity: 1, y: "0rem" },
   },
   left: {
-    initial: { opacity: 0, x: -28 },
-    show: { opacity: 1, x: 0 },
+    initial: { opacity: 0, x: "-1.75rem" },
+    show: { opacity: 1, x: "0rem" },
   },
   right: {
-    initial: { opacity: 0, x: 28 },
-    show: { opacity: 1, x: 0 },
+    initial: { opacity: 0, x: "1.75rem" },
+    show: { opacity: 1, x: "0rem" },
   },
   scale: {
-    initial: { opacity: 0, y: 12, scale: 0.97 },
-    show: { opacity: 1, y: 0, scale: 1 },
+    initial: { opacity: 0, y: "0.75rem", scale: 0.97 },
+    show: { opacity: 1, y: "0rem", scale: 1 },
   },
   soft: {
-    initial: { opacity: 0, y: 8 },
-    show: { opacity: 1, y: 0 },
+    initial: { opacity: 0, y: "0.5rem" },
+    show: { opacity: 1, y: "0rem" },
   },
 };
 
